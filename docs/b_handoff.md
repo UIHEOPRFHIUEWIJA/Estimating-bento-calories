@@ -1,6 +1,26 @@
 # B 的工作起點與 A 已完成的成果
 
-目前已完成固定資料切分、兩種 Ridge 基準與食材辨識第 0 折。B 接下來擴展其餘四折，沿用相同日期群組與五折，不重新隨機切分，再接條件重量與營養加總。
+目前已完成固定資料切分、兩種 Ridge 基準、食材辨識五折，以及重量與營養加總初版。程式與輕量結果納入版本控制，待 B 複核研究取捨；資料與權重留本機。食材鏈目前效果較差，先看 result/ingredient_mass/README.md 的比較與診斷。
+
+## 最新：訓練與驗證落差診斷
+
+已用既有模型事後補看train／OOF差距。直接NN第二輪約40.70／92.74 kcal，訓練改善遠大於驗證，不能只以更深網路作為下一步。詳細調參邏輯、吳恩達流程對照與未完成的learning curves見result/generalization_diagnostics/README.md。程式與輕量結果納入版本控制，原始資料與權重仍在本機，官方test未用。
+
+## 最新：全連接頭架構與調參完成
+
+16組NN候選（含一／兩層、Dropout、正則化與學習率）及15組Ridge alpha已完成巢狀五折。直接Ridge96.19、直接NN92.74、分解Ridge109.54、分解NN97.70 kcal。直接NN三種子平均92.62±0.73，改善很小；分解NN97.54±1.17，較第一輪改善較明顯。多數折選256→64＋Dropout0.2，完整每折設定與限制見 result/head_tuning/README.md。
+
+所有原版成果保留；test未用；程式與輕量結果納入版本控制，未修改Overleaf正文。B接著複核架構選擇與誤差，決定是否做固定其他因素的架構消融或收斂主比較；A可整理調參前後圖表。
+
+## 第一輪主比較：NN 與 Ridge
+
+主軸已調整為共同 ResNet 特徵下的 Ridge／NN × 直接營養／密度乘重量四組比較，五折及折內選參皆完成。熱量 MAE：直接 Ridge 96.19、直接 NN 93.29、分解 Ridge 110.75、分解 NN 102.59 kcal。NN 是一層 64／128 隱藏節點加 ReLU 的改寫版，沒有微調 ResNet；官方 test 未用。三次初始化的直接 NN MAE 平均 92.75±0.58 kcal。
+
+結果與圖位於 result/head_comparison/README.md。B 下一步複核四組方法、尺度及損失差異，固定主比較設定後，再規劃保留 test 評估與 Overleaf 方法結果撰寫；A 可協助整理該目錄表格與圖片。先前食材鏈列為延伸結果，不刪除。程式與輕量結果納入版本控制。
+
+## 最新比例模型實驗
+
+已另完成「總重 × 食材比例」五折：比例非負且加總為 1，乘相同影像預測總重後加總營養。加入食材機率的比例版熱量 MAE 105.64 kcal，僅影像比例版 106.04，共用總重的密度版 113.46；再乘機率加權反而是 142.29。新版明顯改善舊鏈，但仍未超越直接營養 Ridge 96.19；食材辨識這一步目前沒有明顯額外優勢。各版固定 alpha=1000，未新調參。完整檢查與比較見 result/ingredient_proportion/README.md；原版結果保留，程式與輕量結果納入版本控制。
 
 ## A 已完成
 
@@ -24,7 +44,7 @@
 
 共用評分現在要求預測表與真值表都包含 validation_fold，逐餐點對照。缺失、非整數、負數或與固定名單不符的 fold 都會拒絕。真值表的 fold 必須取自固定 cohort，不能由待評分的預測表自行填入。
 
-目前全套測試為 37 項通過。重現指令：
+目前全套測試為 82 項通過。重現指令：
 
 ~~~powershell
 uv run --extra features --extra analysis pytest
@@ -33,9 +53,9 @@ uv run --extra features --extra analysis python -X utf8 scripts/run_a_validation
 
 第二行會重新產生正式位置的基準預測與評估輸出。本次驗證在 .local 中的獨立產出目錄完成。
 
-## B 的第 0 折成果與下一步
+## B 的五折初步成果與下一步
 
-### 第一個可驗收目標已完成
+### 第 0 折與後續五折皆已完成
 
 已完成第 0 折食材辨識：以其餘 2,201 筆訓練，對第 0 折的 552 筆預測食材存在機率。輸入是 512 維特徵，標註是 supervision.npz 的 ingredient_presence；食材欄位依 ingredient_ids 對應。保留完整字典，預測形狀為 552×555，每個值介於 0 與 1。
 
@@ -48,9 +68,9 @@ ResNet-18 已在 src/nutrition5k/features.py 建立並凍結，移除原分類�
 | 對齊資料（完成） | 特徵、食材標註與 cohort 皆以 dish_id 對應 |
 | 建立 Logistic 模型（完成） | 標準化只用當折訓練集合擬合；單一類別食材採明確的常數回退 |
 | 產生第 0 折機率（完成） | 保留 dish_id、ingredient_ids、validation_fold 與機率陣列 |
-| 推廣到五折 | 每筆訓練餐點恰有一筆折外機率，日期群組不跨折 |
+| 推廣到五折（完成） | 每筆訓練餐點恰有一筆折外機率，日期群組不跨折 |
 
-固定公式與折次後，再接續重量模型與營養加總。罕見食材處理及門檻選擇只能使用訓練資料。
+其餘四折已完成；2753×555 食材機率的整體 micro-F1 為 0.3752。已依下述內層交叉預測方式接上重量模型與營養加總，固定 alpha=1000。熱量 MAE：直接營養 96.19、整餐分解 110.75、僅影像估食材重量 171.10、加入食材機率 200.20 kcal。食材鏈平均預測重量 360.44 g，真實平均 217.03 g，存在明顯缺席食材重量累加問題。下一步優先研究食材稀疏性與重量分配；任何門檻或選參只能在訓練資料內完成。
 
 ### 接重量模型時的折外機率
 
@@ -60,6 +80,6 @@ ResNet-18 已在 src/nutrition5k/features.py 建立並凍結，移除原分類�
 
 ### 最後交接格式
 
-完整食材鏈輸出 validation_predictions.csv，包含 dish_id、validation_fold、model，以及 pred_calories、pred_fat_g、pred_carb_g、pred_protein_g。以相同 cohort 與共用評分函式比較；獨立的 CSV 評估命令列入口尚待補齊，共用 Python 函式已可使用。
+完整食材鏈輸出 validation_predictions.csv，包含 dish_id、validation_fold、model，以及 pred_calories、pred_fat_g、pred_carb_g、pred_protein_g。以相同 cohort 與共用評分函式比較；本次已輸出 result/chain/validation_predictions.csv，並以共用函式完成四種方法比較，見 result/ingredient_mass/nutrition_comparison.csv。獨立的 CSV 評估命令列入口仍待補齊。
 
-Overleaf 資料章已更新為「官方訓練集內依拍攝日期分組五折，日期為餐盤群組代理」；食材鏈結果完成前，保留方法描述與實際結果的區分。
+Overleaf 資料章已更新為「官方訓練集內依拍攝日期分組五折，日期為餐盤群組代理」；食材鏈現有結果屬固定初始設定，Overleaf 方法與結果仍待 B 複核後逐段撰寫。

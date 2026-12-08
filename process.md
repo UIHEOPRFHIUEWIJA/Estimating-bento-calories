@@ -102,7 +102,7 @@ uv run --extra features --extra analysis pytest
 
 檢查實際 6+7K 欄位格式、引號食材名稱、ID 補零、多階段標註對齊、跨集合相同圖片、缺失標註，以及 RGB 通道順序和數值標準化。
 
-目前已完成資料、固定特徵、固定日期群組五折，以及直接 Ridge 與整餐分解的折外驗證。食材辨識已完成第 0 折，完整推論鏈待接續。標準化與選參在當次訓練折內完成，官方 test 不參與本次驗證。
+目前已完成資料、固定特徵、固定日期群組五折，以及直接 Ridge 與整餐分解的折外驗證。食材辨識五折及重量、營養加總初版已完成，效果較差、待複核調整。標準化與選參在當次訓練折內完成，官方 test 不參與本次驗證。
 
 ## 6. 固定五折基準與 B 的工作交接
 
@@ -114,7 +114,7 @@ uv run --extra features --extra analysis python -X utf8 scripts/run_a_validation
 
 共用評分函式要求預測表和可信真值表都包含 validation_fold，依 dish_id 對齊後逐筆比對；可信 fold 應取自固定 cohort，不能抄自待評分的預測檔。日期僅為餐盤群組的代理。
 
-B 接續食材機率、條件重量與營養加總，詳細步驟見 docs/b_handoff.md。獨立讀取任意預測 CSV 的命令列入口仍待補齊。
+B 已完成食材機率、條件重量與營養加總初版；結果與接續診斷見 docs/b_handoff.md、result/ingredient_mass/README.md。獨立讀取任意預測 CSV 的命令列入口仍待補齊。
 
 ## 7. 食材存在機率：先執行第 0 折
 
@@ -128,4 +128,59 @@ uv run --extra features --extra analysis python -X utf8 scripts/run_ingredient_p
 
 ResNet-18 是前段特徵擷取器，建立、移除分類頭與凍結參數在 src/nutrition5k/features.py；權重在 .local/torch/hub/checkpoints/resnet18-f37072fd.pth。此步只訓練特徵後方的 Logistic，毋須重新擷取影像特徵。
 
-接續其餘折可使用 --fold 1 至 --fold 4。接重量階段前，仍須在每個外層訓練集合內建立內層折外食材機率，不能直接以全資料五折機率訓練各外層重量模型。
+其餘四折已由 scripts/run_ingredient_chain.py 完成；單折重跑仍可使用 --fold 1 至 --fold 4。重量模型使用每個外層訓練集合內建立的內層折外食材機率，未以全資料五折機率訓練各外層重量模型。
+
+## 8. 五折食材重量與營養加總初版
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_ingredient_chain.py
+~~~
+
+程式沿用並核對外層分類成果，在各外層訓練集內重建內層四折機率。固定 Ridge alpha=1000，同時比較影像＋機率與僅影像兩種重量輸入；預測各食材重量後截為非負，再乘官方每克營養並加總。沒有硬性食材門檻或額外機率相乘。
+
+程式與輕量結果納入版本控制，資料陣列與模型留本機。重量陣列位於 data/features/ingredient_mass/oof.npz；四項營養在 result/chain、result/ingredient_mass_direct；比較、檢查與診斷圖位於 result/ingredient_mass。原有基準輸出不會被這個入口覆寫。官方 test 仍保留至最終評估。
+
+## 9. 總重與食材比例的固定設定實驗
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_proportion_validation.py
+~~~
+
+入口另建三種比例版本與共用總重的直接密度版本，全部固定 alpha=1000。比例以食材重量加總作分母，負預測截為 0 後按列正規化，再乘由影像預測的總重；各食材重量加總須等於該預測總重。食材機率的訓練仍在各外層訓練集合內做四折交叉預測，官方 test 未用。
+
+產出位於 data/features/ingredient_proportion、result/ingredient_proportion、.local/models/ingredient_proportion 與 .local/ingredient_proportion；原有食材鏈結果不覆寫。逐版解釋與限制見 result/ingredient_proportion/README.md。程式與輕量結果納入版本控制，資料陣列與模型留本機供複核。
+
+## 10. Ridge 與 NN 的四組主比較
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_head_comparison.py
+~~~
+
+使用同一 train_resnet18.npz 與固定 cohort，完成 Ridge／小型 NN × 直接營養／密度乘預測總重。Ridge 沿用八組 alpha 的內層四折選參。NN 比較64／128隱藏節點與兩種 weight decay，輸入及目標尺度只在各訓練折擬合；early stopping只在內層群組進行。外層 refit 的輪數取選定組四個最佳 epoch 中位數，不使用外層驗證列選輪數。
+
+另以兩個初始化重訓選定 NN、沿用其設定與輪數。完整輸出在 result/head_comparison；快取在 data/features/head_comparison/oof.npz；每折模型及尺度在 .local/models/head_comparison。圖表、時間範圍與改寫版限制見 result/head_comparison/README.md。官方 test 未用，原有基準與食材鏈輸出不覆寫；程式與輕量結果納入版本控制。
+
+## 11. 第二輪全連接頭架構與調參
+
+先完成第10節的第一輪主比較，再執行：
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_head_tuning.py
+uv run --extra features --extra analysis python -X utf8 scripts/summarize_head_tuning.py
+~~~
+
+16個NN候選包含原四組、較強L2正則化、較小學習率，以及128→64／256→64兩層網路與Dropout。Ridge保留原alpha並細查周邊，共15個。所有候選與停止規則先寫入 result/head_tuning/search_plan.json，沿用相同日期分組巢狀五折，仍不使用官方test。
+
+結果、完整候選、各折架構、初始化穩定性、訓練成本與調參前後比較位於 result/head_tuning；預測陣列與模型另存 data/features/head_tuning、.local/models/head_tuning。前一輪 result/head_comparison 不覆寫。程式與輕量結果納入版本控制，資料陣列與模型留本機，Overleaf正文待另行撰寫。
+
+## 12. 事後訓練／驗證落差與繪圖
+
+~~~powershell
+uv sync --extra features --extra analysis --extra plots --group dev
+uv run --extra features --extra analysis python -X utf8 scripts/diagnose_generalization.py
+uv run --extra plots python -X utf8 scripts/plots/plot_generalization.py
+~~~
+
+診斷只讀第一、二輪已擬合的本機模型，不重新訓練或選參。輸出在result/generalization_diagnostics，明確區分事後train／OOF gap與正式bias–variance分解；learning curves尚待執行。
+
+先前四張比較圖的來源也集中在scripts/plots，可在產生相應實驗輸出後以uv run --extra plots python執行。繪圖目前沿用Windows的C:/Windows/Fonts/msjh.ttc；其他系統需提供可顯示繁體中文的字型。原始資料與模型權重不提交；各實驗文件保留執行當時的紀錄，見docs/publication.md。
