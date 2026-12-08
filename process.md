@@ -102,7 +102,7 @@ uv run --extra features --extra analysis pytest
 
 檢查實際 6+7K 欄位格式、引號食材名稱、ID 補零、多階段標註對齊、跨集合相同圖片、缺失標註，以及 RGB 通道順序和數值標準化。
 
-目前已完成資料、固定特徵、固定日期群組五折，以及直接 Ridge 與整餐分解的折外驗證。食材推論鏈待實作。標準化與選參在當次訓練折內完成，官方 test 不參與本次驗證。
+目前已完成資料、固定特徵、固定日期群組五折，以及直接 Ridge 與整餐分解的折外驗證。食材辨識已完成第 0 折，完整推論鏈待接續。標準化與選參在當次訓練折內完成，官方 test 不參與本次驗證。
 
 ## 6. 固定五折基準與 B 的工作交接
 
@@ -115,3 +115,17 @@ uv run --extra features --extra analysis python -X utf8 scripts/run_a_validation
 共用評分函式要求預測表和可信真值表都包含 validation_fold，依 dish_id 對齊後逐筆比對；可信 fold 應取自固定 cohort，不能抄自待評分的預測檔。日期僅為餐盤群組的代理。
 
 B 接續食材機率、條件重量與營養加總，詳細步驟見 docs/b_handoff.md。獨立讀取任意預測 CSV 的命令列入口仍待補齊。
+
+## 7. 食材存在機率：先執行第 0 折
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_ingredient_presence.py --fold 0
+~~~
+
+入口為 scripts/run_ingredient_presence.py，主要實作在 src/nutrition5k/ingredient_presence.py。讀取既有 train_resnet18.npz，依 dish_id 對齊 supervision.npz 與固定 cohort。以非第 0 折的 2,201 筆擬合 StandardScaler 與各食材 Logistic，再預測第 0 折 552 筆。C=1 固定，未以驗證集調參；訓練全無／全有的食材分別輸出 0／1。
+
+機率存於 data/features/ingredient_presence/fold_0.npz，包含 552×555 的 probabilities、dish_ids、ingredient_ids、validation_fold 與 fit_dish_ids；模型保存在 .local/models/ingredient_presence/fold_0.joblib。兩者皆為本機檔。公開摘要與逐食材指標位於 result/ingredient_presence/fold_0；詳細解讀見 result/ingredient_presence/README.md。
+
+ResNet-18 是前段特徵擷取器，建立、移除分類頭與凍結參數在 src/nutrition5k/features.py；權重在 .local/torch/hub/checkpoints/resnet18-f37072fd.pth。此步只訓練特徵後方的 Logistic，毋須重新擷取影像特徵。
+
+接續其餘折可使用 --fold 1 至 --fold 4。接重量階段前，仍須在每個外層訓練集合內建立內層折外食材機率，不能直接以全資料五折機率訓練各外層重量模型。

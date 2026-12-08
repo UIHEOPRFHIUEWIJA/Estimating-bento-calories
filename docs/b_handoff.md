@@ -1,6 +1,6 @@
 # B 的工作起點與 A 已完成的成果
 
-目前已完成固定資料切分與兩種 Ridge 基準。B 接下來從食材存在機率開始，沿用相同日期群組與五折，不重新隨機切分。
+目前已完成固定資料切分、兩種 Ridge 基準與食材辨識第 0 折。B 接下來擴展其餘四折，沿用相同日期群組與五折，不重新隨機切分，再接條件重量與營養加總。
 
 ## A 已完成
 
@@ -24,7 +24,7 @@
 
 共用評分現在要求預測表與真值表都包含 validation_fold，逐餐點對照。缺失、非整數、負數或與固定名單不符的 fold 都會拒絕。真值表的 fold 必須取自固定 cohort，不能由待評分的預測表自行填入。
 
-目前全套測試為 27 項通過。重現指令：
+目前全套測試為 37 項通過。重現指令：
 
 ~~~powershell
 uv run --extra features --extra analysis pytest
@@ -33,17 +33,21 @@ uv run --extra features --extra analysis python -X utf8 scripts/run_a_validation
 
 第二行會重新產生正式位置的基準預測與評估輸出。本次驗證在 .local 中的獨立產出目錄完成。
 
-## B 現在先做什麼
+## B 的第 0 折成果與下一步
 
-### 第一個可驗收目標
+### 第一個可驗收目標已完成
 
-先做第 0 折食材辨識：以其餘 2,201 筆訓練，對第 0 折的 552 筆預測食材存在機率。輸入是 512 維特徵，標註是 supervision.npz 的 ingredient_presence；食材欄位依 ingredient_ids 對應。若保留完整字典，預測形狀為 552×555，每個值介於 0 與 1。
+已完成第 0 折食材辨識：以其餘 2,201 筆訓練，對第 0 折的 552 筆預測食材存在機率。輸入是 512 維特徵，標註是 supervision.npz 的 ingredient_presence；食材欄位依 ingredient_ids 對應。保留完整字典，預測形狀為 552×555，每個值介於 0 與 1。
+
+入口為 scripts/run_ingredient_presence.py --fold 0。固定 C=1，192 種食材使用 Logistic，363 種訓練無正例而輸出 0；固定 0.5 門檻 micro-F1 為 0.4014。機率檔位於 data/features/ingredient_presence/fold_0.npz，模型位於 .local/models/ingredient_presence/fold_0.joblib。設定、指標與來源雜湊見 result/ingredient_presence/fold_0/summary.json。這是單折食材辨識，尚未產生鏈模型的營養預測。
+
+ResNet-18 已在 src/nutrition5k/features.py 建立並凍結，移除原分類頭後輸出 512 維；權重位於 .local/torch/hub/checkpoints/resnet18-f37072fd.pth。本次沿用既有特徵，只訓練其後的 Logistic。
 
 | 工作 | 完成條件 |
 |---|---|
-| 對齊資料 | 特徵、食材標註與 cohort 皆以 dish_id 對應 |
-| 建立 Logistic 模型 | 標準化只用當折訓練集合擬合；單一類別食材採明確的常數回退 |
-| 產生第 0 折機率 | 保留 dish_id、ingredient_ids、validation_fold 與機率陣列 |
+| 對齊資料（完成） | 特徵、食材標註與 cohort 皆以 dish_id 對應 |
+| 建立 Logistic 模型（完成） | 標準化只用當折訓練集合擬合；單一類別食材採明確的常數回退 |
+| 產生第 0 折機率（完成） | 保留 dish_id、ingredient_ids、validation_fold 與機率陣列 |
 | 推廣到五折 | 每筆訓練餐點恰有一筆折外機率，日期群組不跨折 |
 
 固定公式與折次後，再接續重量模型與營養加總。罕見食材處理及門檻選擇只能使用訓練資料。

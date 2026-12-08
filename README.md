@@ -28,7 +28,9 @@ flowchart LR
     B --> C["像素除以 255<br/>ImageNet 通道標準化"]
     C --> D["固定 ResNet-18<br/>移除分類頭、保留平均池化"]
     D --> E["共同影像特徵<br/>每張 512 維"]
-    E --> F["直接預測／整餐分解／食材鏈<br/>後續實驗"]
+    E --> F["直接 Ridge／整餐分解<br/>已完成五折驗證"]
+    E --> G["Logistic 食材存在機率<br/>已完成第 0 折"]
+    G --> H["條件食材重量 → 營養加總<br/>待接續"]
 ~~~
 
 影像轉換在 DataLoader 載入時執行，毋須將整份資料預先展開為大型像素張量。共用特徵存成 NPZ，包含 dish_id 與標註，便於核對順序。
@@ -39,10 +41,11 @@ flowchart LR
 | 完整解碼與標註對應 | scripts/prepare_data.py；data/processed/manifest.csv、supervision.npz |
 | RGB 張量與固定特徵 | scripts/extract_features.py；data/features/train_resnet18.npz、test_resnet18.npz |
 | 營養模型比較 | 直接 Ridge、整餐分解已完成固定五折；食材鏈待接續 |
+| 食材辨識 | scripts/run_ingredient_presence.py；已完成第 0 折 552×555 食材機率 |
 
 實際執行狀態與形狀請見 [前處理摘要](result/preprocessing/summary.json) 和 [特徵摘要](result/features/summary.json)。特徵擷取不等於已驗證營養預測準確度。
 
-本次已完整執行（2026-12-08）：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；27 項自動檢查通過。另依建模前的影像與標註檢查，排除 dish_1560974769：白飯標為 2,991 g、整餐 3,051 g、約 3,943 kcal，與影像份量不相稱。原始檔保留，排除名單記錄於 configs/preprocessing.json。
+本次已完整執行（2026-12-08）：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；37 項自動檢查通過。另依建模前的影像與標註檢查，排除 dish_1560974769：白飯標為 2,991 g、整餐 3,051 g、約 3,943 kcal，與影像份量不相稱。原始檔保留，排除名單記錄於 configs/preprocessing.json。
 
 | 已產生的陣列 | 形狀與型別 |
 |---|---|
@@ -59,7 +62,7 @@ flowchart LR
 |---|---|---|
 | 直接預測 | 512 維特徵 → Ridge → 整餐營養 | 已完成訓練集五折驗證 |
 | 整餐分解 | 相同特徵 → 每克營養、整餐重量 → 相乘 | 已完成訓練集五折驗證 |
-| 食材推論鏈 | 相同特徵 → 食材存在機率 → 結合特徵估各食材重量 → 查表加總 | 待實作與評估 |
+| 食材推論鏈 | 相同特徵 → 食材存在機率 → 結合特徵估各食材重量 → 查表加總 | 已完成食材辨識第 0 折；其餘折與重量階段待接續 |
 
 三類方法使用相同最終目標，但中間標註的使用量不同，實驗時需明確報告。測試時的食材與重量必須由模型預測。食材與重量真值僅用於訓練或另列的診斷實驗。
 
@@ -75,12 +78,15 @@ flowchart LR
 
 ## 快速重現
 
+食材辨識第 0 折使用 2,201 筆訓練、552 筆驗證，固定 C=1 的獨立 Logistic，產生 552×555 機率。0.5 門檻的 micro-F1 為 0.4014；這是單折食材診斷，尚非完整鏈模型的營養表現。[設定、檔案與限制](result/ingredient_presence/README.md)。ResNet-18 的建立與凍結程式在 [features.py](src/nutrition5k/features.py)，下載權重保存在本機 .local/torch/hub/checkpoints/resnet18-f37072fd.pth。
+
 在專案根目錄執行：
 
 ~~~powershell
 uv sync --extra features --extra analysis --group dev
 uv run --extra features python -X utf8 scripts/prepare_data.py
 uv run --extra features python -X utf8 scripts/extract_features.py
+uv run --extra features --extra analysis python -X utf8 scripts/run_ingredient_presence.py --fold 0
 uv run --extra features --extra analysis pytest
 ~~~
 

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "automated_tests_passed": 27,
+  "automated_tests_passed": 37,
   "splits": {
     "train": {
       "features": [
@@ -43,5 +43,31 @@
     "median": 164.55216133655136,
     "direct": 96.18977827656772,
     "density_mass": 110.75339245911435
+  },
+  "ingredient_presence_stage": {
+    "completed_outer_folds": [
+      0
+    ],
+    "training_count": 2201,
+    "validation_count": 552,
+    "probability_shape": [
+      552,
+      555
+    ],
+    "micro_f1_at_0_5": 0.4013913043478261,
+    "artifact_checks": {
+      "probability_shape": [
+        552,
+        555
+      ],
+      "ids_folds_and_ingredient_columns_match": true,
+      "scaler_uses_only_2201_outer_training_rows": true,
+      "reloaded_model_matches_saved_probabilities": true,
+      "independently_recomputed_f1_and_ap_match": true,
+      "original_resnet_features_unchanged": true,
+      "group_overlap_count": 0,
+      "test_rows_used": false
+    },
+    "full_ingredient_nutrition_chain_completed": false
   }
 }

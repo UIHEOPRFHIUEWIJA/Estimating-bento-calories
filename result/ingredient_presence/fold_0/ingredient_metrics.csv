@@ -1,0 +1,556 @@
+ingredient_id,ingredient_name,fit_status,training_positive_count,validation_positive_count,true_positives_at_0_5,false_positives_at_0_5,false_negatives_at_0_5,average_precision
+ingr_0000000001,cottage cheese,logistic,8,2,0,0,2,0.00836662
+ingr_0000000002,strawberries,logistic,48,8,0,0,8,0.41456796
+ingr_0000000003,garden salad,logistic,4,4,0,0,4,0.15467449
+ingr_0000000004,bacon,logistic,120,38,22,8,16,0.67755941
+ingr_0000000005,potatoes,logistic,23,18,1,0,17,0.16561935
+ingr_0000000006,caesar salad,logistic,118,40,12,8,28,0.43294517
+ingr_0000000007,cauliflower,logistic,158,45,24,19,21,0.59802573
+ingr_0000000008,scrambled eggs,logistic,146,19,16,4,3,0.90336427
+ingr_0000000009,wild rice,logistic,12,0,0,0,0,
+ingr_0000000010,steak,logistic,47,8,0,5,8,0.11261782
+ingr_0000000011,cheese pizza,logistic,174,53,17,3,36,0.71095417
+ingr_0000000012,olives,logistic,164,20,9,11,11,0.40854063
+ingr_0000000013,berries,logistic,109,26,9,12,17,0.33968170
+ingr_0000000014,asparagus,logistic,34,0,0,0,0,
+ingr_0000000015,hash browns,logistic,24,0,0,0,0,
+ingr_0000000016,brussels sprouts,logistic,118,14,5,15,9,0.16640309
+ingr_0000000017,pasta salad,logistic,2,0,0,0,0,
+ingr_0000000018,turkey,constant_absent,0,0,0,0,0,
+ingr_0000000019,bread,constant_absent,0,0,0,0,0,
+ingr_0000000020,duck,constant_absent,0,0,0,0,0,
+ingr_0000000021,squash,logistic,172,11,7,17,4,0.36622248
+ingr_0000000022,guacamole,constant_absent,0,0,0,0,0,
+ingr_0000000023,brown rice,logistic,140,49,5,11,44,0.21161871
+ingr_0000000024,artic char,constant_absent,0,0,0,0,0,
+ingr_0000000025,beef,logistic,142,14,1,10,13,0.13073203
+ingr_0000000026,white rice,logistic,171,46,9,20,37,0.35031275
+ingr_0000000027,broccoli,logistic,293,57,19,30,38,0.37019949
+ingr_0000000028,chicken,logistic,215,43,12,25,31,0.24777704
+ingr_0000000029,mixed greens,logistic,216,54,19,14,35,0.39853654
+ingr_0000000030,lettuce,logistic,105,30,2,9,28,0.16756332
+ingr_0000000031,cucumbers,logistic,243,40,9,15,31,0.31943376
+ingr_0000000032,tomatoes,logistic,103,21,1,6,20,0.11594702
+ingr_0000000033,bell peppers,logistic,166,17,3,18,14,0.12301047
+ingr_0000000034,celery,logistic,22,0,0,0,0,
+ingr_0000000035,blue cheese,logistic,7,2,0,0,2,0.00316987
+ingr_0000000036,spinach (raw),logistic,315,44,12,47,32,0.24085317
+ingr_0000000037,cantaloupe,logistic,66,40,23,8,17,0.77284097
+ingr_0000000038,pineapple,logistic,139,5,2,15,3,0.09556766
+ingr_0000000039,sausage,logistic,63,22,9,2,13,0.69227636
+ingr_0000000040,raspberries,logistic,37,3,0,0,3,0.03139431
+ingr_0000000041,blackberries,logistic,36,3,0,0,3,0.03789371
+ingr_0000000042,avocado,logistic,47,0,0,1,0,
+ingr_0000000043,green beans,logistic,108,27,5,5,22,0.36871184
+ingr_0000000044,bean sprouts,constant_absent,0,0,0,0,0,
+ingr_0000000045,carrot,logistic,306,61,33,63,28,0.43818765
+ingr_0000000046,mushroom,logistic,141,0,0,24,0,
+ingr_0000000047,corn,logistic,36,0,0,0,0,
+ingr_0000000048,ham,constant_absent,0,0,0,0,0,
+ingr_0000000049,fish,logistic,143,17,3,19,14,0.08491132
+ingr_0000000050,tofu,logistic,52,15,0,2,15,0.03823070
+ingr_0000000051,shrimp,constant_absent,0,0,0,0,0,
+ingr_0000000052,cheese,logistic,35,5,1,0,4,0.28499586
+ingr_0000000053,nuts,constant_absent,0,0,0,0,0,
+ingr_0000000054,apple,logistic,80,64,33,14,31,0.70518085
+ingr_0000000055,banana,constant_absent,0,0,0,0,0,
+ingr_0000000056,kiwi,constant_absent,0,0,0,0,0,
+ingr_0000000057,lemon,constant_absent,0,0,0,0,0,
+ingr_0000000058,orange,logistic,13,0,0,0,0,
+ingr_0000000059,oatmeal,logistic,5,5,0,0,5,0.96666667
+ingr_0000000060,tortilla,logistic,22,0,0,0,0,
+ingr_0000000061,potato chips,constant_absent,0,0,0,0,0,
+ingr_0000000062,noodles,constant_absent,0,0,0,0,0,
+ingr_0000000063,bean(seed) ,constant_absent,0,0,0,0,0,
+ingr_0000000064,alcohol,constant_absent,0,0,0,0,0,
+ingr_0000000065,grape juice,constant_absent,0,0,0,0,0,
+ingr_0000000066,ground beef,constant_absent,0,0,0,0,0,
+ingr_0000000067,syrup,logistic,1,0,0,0,0,
+ingr_0000000068,grapefruits,constant_absent,0,0,0,0,0,
+ingr_0000000069,fruit punch,constant_absent,0,0,0,0,0,
+ingr_0000000070,figs,logistic,34,3,0,6,3,0.05635998
+ingr_0000000071,macaroni and cheese,constant_absent,0,0,0,0,0,
+ingr_0000000072,kale,logistic,147,33,14,15,19,0.39476548
+ingr_0000000073,radishes,logistic,93,5,1,6,4,0.07818666
+ingr_0000000074,pasta,logistic,20,4,0,0,4,0.01281592
+ingr_0000000075,refried beans,constant_absent,0,0,0,0,0,
+ingr_0000000076,brisket,constant_absent,0,0,0,0,0,
+ingr_0000000077,almonds,logistic,88,32,20,15,12,0.65213380
+ingr_0000000078,protein powder,constant_absent,0,0,0,0,0,
+ingr_0000000079,okra,constant_absent,0,0,0,0,0,
+ingr_0000000080,turkey bacon,logistic,15,5,2,0,3,0.56181369
+ingr_0000000081,pickles,logistic,1,4,0,0,4,0.03673258
+ingr_0000000082,pecans,logistic,29,0,0,0,0,
+ingr_0000000083,muenster cheese,constant_absent,0,0,0,0,0,
+ingr_0000000084,brie cheese,constant_absent,0,0,0,0,0,
+ingr_0000000085,apple juice,constant_absent,0,0,0,0,0,
+ingr_0000000086,raisin bran,constant_absent,0,0,0,0,0,
+ingr_0000000087,coleslaw,constant_absent,0,0,0,0,0,
+ingr_0000000088,margarine,constant_absent,0,0,0,0,0,
+ingr_0000000089,spaghetti,constant_absent,0,0,0,0,0,
+ingr_0000000090,ground pork,constant_absent,0,0,0,0,0,
+ingr_0000000091,herring,constant_absent,0,0,0,0,0,
+ingr_0000000092,wine,logistic,45,0,0,1,0,
+ingr_0000000093,alfalfa,constant_absent,0,0,0,0,0,
+ingr_0000000094,onions,logistic,493,92,40,24,52,0.55374184
+ingr_0000000095,artichokes,logistic,34,4,0,2,4,0.01023204
+ingr_0000000096,mussels,constant_absent,0,0,0,0,0,
+ingr_0000000097,falafel,constant_absent,0,0,0,0,0,
+ingr_0000000098,multigrain bread,constant_absent,0,0,0,0,0,
+ingr_0000000099,marshmallows,constant_absent,0,0,0,0,0,
+ingr_0000000100,oats,constant_absent,0,0,0,0,0,
+ingr_0000000101,leeks,constant_absent,0,0,0,0,0,
+ingr_0000000102,snow peas,logistic,27,0,0,1,0,
+ingr_0000000103,pretzels,constant_absent,0,0,0,0,0,
+ingr_0000000104,strudels,constant_absent,0,0,0,0,0,
+ingr_0000000105,grilled chicken,logistic,13,7,0,0,7,0.15419746
+ingr_0000000106,half and half,constant_absent,0,0,0,0,0,
+ingr_0000000107,mixed nuts,constant_absent,0,0,0,0,0,
+ingr_0000000108,spring rolls,constant_absent,0,0,0,0,0,
+ingr_0000000109,french toast,constant_absent,0,0,0,0,0,
+ingr_0000000110,barbecue sauce,constant_absent,0,0,0,0,0,
+ingr_0000000111,clams,constant_absent,0,0,0,0,0,
+ingr_0000000112,honeydew melons,logistic,45,12,1,0,11,0.46263065
+ingr_0000000113,ketchup,logistic,3,8,0,0,8,0.06805959
+ingr_0000000114,polenta,constant_absent,0,0,0,0,0,
+ingr_0000000115,lemonade,constant_absent,0,0,0,0,0,
+ingr_0000000116,mayonnaise,logistic,41,4,0,8,4,0.01784485
+ingr_0000000117,tacos,constant_absent,0,0,0,0,0,
+ingr_0000000118,eggnog,constant_absent,0,0,0,0,0,
+ingr_0000000119,tabouli,constant_absent,0,0,0,0,0,
+ingr_0000000120,gelatin,constant_absent,0,0,0,0,0,
+ingr_0000000121,watermelon,logistic,81,17,5,2,12,0.62059709
+ingr_0000000122,garlic,logistic,707,105,73,59,32,0.63283494
+ingr_0000000123,crawfish,constant_absent,0,0,0,0,0,
+ingr_0000000124,walnuts,logistic,52,12,0,5,12,0.08216021
+ingr_0000000125,octopus,constant_absent,0,0,0,0,0,
+ingr_0000000126,mustard,logistic,265,29,14,32,15,0.28828158
+ingr_0000000127,pastries,constant_absent,0,0,0,0,0,
+ingr_0000000128,egg whites,logistic,108,27,16,1,11,0.79950849
+ingr_0000000129,raisins,logistic,4,4,0,0,4,0.28499535
+ingr_0000000130,rye bread,constant_absent,0,0,0,0,0,
+ingr_0000000131,dark chocolate,constant_absent,0,0,0,0,0,
+ingr_0000000132,croissants,constant_absent,0,0,0,0,0,
+ingr_0000000133,shallots,logistic,319,27,9,42,18,0.15750684
+ingr_0000000134,biscuits,constant_absent,0,0,0,0,0,
+ingr_0000000135,tilapia,constant_absent,0,0,0,0,0,
+ingr_0000000136,poached eggs,constant_absent,0,0,0,0,0,
+ingr_0000000137,succotash,logistic,2,0,0,0,0,
+ingr_0000000138,seafood,constant_absent,0,0,0,0,0,
+ingr_0000000139,egg rolls,constant_absent,0,0,0,0,0,
+ingr_0000000140,caesar dressing,logistic,36,8,1,3,7,0.08667296
+ingr_0000000141,tuna salad,constant_absent,0,0,0,0,0,
+ingr_0000000142,india pale ale beer,constant_absent,0,0,0,0,0,
+ingr_0000000143,veal,constant_absent,0,0,0,0,0,
+ingr_0000000144,sorbet,constant_absent,0,0,0,0,0,
+ingr_0000000145,bison,constant_absent,0,0,0,0,0,
+ingr_0000000146,scallops,constant_absent,0,0,0,0,0,
+ingr_0000000147,turkey breast,constant_absent,0,0,0,0,0,
+ingr_0000000148,parmesan cheese,logistic,87,11,0,6,11,0.04471592
+ingr_0000000149,sushi,constant_absent,0,0,0,0,0,
+ingr_0000000150,swordfish,constant_absent,0,0,0,0,0,
+ingr_0000000151,agave nectar,constant_absent,0,0,0,0,0,
+ingr_0000000152,cabbage,logistic,66,2,0,14,2,0.01589363
+ingr_0000000153,bulgur,logistic,21,12,0,0,12,0.22851137
+ingr_0000000154,brown sugar,logistic,1,0,0,0,0,
+ingr_0000000155,chicken thighs,logistic,87,3,0,6,3,0.03152222
+ingr_0000000156,paella,constant_absent,0,0,0,0,0,
+ingr_0000000157,colby cheese,constant_absent,0,0,0,0,0,
+ingr_0000000158,gumbo,constant_absent,0,0,0,0,0,
+ingr_0000000159,apple cider,constant_absent,0,0,0,0,0,
+ingr_0000000160,chow mein,constant_absent,0,0,0,0,0,
+ingr_0000000161,olive oil,logistic,1150,188,157,66,31,0.76655063
+ingr_0000000162,parsnips,logistic,6,0,0,0,0,
+ingr_0000000163,kidney beans,constant_absent,0,0,0,0,0,
+ingr_0000000164,chowders,constant_absent,0,0,0,0,0,
+ingr_0000000165,skim milk,constant_absent,0,0,0,0,0,
+ingr_0000000166,grapefruit juice,logistic,3,0,0,0,0,
+ingr_0000000167,tamales,constant_absent,0,0,0,0,0,
+ingr_0000000168,lasagna,constant_absent,0,0,0,0,0,
+ingr_0000000169,whole wheat bread,constant_absent,0,0,0,0,0,
+ingr_0000000170,gravy,constant_absent,0,0,0,0,0,
+ingr_0000000171,almond butter,constant_absent,0,0,0,0,0,
+ingr_0000000172,cherry pie,constant_absent,0,0,0,0,0,
+ingr_0000000173,chestnuts,constant_absent,0,0,0,0,0,
+ingr_0000000174,bread crumbs,constant_absent,0,0,0,0,0,
+ingr_0000000175,apple pie,constant_absent,0,0,0,0,0,
+ingr_0000000176,french dressing,constant_absent,0,0,0,0,0,
+ingr_0000000177,tempeh,logistic,3,0,0,0,0,
+ingr_0000000178,pies,constant_absent,0,0,0,0,0,
+ingr_0000000179,eggs,logistic,27,4,3,2,1,0.72142857
+ingr_0000000180,rice noodles,logistic,16,2,0,0,2,0.07742537
+ingr_0000000181,milk shakes,constant_absent,0,0,0,0,0,
+ingr_0000000182,soy yogurt,constant_absent,0,0,0,0,0,
+ingr_0000000183,chips,constant_absent,0,0,0,0,0,
+ingr_0000000184,ravioli,constant_absent,0,0,0,0,0,
+ingr_0000000185,collards,constant_absent,0,0,0,0,0,
+ingr_0000000186,green peas,constant_absent,0,0,0,0,0,
+ingr_0000000187,chickpeas,logistic,18,10,0,1,10,0.06683774
+ingr_0000000188,carrot cake,constant_absent,0,0,0,0,0,
+ingr_0000000189,vinegar,logistic,501,91,43,35,48,0.51111459
+ingr_0000000190,hamburgers,constant_absent,0,0,0,0,0,
+ingr_0000000191,cheesecake,constant_absent,0,0,0,0,0,
+ingr_0000000192,yam,logistic,64,14,2,6,12,0.22417147
+ingr_0000000193,hot dogs,constant_absent,0,0,0,0,0,
+ingr_0000000194,fried rice,logistic,20,3,0,0,3,0.04074657
+ingr_0000000195,wafers,constant_absent,0,0,0,0,0,
+ingr_0000000196,cod,logistic,2,0,0,0,0,
+ingr_0000000197,salads,constant_absent,0,0,0,0,0,
+ingr_0000000198,breadsticks,constant_absent,0,0,0,0,0,
+ingr_0000000199,swiss cheese,constant_absent,0,0,0,0,0,
+ingr_0000000200,buttermilk,logistic,6,2,0,0,2,0.00773810
+ingr_0000000201,blueberries,logistic,110,10,1,13,9,0.09689719
+ingr_0000000202,enchiladas,constant_absent,0,0,0,0,0,
+ingr_0000000203,chili,logistic,101,9,2,9,7,0.25887064
+ingr_0000000204,pork chops,constant_absent,0,0,0,0,0,
+ingr_0000000205,corn on the cob,logistic,35,68,28,0,40,0.93091363
+ingr_0000000206,muffins,constant_absent,0,0,0,0,0,
+ingr_0000000207,fried chicken,constant_absent,0,0,0,0,0,
+ingr_0000000208,ice cream cones,logistic,2,0,0,0,0,
+ingr_0000000209,pastrami,constant_absent,0,0,0,0,0,
+ingr_0000000210,chocolate milk,constant_absent,0,0,0,0,0,
+ingr_0000000211,plums,constant_absent,0,0,0,0,0,
+ingr_0000000212,burgers,constant_absent,0,0,0,0,0,
+ingr_0000000213,pears,logistic,51,6,0,1,6,0.01563705
+ingr_0000000214,seeds,constant_absent,0,0,0,0,0,
+ingr_0000000215,squid,constant_absent,0,0,0,0,0,
+ingr_0000000216,tostadas,constant_absent,0,0,0,0,0,
+ingr_0000000217,lamb,constant_absent,0,0,0,0,0,
+ingr_0000000218,brazil nuts,constant_absent,0,0,0,0,0,
+ingr_0000000219,macaroni,constant_absent,0,0,0,0,0,
+ingr_0000000220,pita bread,constant_absent,0,0,0,0,0,
+ingr_0000000221,vegetable oil,logistic,6,2,0,0,2,0.00773810
+ingr_0000000222,pine nuts,constant_absent,0,0,0,0,0,
+ingr_0000000223,macadamia nuts,constant_absent,0,0,0,0,0,
+ingr_0000000224,potato salad,constant_absent,0,0,0,0,0,
+ingr_0000000225,veggie burgers,constant_absent,0,0,0,0,0,
+ingr_0000000226,pasta sauce,constant_absent,0,0,0,0,0,
+ingr_0000000227,calamari,constant_absent,0,0,0,0,0,
+ingr_0000000228,cornmeal,constant_absent,0,0,0,0,0,
+ingr_0000000229,bologna,constant_absent,0,0,0,0,0,
+ingr_0000000230,frostings,constant_absent,0,0,0,0,0,
+ingr_0000000231,deprecated,constant_absent,0,0,0,0,0,
+ingr_0000000232,oysters,constant_absent,0,0,0,0,0,
+ingr_0000000233,vodka,constant_absent,0,0,0,0,0,
+ingr_0000000234,smoothies,constant_absent,0,0,0,0,0,
+ingr_0000000235,pecan pie,constant_absent,0,0,0,0,0,
+ingr_0000000236,roast beef,constant_absent,0,0,0,0,0,
+ingr_0000000237,hot chocolate,constant_absent,0,0,0,0,0,
+ingr_0000000238,hominy,logistic,10,0,0,0,0,
+ingr_0000000239,custard,constant_absent,0,0,0,0,0,
+ingr_0000000240,smoked salmon,constant_absent,0,0,0,0,0,
+ingr_0000000241,scones,constant_absent,0,0,0,0,0,
+ingr_0000000242,tortellini,constant_absent,0,0,0,0,0,
+ingr_0000000243,mozzarella cheese,logistic,1,0,0,0,0,
+ingr_0000000244,chicken breast,logistic,31,8,0,0,8,0.06714809
+ingr_0000000245,wheat bread,logistic,1,0,0,0,0,
+ingr_0000000246,baked beans,constant_absent,0,0,0,0,0,
+ingr_0000000247,blueberry pie,constant_absent,0,0,0,0,0,
+ingr_0000000248,hard boiled eggs,constant_absent,0,0,0,0,0,
+ingr_0000000249,cashews,constant_absent,0,0,0,0,0,
+ingr_0000000250,rolls,constant_absent,0,0,0,0,0,
+ingr_0000000251,tortilla chips,logistic,4,0,0,0,0,
+ingr_0000000252,broth,constant_absent,0,0,0,0,0,
+ingr_0000000253,tahini,constant_absent,0,0,0,0,0,
+ingr_0000000254,mashed potatoes,constant_absent,0,0,0,0,0,
+ingr_0000000255,nougat,constant_absent,0,0,0,0,0,
+ingr_0000000256,fish oil,constant_absent,0,0,0,0,0,
+ingr_0000000257,brownies,logistic,9,3,0,0,3,0.01003703
+ingr_0000000258,popcorn,constant_absent,0,0,0,0,0,
+ingr_0000000259,corned beef,constant_absent,0,0,0,0,0,
+ingr_0000000260,iced tea,constant_absent,0,0,0,0,0,
+ingr_0000000261,pumpkins,constant_absent,0,0,0,0,0,
+ingr_0000000262,yogurt,logistic,2,4,0,0,4,0.43532338
+ingr_0000000263,mousse,constant_absent,0,0,0,0,0,
+ingr_0000000264,bagels,logistic,19,1,0,0,1,1.00000000
+ingr_0000000265,sardines,constant_absent,0,0,0,0,0,
+ingr_0000000266,pot pies,constant_absent,0,0,0,0,0,
+ingr_0000000267,coconuts,constant_absent,0,0,0,0,0,
+ingr_0000000268,soft serve ice creams,constant_absent,0,0,0,0,0,
+ingr_0000000269,onion rings,constant_absent,0,0,0,0,0,
+ingr_0000000270,cocoa,constant_absent,0,0,0,0,0,
+ingr_0000000271,peaches,constant_absent,0,0,0,0,0,
+ingr_0000000272,cupcakes,constant_absent,0,0,0,0,0,
+ingr_0000000273,sandwiches,logistic,5,0,0,0,0,
+ingr_0000000274,trail mix,constant_absent,0,0,0,0,0,
+ingr_0000000275,frozen yogurt,logistic,2,0,0,0,0,
+ingr_0000000276,chocolate cake,constant_absent,0,0,0,0,0,
+ingr_0000000277,chimichangas,constant_absent,0,0,0,0,0,
+ingr_0000000278,beer,constant_absent,0,0,0,0,0,
+ingr_0000000279,omelets,constant_absent,0,0,0,0,0,
+ingr_0000000280,souffle,constant_absent,0,0,0,0,0,
+ingr_0000000281,edamame,constant_absent,0,0,0,0,0,
+ingr_0000000282,energy drinks,constant_absent,0,0,0,0,0,
+ingr_0000000283,salad dressing,constant_absent,0,0,0,0,0,
+ingr_0000000284,ribs,constant_absent,0,0,0,0,0,
+ingr_0000000285,trout,constant_absent,0,0,0,0,0,
+ingr_0000000286,romano cheese,constant_absent,0,0,0,0,0,
+ingr_0000000287,toast,constant_absent,0,1,0,0,1,0.00181159
+ingr_0000000288,empanadas,constant_absent,0,0,0,0,0,
+ingr_0000000289,ranch dressing,constant_absent,0,0,0,0,0,
+ingr_0000000290,cheddar cheese,constant_absent,0,0,0,0,0,
+ingr_0000000291,salt,logistic,1015,166,135,55,31,0.81491121
+ingr_0000000292,spreads,constant_absent,0,0,0,0,0,
+ingr_0000000293,sandwich cookies,constant_absent,0,0,0,0,0,
+ingr_0000000294,granola,logistic,29,3,0,0,3,0.07061939
+ingr_0000000295,provolone cheese,constant_absent,0,0,0,0,0,
+ingr_0000000296,sundaes,constant_absent,0,0,0,0,0,
+ingr_0000000297,pepperoni,logistic,2,0,0,0,0,
+ingr_0000000298,focaccia,constant_absent,0,0,0,0,0,
+ingr_0000000299,soy milk,constant_absent,0,0,0,0,0,
+ingr_0000000300,egg yolks,constant_absent,0,0,0,0,0,
+ingr_0000000301,english muffins,constant_absent,0,0,0,0,0,
+ingr_0000000302,pie crust,constant_absent,0,0,0,0,0,
+ingr_0000000303,chocolate chip cookies,constant_absent,0,0,0,0,0,
+ingr_0000000304,puddings,constant_absent,0,0,0,0,0,
+ingr_0000000305,fudge,constant_absent,0,0,0,0,0,
+ingr_0000000306,croutons,logistic,33,8,1,1,7,0.23193495
+ingr_0000000307,stuffing,constant_absent,0,0,0,0,0,
+ingr_0000000308,lamb chops,constant_absent,0,0,0,0,0,
+ingr_0000000309,rum,constant_absent,0,0,0,0,0,
+ingr_0000000310,corn chips,constant_absent,0,0,0,0,0,
+ingr_0000000311,granola bars,constant_absent,0,0,0,0,0,
+ingr_0000000312,pepper,logistic,517,109,51,63,58,0.47139987
+ingr_0000000313,peanut butter,constant_absent,0,0,0,0,0,
+ingr_0000000314,sourdough bread,constant_absent,0,0,0,0,0,
+ingr_0000000315,corn dogs,constant_absent,0,0,0,0,0,
+ingr_0000000316,roast chicken,constant_absent,0,0,0,0,0,
+ingr_0000000317,flounder,constant_absent,0,0,0,0,0,
+ingr_0000000318,flour,logistic,6,2,0,0,2,0.00773810
+ingr_0000000319,feta cheese,logistic,27,1,0,1,1,0.11111111
+ingr_0000000320,black beans,logistic,11,0,0,0,0,
+ingr_0000000321,water,constant_absent,0,0,0,0,0,
+ingr_0000000322,garlic bread,constant_absent,0,0,0,0,0,
+ingr_0000000323,salami,constant_absent,0,0,0,0,0,
+ingr_0000000324,chocolate,constant_absent,0,0,0,0,0,
+ingr_0000000325,nectarines,constant_absent,0,0,0,0,0,
+ingr_0000000326,chicken soup,constant_absent,0,0,0,0,0,
+ingr_0000000327,root beer,constant_absent,0,0,0,0,0,
+ingr_0000000328,sugar,logistic,23,20,0,0,20,0.03354561
+ingr_0000000329,pate nutrition,constant_absent,0,0,0,0,0,
+ingr_0000000330,haddock,constant_absent,0,0,0,0,0,
+ingr_0000000331,pancakes,constant_absent,0,0,0,0,0,
+ingr_0000000332,salmon,logistic,100,15,5,5,10,0.41163052
+ingr_0000000333,potato bread,constant_absent,0,0,0,0,0,
+ingr_0000000334,white bread,constant_absent,0,0,0,0,0,
+ingr_0000000335,eggplant,logistic,83,8,2,7,6,0.29360413
+ingr_0000000336,peanuts,constant_absent,0,0,0,0,0,
+ingr_0000000337,waffles,logistic,6,5,0,0,5,0.87142857
+ingr_0000000338,vinaigrette,logistic,58,6,0,1,6,0.22589680
+ingr_0000000339,grits,constant_absent,0,0,0,0,0,
+ingr_0000000340,lo mein,constant_absent,0,0,0,0,0,
+ingr_0000000341,cream,logistic,60,0,0,8,0,
+ingr_0000000342,turnips,logistic,11,7,0,0,7,0.23809222
+ingr_0000000343,cranberry juice,constant_absent,0,0,0,0,0,
+ingr_0000000344,peach,constant_absent,0,0,0,0,0,
+ingr_0000000345,roast pork,constant_absent,0,0,0,0,0,
+ingr_0000000346,turnover,constant_absent,0,0,0,0,0,
+ingr_0000000347,baby carrots,logistic,3,0,0,0,0,
+ingr_0000000348,egg salad,constant_absent,0,0,0,0,0,
+ingr_0000000349,mangos,logistic,18,0,0,0,0,
+ingr_0000000350,miso soup,constant_absent,0,0,0,0,0,
+ingr_0000000351,mackerel,constant_absent,0,0,0,0,0,
+ingr_0000000352,calzones,constant_absent,0,0,0,0,0,
+ingr_0000000353,burritos,constant_absent,0,0,0,0,0,
+ingr_0000000354,soy nuts,constant_absent,0,0,0,0,0,
+ingr_0000000355,crackers,constant_absent,0,0,0,0,0,
+ingr_0000000356,french fries,constant_absent,0,0,0,0,0,
+ingr_0000000357,lentils,logistic,5,9,0,0,9,0.03107773
+ingr_0000000358,mixed vegetables,constant_absent,0,0,0,0,0,
+ingr_0000000359,honey,constant_absent,0,0,0,0,0,
+ingr_0000000360,risotto,constant_absent,0,0,0,0,0,
+ingr_0000000361,roast turkey,constant_absent,0,0,0,0,0,
+ingr_0000000362,ice creams,constant_absent,0,0,0,0,0,
+ingr_0000000363,meatloaf,constant_absent,0,0,0,0,0,
+ingr_0000000364,sunflower seeds,constant_absent,0,4,0,0,4,0.00724638
+ingr_0000000365,quiche,constant_absent,0,0,0,0,0,
+ingr_0000000366,sauerkraut,constant_absent,0,0,0,0,0,
+ingr_0000000367,lime,logistic,184,22,6,14,16,0.24731935
+ingr_0000000368,donuts,constant_absent,0,0,0,0,0,
+ingr_0000000369,fritters,constant_absent,0,0,0,0,0,
+ingr_0000000370,mahi mahi,constant_absent,0,0,0,0,0,
+ingr_0000000371,dumplings,constant_absent,0,0,0,0,0,
+ingr_0000000372,chilaquiles,logistic,2,2,0,0,2,0.06824713
+ingr_0000000373,snapper,constant_absent,0,0,0,0,0,
+ingr_0000000374,peas,constant_absent,0,0,0,0,0,
+ingr_0000000375,fruit salad,logistic,2,0,0,0,0,
+ingr_0000000376,naan,constant_absent,0,0,0,0,0,
+ingr_0000000377,quinoa,logistic,116,7,2,21,5,0.20598091
+ingr_0000000378,catfish,constant_absent,0,0,0,0,0,
+ingr_0000000379,lima beans,constant_absent,0,0,0,0,0,
+ingr_0000000380,pizza,logistic,52,18,4,3,14,0.28309295
+ingr_0000000381,gouda cheese,constant_absent,0,0,0,0,0,
+ingr_0000000382,cheeseburgers,constant_absent,0,0,0,0,0,
+ingr_0000000383,italian dressing,constant_absent,0,0,0,0,0,
+ingr_0000000384,coffee,constant_absent,0,0,0,0,0,
+ingr_0000000385,curries,constant_absent,0,0,0,0,0,
+ingr_0000000386,eel,constant_absent,0,0,0,0,0,
+ingr_0000000387,candies,constant_absent,0,0,0,0,0,
+ingr_0000000388,fried eggs,constant_absent,0,0,0,0,0,
+ingr_0000000389,chicken drumsticks,constant_absent,0,0,0,0,0,
+ingr_0000000390,margarita,constant_absent,0,0,0,0,0,
+ingr_0000000391,cobbler,constant_absent,0,0,0,0,0,
+ingr_0000000392,pepperoni pizza,logistic,47,2,0,2,2,0.01388889
+ingr_0000000393,teriyaki sauce,constant_absent,0,0,0,0,0,
+ingr_0000000394,gorgonzola cheese,constant_absent,0,0,0,0,0,
+ingr_0000000395,string cheese,constant_absent,0,0,0,0,0,
+ingr_0000000396,wheat beer,constant_absent,0,0,0,0,0,
+ingr_0000000397,gyros,constant_absent,0,0,0,0,0,
+ingr_0000000398,champagne,constant_absent,0,0,0,0,0,
+ingr_0000000399,raisin bread,constant_absent,0,0,0,0,0,
+ingr_0000000400,cornbread,constant_absent,0,0,0,0,0,
+ingr_0000000401,wraps,constant_absent,0,0,0,0,0,
+ingr_0000000402,tuna,logistic,16,0,0,0,0,
+ingr_0000000403,fruit cocktail,constant_absent,0,0,0,0,0,
+ingr_0000000404,potato skins,constant_absent,0,0,0,0,0,
+ingr_0000000405,seaweed,constant_absent,0,0,0,0,0,
+ingr_0000000406,sherbet,constant_absent,0,0,0,0,0,
+ingr_0000000407,horseradish,constant_absent,0,0,0,0,0,
+ingr_0000000408,jambalaya,constant_absent,0,0,0,0,0,
+ingr_0000000409,greek salad,logistic,5,0,0,0,0,
+ingr_0000000410,goulash,constant_absent,0,0,0,0,0,
+ingr_0000000411,stews,constant_absent,0,0,0,0,0,
+ingr_0000000412,havarti cheese,constant_absent,0,0,0,0,0,
+ingr_0000000413,pilaf,constant_absent,0,4,0,0,4,0.00724638
+ingr_0000000414,chutney,constant_absent,0,0,0,0,0,
+ingr_0000000415,cereal,logistic,3,0,0,0,0,
+ingr_0000000416,ground chicken,constant_absent,0,0,0,0,0,
+ingr_0000000417,fajitas,constant_absent,0,0,0,0,0,
+ingr_0000000418,chicken wings,constant_absent,0,0,0,0,0,
+ingr_0000000419,hard cider,constant_absent,0,0,0,0,0,
+ingr_0000000420,ice pop,constant_absent,0,0,0,0,0,
+ingr_0000000421,ground turkey,logistic,10,0,0,0,0,
+ingr_0000000422,crab,constant_absent,0,0,0,0,0,
+ingr_0000000423,plate only,constant_absent,0,0,0,0,0,
+ingr_0000000424,prunes,constant_absent,0,0,0,0,0,
+ingr_0000000425,goat cheese,logistic,19,0,0,1,0,
+ingr_0000000426,tomato soup,constant_absent,0,0,0,0,0,
+ingr_0000000427,muesli,constant_absent,0,0,0,0,0,
+ingr_0000000428,white wine,logistic,33,0,0,3,0,
+ingr_0000000429,gnocchi,constant_absent,0,0,0,0,0,
+ingr_0000000430,apricots,constant_absent,0,0,0,0,0,
+ingr_0000000431,licorice,constant_absent,0,0,0,0,0,
+ingr_0000000432,red potatoes,constant_absent,0,0,0,0,0,
+ingr_0000000433,roasted potatoes,logistic,117,21,4,9,17,0.12728776
+ingr_0000000434,sour cream,logistic,48,0,0,1,0,
+ingr_0000000435,jerky,constant_absent,0,0,0,0,0,
+ingr_0000000436,coffee creamer,constant_absent,0,0,0,0,0,
+ingr_0000000437,sweet potato,logistic,130,35,14,16,21,0.54690684
+ingr_0000000438,chicken nuggets,constant_absent,0,0,0,0,0,
+ingr_0000000439,anchovies,constant_absent,0,0,0,0,0,
+ingr_0000000440,grapes,logistic,69,37,20,5,17,0.77846328
+ingr_0000000441,butter,logistic,33,0,0,3,0,
+ingr_0000000442,hummus,constant_absent,0,0,0,0,0,
+ingr_0000000443,crispbread,constant_absent,0,0,0,0,0,
+ingr_0000000444,dates,constant_absent,0,0,0,0,0,
+ingr_0000000445,papayas,constant_absent,0,0,0,0,0,
+ingr_0000000446,stout beer,constant_absent,0,0,0,0,0,
+ingr_0000000447,nutrition bars,constant_absent,0,0,0,0,0,
+ingr_0000000448,jalapenos,logistic,179,15,0,45,15,0.04533628
+ingr_0000000449,cappuccino,constant_absent,0,0,0,0,0,
+ingr_0000000450,buns,constant_absent,0,0,0,0,0,
+ingr_0000000451,taco shells,constant_absent,0,0,0,0,0,
+ingr_0000000452,maple syrup,constant_absent,0,0,0,0,0,
+ingr_0000000453,deprecated,logistic,8,7,2,0,5,0.53113925
+ingr_0000000454,rice cakes,constant_absent,0,0,0,0,0,
+ingr_0000000455,cookies,logistic,5,0,0,0,0,
+ingr_0000000456,barley,constant_absent,0,0,0,0,0,
+ingr_0000000457,sun dried tomatoes,logistic,10,0,0,0,0,
+ingr_0000000458,deprecated,constant_absent,0,8,0,0,8,0.01449275
+ingr_0000000459,cereal bars,constant_absent,0,0,0,0,0,
+ingr_0000000460,nectar,constant_absent,0,0,0,0,0,
+ingr_0000000461,samosas,constant_absent,0,0,0,0,0,
+ingr_0000000462,pork,logistic,106,36,7,12,29,0.25238325
+ingr_0000000463,beets,logistic,14,0,0,0,0,
+ingr_0000000464,baked potatoes,constant_absent,0,0,0,0,0,
+ingr_0000000465,american cheese,constant_absent,0,0,0,0,0,
+ingr_0000000466,pistachios,constant_absent,0,0,0,0,0,
+ingr_0000000467,relish,constant_absent,0,0,0,0,0,
+ingr_0000000468,camembert cheese,constant_absent,0,0,0,0,0,
+ingr_0000000469,carp,constant_absent,0,0,0,0,0,
+ingr_0000000470,deprecated,constant_absent,0,0,0,0,0,
+ingr_0000000471,cherry tomatoes,logistic,337,78,43,38,35,0.49421754
+ingr_0000000472,couscous,logistic,24,0,0,0,0,
+ingr_0000000473,cranberries,logistic,40,15,0,2,15,0.18274404
+ingr_0000000474,quesadillas,constant_absent,0,0,0,0,0,
+ingr_0000000475,salsa,logistic,14,2,2,0,0,1.00000000
+ingr_0000000476,almond milk,constant_absent,0,0,0,0,0,
+ingr_0000000477,light beer,constant_absent,0,0,0,0,0,
+ingr_0000000478,sweet rolls,constant_absent,0,0,0,0,0,
+ingr_0000000479,challah,constant_absent,0,0,0,0,0,
+ingr_0000000480,ice cream soda,constant_absent,0,0,0,0,0,
+ingr_0000000481,flatbread,constant_absent,0,0,0,0,0,
+ingr_0000000482,rice,constant_absent,0,0,0,0,0,
+ingr_0000000483,water chestnuts,constant_absent,0,0,0,0,0,
+ingr_0000000484,chicken salad,logistic,3,2,0,0,2,0.01983633
+ingr_0000000485,zucchini,logistic,103,5,0,6,5,0.02471429
+ingr_0000000486,cakes,constant_absent,0,0,0,0,0,
+ingr_0000000487,crepes,constant_absent,0,0,0,0,0,
+ingr_0000000488,mexican cheese,constant_absent,0,0,0,0,0,
+ingr_0000000489,lobster,constant_absent,0,0,0,0,0,
+ingr_0000000490,tea,constant_absent,0,0,0,0,0,
+ingr_0000000491,nachos,constant_absent,0,0,0,0,0,
+ingr_0000000492,taco salad,constant_absent,0,0,0,0,0,
+ingr_0000000493,lager,constant_absent,0,0,0,0,0,
+ingr_0000000494,jams,constant_absent,0,0,0,0,0,
+ingr_0000000495,cream cheese,logistic,16,1,0,0,1,1.00000000
+ingr_0000000496,capers,constant_absent,0,0,0,0,0,
+ingr_0000000497,halibut,constant_absent,0,0,0,0,0,
+ingr_0000000498,orange juice,logistic,23,9,0,0,9,0.10579758
+ingr_0000000499,latte,constant_absent,0,0,0,0,0,
+ingr_0000000500,taquitos,constant_absent,0,0,0,0,0,
+ingr_0000000501,cherries,constant_absent,0,0,0,0,0,
+ingr_0000000502,milk,logistic,16,0,0,0,0,
+ingr_0000000503,applesauce,constant_absent,0,0,0,0,0,
+ingr_0000000504,vegetable juice,constant_absent,0,0,0,0,0,
+ingr_0000000505,meatballs,constant_absent,0,0,0,0,0,
+ingr_0000000506,pinto beans,constant_absent,0,0,0,0,0,
+ingr_0000000507,mandarin oranges,logistic,23,0,0,1,0,
+ingr_0000000508,soy sauce,logistic,75,36,1,8,35,0.11146546
+ingr_0000000509,tempura,constant_absent,0,0,0,0,0,
+ingr_0000000510,chicken apple sausage,logistic,39,0,0,2,0,
+ingr_0000000511,spinach (cooked),logistic,130,5,0,7,5,0.07964819
+ingr_0000000512,kimchi,logistic,8,0,0,0,0,
+ingr_0000000513,millet,logistic,117,31,4,5,27,0.25475735
+ingr_0000000514,wheat berry,logistic,247,6,0,41,6,0.02052280
+ingr_0000000515,arugula,logistic,373,54,24,35,30,0.32764112
+ingr_0000000516,rosemary,logistic,91,23,1,11,22,0.12552174
+ingr_0000000517,chard,logistic,144,32,11,23,21,0.27854680
+ingr_0000000518,thyme,logistic,235,21,5,26,16,0.15194875
+ingr_0000000519,oregano,logistic,33,0,0,3,0,
+ingr_0000000520,lemon juice,logistic,418,73,30,50,43,0.39975858
+ingr_0000000521,basil,logistic,85,34,2,14,32,0.19616274
+ingr_0000000522,tatsoi,logistic,16,4,0,0,4,0.01561477
+ingr_0000000523,cilantro,logistic,152,8,0,20,8,0.02000034
+ingr_0000000524,parsley,logistic,345,66,17,43,49,0.28415374
+ingr_0000000525,bok choy,logistic,176,25,3,14,22,0.10414888
+ingr_0000000526,mustard greens,logistic,80,17,0,11,17,0.06356547
+ingr_0000000527,chive,logistic,104,24,2,14,22,0.11354345
+ingr_0000000528,celery root,logistic,15,0,0,0,0,
+ingr_0000000529,chayote squash,logistic,15,1,0,0,1,0.00781250
+ingr_0000000530,endive,constant_absent,0,0,0,0,0,
+ingr_0000000531,pumpkin seeds,logistic,32,0,0,2,0,
+ingr_0000000532,pesto,logistic,3,4,0,0,4,0.01458699
+ingr_0000000533,orzo,constant_absent,0,0,0,0,0,
+ingr_0000000534,country rice,logistic,30,8,0,0,8,0.04198821
+ingr_0000000535,green onions,logistic,79,24,1,14,23,0.11059689
+ingr_0000000536,banana with peel,logistic,1,0,0,0,0,
+ingr_0000000537,orange with peel,logistic,1,0,0,0,0,
+ingr_0000000538,jicama,logistic,27,0,0,0,0,
+ingr_0000000539,nopales,logistic,27,0,0,0,0,
+ingr_0000000540,ginger,logistic,62,6,0,3,6,0.03862037
+ingr_0000000541,tomatillo,logistic,27,7,0,0,7,0.03690082
+ingr_0000000542,white beans,logistic,23,0,0,1,0,
+ingr_0000000543,chia seeds,logistic,17,0,0,0,0,
+ingr_0000000544,corn starch,constant_absent,0,0,0,0,0,
+ingr_0000000545,greek yogurt,logistic,16,0,0,0,0,
+ingr_0000000546,balsamic vinegar,constant_absent,0,1,0,0,1,0.00181159
+ingr_0000000547,corn nuts,constant_absent,0,0,0,0,0,
+ingr_0000000548,coconut milk,constant_absent,0,0,0,0,0,
+ingr_0000000549,pizza dough,constant_absent,0,0,0,0,0,
+ingr_0000000550,fennel,constant_absent,0,0,0,0,0,
+ingr_0000000551,pizza sauce,constant_absent,0,0,0,0,0,
+ingr_0000000552,pomegranate,constant_absent,0,0,0,0,0,
+ingr_0000000553,nut cheese,constant_absent,0,0,0,0,0,
+ingr_0000000554,soy sausage,constant_absent,0,0,0,0,0,
+ingr_0000000555,oil,constant_absent,0,0,0,0,0,

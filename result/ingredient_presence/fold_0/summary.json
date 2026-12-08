@@ -1,0 +1,65 @@
+{
+  "created_at_utc": "2026-12-08T10:46:52.026420+00:00",
+  "scope": "One outer validation fold of ingredient presence; not a nutrition estimate",
+  "validation_fold": 0,
+  "training_count": 2201,
+  "validation_count": 552,
+  "training_group_count": 64,
+  "validation_group_count": 15,
+  "group_overlap_count": 0,
+  "feature_dim": 512,
+  "ingredient_count": 555,
+  "probability_shape": [
+    552,
+    555
+  ],
+  "probability_dtype": "float32",
+  "probabilities_finite_and_in_unit_interval": true,
+  "model": {
+    "classifier": "independent binary LogisticRegression",
+    "C": 1.0,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "tol": 0.0001,
+    "class_weight": null,
+    "standard_scaler_fit_scope": "outer training rows only",
+    "hyperparameter_selection": "fixed initial baseline; no validation tuning",
+    "convergence_warning_count": 0,
+    "logistic_ingredient_count": 192,
+    "constant_absent_count": 363,
+    "constant_present_count": 0
+  },
+  "official_test_features_loaded": false,
+  "official_test_rows_used": false,
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.6.0"
+  },
+  "metrics": {
+    "threshold": 0.5,
+    "micro_precision_at_0_5": 0.43302063789868667,
+    "micro_recall_at_0_5": 0.3740680713128039,
+    "micro_f1_at_0_5": 0.4013913043478261,
+    "micro_average_precision": 0.3561451221340454,
+    "macro_average_precision_on_validation_positive_labels": 0.26664716523457815,
+    "validation_positive_ingredient_count": 138,
+    "validation_positive_ingredients_unseen_in_training": 5,
+    "brier_score_all_cells": 0.009668637998402119
+  },
+  "paths": {
+    "probabilities": "data/features/ingredient_presence/fold_0.npz",
+    "model": ".local/models/ingredient_presence/fold_0.joblib"
+  },
+  "sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+    "supervision": "6f042b85430e356ee9fa93202b4e6aa47d281ce7a4431d22d22f8f78dd5c8c5c",
+    "vocabulary": "57b74d365ccc8ef9c04c4791ec8f98b4ac6a6eb1d10615451118ba7a718e4b3d",
+    "probabilities": "0dbdd7d4cebcf2a8383f8a4c64b84d798cf7a1d6657a05e701e8d777807b5634",
+    "model": "4c901ffd876329e1b2c7ee607144298e4ff2041980a2aecd78b8a4c9bd62929a"
+  },
+  "runtime_seconds": 3.168
+}
