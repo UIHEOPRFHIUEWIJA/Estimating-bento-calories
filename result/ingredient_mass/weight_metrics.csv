@@ -1,0 +1,3 @@
+model,n_dishes,ingredient_l1_error_g_per_dish,positive_ingredient_mae_g,false_positive_mass_g_per_dish,total_mass_mae_g,total_mass_rmse_g,total_mass_bias_g,mean_true_total_mass_g,mean_predicted_total_mass_g
+chain,2753,454.00541234,21.76926301,293.80008415,154.38516641,206.00126934,143.40969341,217.03014893,360.43984234
+ingredient_mass_direct,2753,440.46981169,22.43676114,275.35220153,130.59945702,146.92531968,115.28950821,217.03014893,332.31965714

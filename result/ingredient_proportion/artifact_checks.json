@@ -1,0 +1,14 @@
+{
+  "automated_tests_passed": 62,
+  "ids_and_folds_aligned": true,
+  "five_outer_and_twenty_inner_group_splits_verified": true,
+  "models_and_training_scalers_reloaded_and_checked": true,
+  "unseen_ingredients_zero": true,
+  "share_sums_one": true,
+  "all_ingredient_mass_sums_match_shared_predicted_total": true,
+  "all_nutrition_csvs_match_predicted_masses_and_dictionary": true,
+  "mae_and_rmse_independently_recomputed": true,
+  "old_input_and_result_hashes_unchanged": true,
+  "official_test_rows_used": false,
+  "max_mass_allocation_error_g": 2.2737367544323206e-13
+}

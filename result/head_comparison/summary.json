@@ -1,0 +1,869 @@
+{
+  "created_at_utc": "2026-12-08T13:01:19.283105+00:00",
+  "scope": "Grouped nested OOF comparison of Ridge and small NN heads on frozen ResNet-18 features",
+  "cohort_count": 2753,
+  "feature_dim": 512,
+  "group_count": 79,
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "base_seed": 42,
+  "repeat_seeds_without_retuning": [
+    43,
+    44
+  ],
+  "cpu_threads": 2,
+  "device": "cpu",
+  "official_test_rows_used": false,
+  "official_test_features_loaded": false,
+  "backbone_frozen": true,
+  "strict_original_paper_reproduction": false,
+  "nn_architecture": "Linear(512, hidden) -> ReLU -> Linear(hidden, 4 direct or 5 density-mass)",
+  "nn_training_loss": "Mean squared error on train-only standardized regression targets; Adam with L2 weight decay",
+  "nn_target_scaling": "Fit only within current training rows; inverse-transform before nutrition calculation",
+  "nn_epoch_selection": "Inner group early stopping on standardized nutrient MAE; outer refit uses rounded median best inner epoch of winning configuration",
+  "selection_criterion": "Four nutrient MAEs divided by inner-training nutrient standard deviations; average over nutrients and then four group folds",
+  "nn_grid": [
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20
+    },
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20
+    }
+  ],
+  "ridge_alpha_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0,
+    100000.0
+  ],
+  "inference_rule": "Direct outputs clipped nonnegative; density-mass outputs clipped then predicted mass multiplied by four predicted densities",
+  "timing_scope": "CPU fit and inference after feature loading; NN framework warmup and repeat-seed fits excluded from primary per-model timing; no shared encoder cost",
+  "choices": [
+    {
+      "model": "ridge_direct",
+      "validation_fold": 0,
+      "fit_count": 2201,
+      "validation_count": 552,
+      "inner_standardized_mae": 0.5109125801117719,
+      "selection_seconds": 0.766443100059405,
+      "refit_seconds": 0.027234000153839588,
+      "inference_seconds": 0.0017222000751644373,
+      "alpha": 1000.0
+    },
+    {
+      "model": "ridge_direct",
+      "validation_fold": 1,
+      "fit_count": 2204,
+      "validation_count": 549,
+      "inner_standardized_mae": 0.5076738902483404,
+      "selection_seconds": 0.7218982998747379,
+      "refit_seconds": 0.022485699970275164,
+      "inference_seconds": 0.0015483999159187078,
+      "alpha": 1000.0
+    },
+    {
+      "model": "ridge_direct",
+      "validation_fold": 2,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.48333504501263,
+      "selection_seconds": 0.7171120999846607,
+      "refit_seconds": 0.024463600013405085,
+      "inference_seconds": 0.001770900096744299,
+      "alpha": 1000.0
+    },
+    {
+      "model": "ridge_direct",
+      "validation_fold": 3,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.49330617135333427,
+      "selection_seconds": 0.7178323999978602,
+      "refit_seconds": 0.023146399995312095,
+      "inference_seconds": 0.0016071000136435032,
+      "alpha": 1000.0
+    },
+    {
+      "model": "ridge_direct",
+      "validation_fold": 4,
+      "fit_count": 2203,
+      "validation_count": 550,
+      "inner_standardized_mae": 0.5054283695851562,
+      "selection_seconds": 0.6581881002057344,
+      "refit_seconds": 0.021596699953079224,
+      "inference_seconds": 0.0019753999076783657,
+      "alpha": 1000.0
+    },
+    {
+      "model": "nn_direct",
+      "validation_fold": 0,
+      "fit_count": 2201,
+      "validation_count": 552,
+      "inner_standardized_mae": 0.49404477856014123,
+      "selection_seconds": 3.6658030000980943,
+      "refit_seconds": 0.09489280008710921,
+      "inference_seconds": 0.0020045998971909285,
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 11,
+      "refit_seed": 92
+    },
+    {
+      "model": "nn_direct",
+      "validation_fold": 1,
+      "fit_count": 2204,
+      "validation_count": 549,
+      "inner_standardized_mae": 0.48647936389978014,
+      "selection_seconds": 3.296065399888903,
+      "refit_seconds": 0.07366960006766021,
+      "inference_seconds": 0.0019423000048846006,
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 8,
+      "refit_seed": 192
+    },
+    {
+      "model": "nn_direct",
+      "validation_fold": 2,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.4625492952463467,
+      "selection_seconds": 3.1908323999959975,
+      "refit_seconds": 0.063154999865219,
+      "inference_seconds": 0.0020546000450849533,
+      "hidden_dim": 64,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 8,
+      "refit_seed": 292
+    },
+    {
+      "model": "nn_direct",
+      "validation_fold": 3,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.47844861091280777,
+      "selection_seconds": 3.567902699811384,
+      "refit_seconds": 0.07577649992890656,
+      "inference_seconds": 0.001961899921298027,
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 9,
+      "refit_seed": 392
+    },
+    {
+      "model": "nn_direct",
+      "validation_fold": 4,
+      "fit_count": 2203,
+      "validation_count": 550,
+      "inner_standardized_mae": 0.47274909684296323,
+      "selection_seconds": 3.7016760997939855,
+      "refit_seconds": 0.07845359994098544,
+      "inference_seconds": 0.002228999976068735,
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 9,
+      "refit_seed": 492
+    },
+    {
+      "model": "ridge_density_mass",
+      "validation_fold": 0,
+      "fit_count": 2201,
+      "validation_count": 552,
+      "inner_standardized_mae": 0.5603164632973179,
+      "selection_seconds": 0.6694696000777185,
+      "refit_seconds": 0.024074300192296505,
+      "inference_seconds": 0.0016611001919955015,
+      "alpha": 1000.0
+    },
+    {
+      "model": "ridge_density_mass",
+      "validation_fold": 1,
+      "fit_count": 2204,
+      "validation_count": 549,
+      "inner_standardized_mae": 0.5661087934075792,
+      "selection_seconds": 0.6513373998459429,
+      "refit_seconds": 0.023145999992266297,
+      "inference_seconds": 0.0016003998462110758,
+      "alpha": 1000.0
+    },
+    {
+      "model": "ridge_density_mass",
+      "validation_fold": 2,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.538915866086169,
+      "selection_seconds": 0.6641474000643939,
+      "refit_seconds": 0.021217700093984604,
+      "inference_seconds": 0.001743400003761053,
+      "alpha": 10000.0
+    },
+    {
+      "model": "ridge_density_mass",
+      "validation_fold": 3,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.546582339537306,
+      "selection_seconds": 0.6522423999849707,
+      "refit_seconds": 0.021595099940896034,
+      "inference_seconds": 0.001520700054243207,
+      "alpha": 10000.0
+    },
+    {
+      "model": "ridge_density_mass",
+      "validation_fold": 4,
+      "fit_count": 2203,
+      "validation_count": 550,
+      "inner_standardized_mae": 0.5609339507430922,
+      "selection_seconds": 0.7746566999703646,
+      "refit_seconds": 0.026476100087165833,
+      "inference_seconds": 0.00232559978030622,
+      "alpha": 10000.0
+    },
+    {
+      "model": "nn_density_mass",
+      "validation_fold": 0,
+      "fit_count": 2201,
+      "validation_count": 552,
+      "inner_standardized_mae": 0.5234832114727235,
+      "selection_seconds": 3.7591385999694467,
+      "refit_seconds": 0.0995187999214977,
+      "inference_seconds": 0.0023262000177055597,
+      "hidden_dim": 64,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 15,
+      "refit_seed": 92
+    },
+    {
+      "model": "nn_density_mass",
+      "validation_fold": 1,
+      "fit_count": 2204,
+      "validation_count": 549,
+      "inner_standardized_mae": 0.5203835702506121,
+      "selection_seconds": 3.4648552001453936,
+      "refit_seconds": 0.0727812999393791,
+      "inference_seconds": 0.001926500117406249,
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 8,
+      "refit_seed": 192
+    },
+    {
+      "model": "nn_density_mass",
+      "validation_fold": 2,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.501715512439175,
+      "selection_seconds": 3.6694636000320315,
+      "refit_seconds": 0.09450450004078448,
+      "inference_seconds": 0.001817299984395504,
+      "hidden_dim": 64,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 13,
+      "refit_seed": 292
+    },
+    {
+      "model": "nn_density_mass",
+      "validation_fold": 3,
+      "fit_count": 2202,
+      "validation_count": 551,
+      "inner_standardized_mae": 0.5116932626267662,
+      "selection_seconds": 3.8411433999426663,
+      "refit_seconds": 0.11273219995200634,
+      "inference_seconds": 0.0021530999802052975,
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 14,
+      "refit_seed": 392
+    },
+    {
+      "model": "nn_density_mass",
+      "validation_fold": 4,
+      "fit_count": 2203,
+      "validation_count": 550,
+      "inner_standardized_mae": 0.5112181289689145,
+      "selection_seconds": 3.9068995998241007,
+      "refit_seconds": 0.0859521001111716,
+      "inference_seconds": 0.0022456999868154526,
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "refit_epochs": 10,
+      "refit_seed": 492
+    }
+  ],
+  "metrics": [
+    {
+      "model": "nn_density_mass",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 102.58958788933288,
+      "rmse": 146.59629145978946,
+      "median_absolute_error": 69.0597916889019,
+      "p90_absolute_error": 236.0398679460881
+    },
+    {
+      "model": "nn_density_mass",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 7.338578813283997,
+      "rmse": 10.861214284727595,
+      "median_absolute_error": 4.920818095720051,
+      "p90_absolute_error": 17.537403583973056
+    },
+    {
+      "model": "nn_density_mass",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.89670447391098,
+      "rmse": 12.312207687641022,
+      "median_absolute_error": 6.385533381187997,
+      "p90_absolute_error": 19.775745225814536
+    },
+    {
+      "model": "nn_density_mass",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.887142922265076,
+      "rmse": 14.053539954959406,
+      "median_absolute_error": 5.467467120020046,
+      "p90_absolute_error": 20.813233970758073
+    },
+    {
+      "model": "nn_density_mass_seed_43",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 103.15817830280845,
+      "rmse": 146.92541553502807,
+      "median_absolute_error": 71.28104507623357,
+      "p90_absolute_error": 243.22286460867275
+    },
+    {
+      "model": "nn_density_mass_seed_43",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 7.324780960373382,
+      "rmse": 10.860288880890103,
+      "median_absolute_error": 4.80739688873291,
+      "p90_absolute_error": 17.825213502627236
+    },
+    {
+      "model": "nn_density_mass_seed_43",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.751719123606224,
+      "rmse": 12.086149413097251,
+      "median_absolute_error": 6.3113691574690165,
+      "p90_absolute_error": 19.95824342627603
+    },
+    {
+      "model": "nn_density_mass_seed_43",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.918676935718404,
+      "rmse": 14.071571991094903,
+      "median_absolute_error": 5.483470520964602,
+      "p90_absolute_error": 21.00291523335
+    },
+    {
+      "model": "nn_density_mass_seed_44",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 104.56931236987143,
+      "rmse": 148.58188919913135,
+      "median_absolute_error": 72.00615104885946,
+      "p90_absolute_error": 236.51435682479644
+    },
+    {
+      "model": "nn_density_mass_seed_44",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 7.378873702405839,
+      "rmse": 10.95226278203207,
+      "median_absolute_error": 4.813176067415839,
+      "p90_absolute_error": 17.709781539618515
+    },
+    {
+      "model": "nn_density_mass_seed_44",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.931735155736447,
+      "rmse": 12.272186191888528,
+      "median_absolute_error": 6.481062498164192,
+      "p90_absolute_error": 20.084469412151343
+    },
+    {
+      "model": "nn_density_mass_seed_44",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.001973087962872,
+      "rmse": 14.113445146848623,
+      "median_absolute_error": 5.560426339919104,
+      "p90_absolute_error": 20.608815939206035
+    },
+    {
+      "model": "nn_direct",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 93.29109109894301,
+      "rmse": 132.7906461907923,
+      "median_absolute_error": 61.86003875732422,
+      "p90_absolute_error": 209.68459472656255
+    },
+    {
+      "model": "nn_direct",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 6.573728290319854,
+      "rmse": 9.647080863191816,
+      "median_absolute_error": 4.425556182861328,
+      "p90_absolute_error": 14.917636871337892
+    },
+    {
+      "model": "nn_direct",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.217337372952642,
+      "rmse": 11.245949025831072,
+      "median_absolute_error": 6.264684677124023,
+      "p90_absolute_error": 17.880197906494146
+    },
+    {
+      "model": "nn_direct",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.002629253446319,
+      "rmse": 13.90763072560138,
+      "median_absolute_error": 5.545724868774414,
+      "p90_absolute_error": 21.313582611083984
+    },
+    {
+      "model": "nn_direct_seed_43",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 92.14180862574503,
+      "rmse": 131.63785653609307,
+      "median_absolute_error": 61.98030090332031,
+      "p90_absolute_error": 212.26348266601565
+    },
+    {
+      "model": "nn_direct_seed_43",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 6.440952054673147,
+      "rmse": 9.59506119800119,
+      "median_absolute_error": 4.346254825592041,
+      "p90_absolute_error": 14.957636260986332
+    },
+    {
+      "model": "nn_direct_seed_43",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.321647541009531,
+      "rmse": 11.383921568610374,
+      "median_absolute_error": 6.143616676330566,
+      "p90_absolute_error": 18.40017967224122
+    },
+    {
+      "model": "nn_direct_seed_43",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.01314758297761,
+      "rmse": 13.929872656209593,
+      "median_absolute_error": 5.763607025146484,
+      "p90_absolute_error": 21.36092081069947
+    },
+    {
+      "model": "nn_direct_seed_44",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 92.82816369807205,
+      "rmse": 132.56415289171946,
+      "median_absolute_error": 62.002952575683594,
+      "p90_absolute_error": 213.16240234375002
+    },
+    {
+      "model": "nn_direct_seed_44",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 6.506091973603941,
+      "rmse": 9.60496901436954,
+      "median_absolute_error": 4.511185646057129,
+      "p90_absolute_error": 14.99259657859803
+    },
+    {
+      "model": "nn_direct_seed_44",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.24821531090884,
+      "rmse": 11.294538131215594,
+      "median_absolute_error": 6.049633502960205,
+      "p90_absolute_error": 18.017164611816412
+    },
+    {
+      "model": "nn_direct_seed_44",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.922701726206489,
+      "rmse": 13.858530692518409,
+      "median_absolute_error": 5.5724486112594604,
+      "p90_absolute_error": 20.846938514709475
+    },
+    {
+      "model": "ridge_density_mass",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 110.75339245911435,
+      "rmse": 151.17258579995985,
+      "median_absolute_error": 81.07616126190618,
+      "p90_absolute_error": 245.22998679240078
+    },
+    {
+      "model": "ridge_density_mass",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 7.956371427061458,
+      "rmse": 11.134361009760168,
+      "median_absolute_error": 5.757327324353845,
+      "p90_absolute_error": 17.66789139662237
+    },
+    {
+      "model": "ridge_density_mass",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.35813116172787,
+      "rmse": 12.389899632460539,
+      "median_absolute_error": 7.41605633723273,
+      "p90_absolute_error": 19.301757851347816
+    },
+    {
+      "model": "ridge_density_mass",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.700138080833845,
+      "rmse": 14.718152569429856,
+      "median_absolute_error": 6.655634147718935,
+      "p90_absolute_error": 20.83460328157299
+    },
+    {
+      "model": "ridge_direct",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 96.18977827656772,
+      "rmse": 134.16675672026372,
+      "median_absolute_error": 69.04557857485656,
+      "p90_absolute_error": 209.60848806243837
+    },
+    {
+      "model": "ridge_direct",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 6.747439725686208,
+      "rmse": 9.852727987150523,
+      "median_absolute_error": 4.768862183700428,
+      "p90_absolute_error": 14.961033755337466
+    },
+    {
+      "model": "ridge_direct",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.614107992223204,
+      "rmse": 11.504531553228885,
+      "median_absolute_error": 6.663491367399722,
+      "p90_absolute_error": 17.977931772590093
+    },
+    {
+      "model": "ridge_direct",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.272490527984552,
+      "rmse": 13.947956439836334,
+      "median_absolute_error": 6.516249206358086,
+      "p90_absolute_error": 20.616858160618342
+    }
+  ],
+  "timing": [
+    {
+      "model": "nn_density_mass",
+      "selection_seconds": 18.64150039991364,
+      "refit_seconds": 0.4654888999648392,
+      "inference_seconds": 0.010468800086528063,
+      "selection_plus_refit_seconds": 19.106989299878478
+    },
+    {
+      "model": "nn_direct",
+      "selection_seconds": 17.422279599588364,
+      "refit_seconds": 0.3859474998898804,
+      "inference_seconds": 0.010192399844527245,
+      "selection_plus_refit_seconds": 17.808227099478245
+    },
+    {
+      "model": "ridge_density_mass",
+      "selection_seconds": 3.4118534999433905,
+      "refit_seconds": 0.11650920030660927,
+      "inference_seconds": 0.008851199876517057,
+      "selection_plus_refit_seconds": 3.5283627002499998
+    },
+    {
+      "model": "ridge_direct",
+      "selection_seconds": 3.581474000122398,
+      "refit_seconds": 0.11892640008591115,
+      "inference_seconds": 0.008624000009149313,
+      "selection_plus_refit_seconds": 3.7004004002083093
+    }
+  ],
+  "model_audit": [
+    {
+      "model": "ridge_direct",
+      "outer_fold": 0,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_direct/fold_0.joblib",
+      "model_sha256": "bb682dab6840cede22dab5ce4cf0d043625e24f4eea7a899b69aa545a39c10f8"
+    },
+    {
+      "model": "ridge_direct",
+      "outer_fold": 1,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_direct/fold_1.joblib",
+      "model_sha256": "ee46736696d7ef97788bfb1fa013ef2b084ec5786aa07479c770a234536631db"
+    },
+    {
+      "model": "ridge_direct",
+      "outer_fold": 2,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_direct/fold_2.joblib",
+      "model_sha256": "be11a78360edbfc43cff84289b3c5f2413876e8ed6eecd38be017abeac9f39b1"
+    },
+    {
+      "model": "ridge_direct",
+      "outer_fold": 3,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_direct/fold_3.joblib",
+      "model_sha256": "466b0648cc88d09f58e1af9d709913492fd83358b6af5ad438fef3ca63d1e14a"
+    },
+    {
+      "model": "ridge_direct",
+      "outer_fold": 4,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_direct/fold_4.joblib",
+      "model_sha256": "b2d0423b7011af946f021b42aa33b6a19c144cafd242933cc917d092ee950f2f"
+    },
+    {
+      "model": "nn_direct",
+      "outer_fold": 0,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_direct/fold_0.joblib",
+      "model_sha256": "867a98818417e41dc61bed932734b0fef08a5f110e8b32f3be69fa10daa2af7e"
+    },
+    {
+      "model": "nn_direct",
+      "outer_fold": 1,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_direct/fold_1.joblib",
+      "model_sha256": "fe3ef1701f265931d85f480f5a4a3e59412fbd3a492b33f60c52019581aa15ca"
+    },
+    {
+      "model": "nn_direct",
+      "outer_fold": 2,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_direct/fold_2.joblib",
+      "model_sha256": "9aa3978f1a49fdbeac3843c0d42b8b563167db511e05fd78abd966d5172517ee"
+    },
+    {
+      "model": "nn_direct",
+      "outer_fold": 3,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_direct/fold_3.joblib",
+      "model_sha256": "36126fc260b3fbf9a1534001d6c2ef1e1ea5193a21828379fc464ee6b680db1c"
+    },
+    {
+      "model": "nn_direct",
+      "outer_fold": 4,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_direct/fold_4.joblib",
+      "model_sha256": "631976c3b72553afc948195ed77c7202562009f94151c07942026237b7aec670"
+    },
+    {
+      "model": "ridge_density_mass",
+      "outer_fold": 0,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_density_mass/fold_0.joblib",
+      "model_sha256": "7a98fad9ef38b49d06e40601f75ff0c0d02b0e77e209cad720b09b4962dbd364"
+    },
+    {
+      "model": "ridge_density_mass",
+      "outer_fold": 1,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_density_mass/fold_1.joblib",
+      "model_sha256": "1880a2860be66358eb129436c3d569711274d8358b585f7c6811981aefab65ea"
+    },
+    {
+      "model": "ridge_density_mass",
+      "outer_fold": 2,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_density_mass/fold_2.joblib",
+      "model_sha256": "fff5b88c6ad69bd48fa88fb1964633f270b548878052b61417adfb0d3845ef9a"
+    },
+    {
+      "model": "ridge_density_mass",
+      "outer_fold": 3,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_density_mass/fold_3.joblib",
+      "model_sha256": "6f1c32da78681fb7907ce074ca333e755f828648608367cdfbcfb0f403ea6e75"
+    },
+    {
+      "model": "ridge_density_mass",
+      "outer_fold": 4,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/ridge_density_mass/fold_4.joblib",
+      "model_sha256": "e7ac9713f8f20d556e519949f8f98964435b51dea32f8fd377bd5c3ee9638f87"
+    },
+    {
+      "model": "nn_density_mass",
+      "outer_fold": 0,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_density_mass/fold_0.joblib",
+      "model_sha256": "61e8ed4edfe495c8a863f05bc8a5e064768b171927e8b0bb47794e58a99ff0f4"
+    },
+    {
+      "model": "nn_density_mass",
+      "outer_fold": 1,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_density_mass/fold_1.joblib",
+      "model_sha256": "12ce4b092c0df4c779bdcccfae354cea17a447f4797f5bdf71ce2dbce7536874"
+    },
+    {
+      "model": "nn_density_mass",
+      "outer_fold": 2,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_density_mass/fold_2.joblib",
+      "model_sha256": "d9b88ab70f0b71536fb358cae405d6a9374a5745d01d9eef8aa6328c6c165ebf"
+    },
+    {
+      "model": "nn_density_mass",
+      "outer_fold": 3,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_density_mass/fold_3.joblib",
+      "model_sha256": "775cd7370466970331cf2d29b8f69cf8b149fa010f243e0983af27f624b2640f"
+    },
+    {
+      "model": "nn_density_mass",
+      "outer_fold": 4,
+      "group_overlap_count": 0,
+      "model_path": ".local/models/head_comparison/nn_density_mass/fold_4.joblib",
+      "model_sha256": "069d7de664f08a9af5a7f3f22c199e8958b87f083b41973b456e78b95713399b"
+    }
+  ],
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55"
+  },
+  "prediction_sha256": "a87f98d04b575a6312a2d4b5db67ec92a7bf43779a0c5c9fa8238d3eba3803d5",
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "torch": "2.9.1+cpu"
+  },
+  "runtime_seconds": 47.538
+}

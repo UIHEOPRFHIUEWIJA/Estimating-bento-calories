@@ -1,0 +1,26 @@
+{
+  "oof_dish_and_ingredient_ids_match": true,
+  "outer_and_inner_date_groups_do_not_cross_folds": true,
+  "mass_scalers_use_outer_train_with_inner_oof_probabilities": true,
+  "reloaded_models_match_oof_predictions": true,
+  "nutrition_lookup_matches_output_csv": true,
+  "original_features_baselines_and_fold0_unchanged": true,
+  "official_test_rows_used": false,
+  "automated_tests_passed": 52,
+  "diagnostic": {
+    "chain": {
+      "mean_true_ingredient_count": 7.359244460588449,
+      "mean_predicted_ingredient_count_above_1g": 49.412640755539414,
+      "mean_predicted_mass_on_actually_present_ingredients_g": 66.63975818636234,
+      "mean_predicted_mass_on_absent_ingredients_g": 293.80008415194266,
+      "max_predicted_total_mass_g": 2772.3532346906836
+    },
+    "ingredient_mass_direct": {
+      "mean_true_ingredient_count": 7.359244460588449,
+      "mean_predicted_ingredient_count_above_1g": 50.455866327642575,
+      "mean_predicted_mass_on_actually_present_ingredients_g": 56.96745561099175,
+      "mean_predicted_mass_on_absent_ingredients_g": 275.3522015262379,
+      "max_predicted_total_mass_g": 703.7303631969309
+    }
+  }
+}

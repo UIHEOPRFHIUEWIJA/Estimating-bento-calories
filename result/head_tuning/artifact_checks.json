@@ -1,0 +1,16 @@
+{
+  "automated_tests_passed": 79,
+  "predeclared_16_NN_and_15_Ridge_candidates_used": true,
+  "all_640_NN_inner_fits_recorded": true,
+  "original_160_NN_inner_fits_reproduce_prior_scores_and_epochs": true,
+  "same_input_features_cohort_and_primary_seed_scheme": true,
+  "outer_and_inner_date_groups_isolated": true,
+  "all_40_saved_models_reloaded_and_match_predictions": true,
+  "train_only_input_and_target_scalers_verified": true,
+  "architectures_and_dropout_match_selected_inner_configs": true,
+  "outer_refit_epochs_selected_only_from_inner_folds": true,
+  "dropout_disabled_for_deterministic_inference": true,
+  "metrics_independently_recomputed": true,
+  "prior_42_files_unchanged": true,
+  "official_test_rows_used": false
+}

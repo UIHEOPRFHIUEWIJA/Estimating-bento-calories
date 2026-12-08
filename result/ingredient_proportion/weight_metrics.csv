@@ -1,0 +1,4 @@
+model,n_dishes,ingredient_l1_error_g_per_dish,positive_ingredient_mae_g,false_positive_mass_g_per_dish,total_mass_mae_g,total_mass_rmse_g,total_mass_bias_g,mean_true_total_mass_g,mean_predicted_total_mass_g,share_l1_error_per_dish,mean_predicted_ingredient_count_above_1g,max_share_sum_error,max_total_mass_allocation_error_g
+proportion_image,2753,354.95131602,24.31029833,176.04588770,60.37574009,83.32264209,0.58633558,217.03014893,217.61648450,1.66339989,37.95968035,0.00000000,0.00000000
+proportion_chain_features,2753,349.34814287,23.99313872,172.77676968,60.37574009,83.32264209,0.58633558,217.03014893,217.61648450,1.63980447,36.65637486,0.00000000,0.00000000
+proportion_chain,2753,296.91611113,25.20967077,111.39198116,60.37574009,83.32264209,0.58633558,217.03014893,217.61648450,1.27336487,8.39920087,0.00000000,0.00000000

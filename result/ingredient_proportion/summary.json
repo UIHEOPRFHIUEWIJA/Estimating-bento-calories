@@ -1,0 +1,632 @@
+{
+  "created_at_utc": "2026-12-08T12:19:27.142048+00:00",
+  "scope": "Fixed-setting exploratory grouped OOF comparison; no official test evaluation",
+  "cohort_count": 2753,
+  "ingredient_count": 555,
+  "ridge_alpha": 1000.0,
+  "classifier_C": 1.0,
+  "inner_folds": 4,
+  "hyperparameter_selection": "Fixed before this experiment; no parameter search",
+  "official_test_rows_used": false,
+  "official_test_features_loaded": false,
+  "mass_head_shared_across_all_new_methods": true,
+  "share_training_target": "ingredient_mass_g / sum_of_ingredient_mass_g for each dish",
+  "normalization": "Clip Ridge share scores at zero, zero unseen ingredients, optionally multiply by predicted probabilities, then divide by row sum",
+  "fallback": "Outer-training mean ingredient shares, probability-weighted when feasible; no validation labels",
+  "variants": [
+    {
+      "model": "proportion_image",
+      "probability_features": false,
+      "probability_weighting": false
+    },
+    {
+      "model": "proportion_chain_features",
+      "probability_features": true,
+      "probability_weighting": false
+    },
+    {
+      "model": "proportion_chain",
+      "probability_features": true,
+      "probability_weighting": true
+    }
+  ],
+  "total_mass_metrics": {
+    "mae_g": 60.37574009433303,
+    "rmse_g": 83.32264209251038,
+    "mean_true_mass_g": 217.0301489284417,
+    "mean_predicted_mass_g": 217.61648450394708
+  },
+  "weight_metrics": [
+    {
+      "model": "proportion_image",
+      "n_dishes": 2753,
+      "ingredient_l1_error_g_per_dish": 354.9513160160448,
+      "positive_ingredient_mae_g": 24.310298329705976,
+      "false_positive_mass_g_per_dish": 176.04588769790348,
+      "total_mass_mae_g": 60.37574009433303,
+      "total_mass_rmse_g": 83.32264209251038,
+      "total_mass_bias_g": 0.5863355755053891,
+      "mean_true_total_mass_g": 217.0301489284417,
+      "mean_predicted_total_mass_g": 217.61648450394708,
+      "share_l1_error_per_dish": 1.6633998928171332,
+      "mean_predicted_ingredient_count_above_1g": 37.9596803487105,
+      "max_share_sum_error": 4.440892098500626e-16,
+      "max_total_mass_allocation_error_g": 1.7053025658242404e-13
+    },
+    {
+      "model": "proportion_chain_features",
+      "n_dishes": 2753,
+      "ingredient_l1_error_g_per_dish": 349.34814286809166,
+      "positive_ingredient_mae_g": 23.993138716675332,
+      "false_positive_mass_g_per_dish": 172.77676967526847,
+      "total_mass_mae_g": 60.37574009433303,
+      "total_mass_rmse_g": 83.32264209251038,
+      "total_mass_bias_g": 0.5863355755053901,
+      "mean_true_total_mass_g": 217.0301489284417,
+      "mean_predicted_total_mass_g": 217.61648450394708,
+      "share_l1_error_per_dish": 1.639804471412201,
+      "mean_predicted_ingredient_count_above_1g": 36.65637486378496,
+      "max_share_sum_error": 4.440892098500626e-16,
+      "max_total_mass_allocation_error_g": 1.7053025658242404e-13
+    },
+    {
+      "model": "proportion_chain",
+      "n_dishes": 2753,
+      "ingredient_l1_error_g_per_dish": 296.91611112886466,
+      "positive_ingredient_mae_g": 25.20967077040946,
+      "false_positive_mass_g_per_dish": 111.39198115847029,
+      "total_mass_mae_g": 60.37574009433303,
+      "total_mass_rmse_g": 83.32264209251038,
+      "total_mass_bias_g": 0.5863355755053896,
+      "mean_true_total_mass_g": 217.0301489284417,
+      "mean_predicted_total_mass_g": 217.61648450394708,
+      "share_l1_error_per_dish": 1.2733648664518613,
+      "mean_predicted_ingredient_count_above_1g": 8.399200871776245,
+      "max_share_sum_error": 4.440892098500626e-16,
+      "max_total_mass_allocation_error_g": 2.2737367544323206e-13
+    }
+  ],
+  "nutrition_metrics": [
+    {
+      "model": "chain",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 200.20186810158785,
+      "rmse": 261.0079474000913,
+      "median_absolute_error": 177.01619962203125,
+      "p90_absolute_error": 332.04572571509425
+    },
+    {
+      "model": "chain",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 10.948364693008287,
+      "rmse": 14.207519156360128,
+      "median_absolute_error": 9.405229632847442,
+      "p90_absolute_error": 19.390519657979496
+    },
+    {
+      "model": "chain",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 16.868926461860003,
+      "rmse": 22.131369720002713,
+      "median_absolute_error": 15.34794122992676,
+      "p90_absolute_error": 27.83774005709767
+    },
+    {
+      "model": "chain",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 16.11110806258662,
+      "rmse": 21.386695527723226,
+      "median_absolute_error": 13.561752066594238,
+      "p90_absolute_error": 28.259488723065445
+    },
+    {
+      "model": "density_mass",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 110.75338653443697,
+      "rmse": 151.17257645863037,
+      "median_absolute_error": 81.07604013035157,
+      "p90_absolute_error": 245.2300136539219
+    },
+    {
+      "model": "density_mass",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 7.95637117531203,
+      "rmse": 11.134360507817235,
+      "median_absolute_error": 5.757334809750976,
+      "p90_absolute_error": 17.66790031010987
+    },
+    {
+      "model": "density_mass",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.358130960180338,
+      "rmse": 12.389899651751591,
+      "median_absolute_error": 7.41606777332428,
+      "p90_absolute_error": 19.30177901289893
+    },
+    {
+      "model": "density_mass",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.70013795108599,
+      "rmse": 14.718152346654024,
+      "median_absolute_error": 6.6556480934057625,
+      "p90_absolute_error": 20.83460546499024
+    },
+    {
+      "model": "density_shared_mass",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 113.45655970560125,
+      "rmse": 158.21362307006382,
+      "median_absolute_error": 78.26671111746411,
+      "p90_absolute_error": 268.0507244605031
+    },
+    {
+      "model": "density_shared_mass",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.242687092377563,
+      "rmse": 11.777558321228854,
+      "median_absolute_error": 5.650678909056744,
+      "p90_absolute_error": 19.528789052122924
+    },
+    {
+      "model": "density_shared_mass",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.208010814510276,
+      "rmse": 12.429388132964917,
+      "median_absolute_error": 7.087766578374694,
+      "p90_absolute_error": 19.971731354551135
+    },
+    {
+      "model": "density_shared_mass",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.467689386026898,
+      "rmse": 14.525061091955099,
+      "median_absolute_error": 6.14571103347593,
+      "p90_absolute_error": 21.7427874693266
+    },
+    {
+      "model": "direct",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 96.18977445333937,
+      "rmse": 134.16674930632084,
+      "median_absolute_error": 69.04548468429687,
+      "p90_absolute_error": 209.60849250986726
+    },
+    {
+      "model": "direct",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 6.747439359969541,
+      "rmse": 9.852727646003222,
+      "median_absolute_error": 4.768855939772948,
+      "p90_absolute_error": 14.961026219171874
+    },
+    {
+      "model": "direct",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 8.614107639131207,
+      "rmse": 11.504531073061568,
+      "median_absolute_error": 6.66350588924805,
+      "p90_absolute_error": 17.977932077079107
+    },
+    {
+      "model": "direct",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.272490542708159,
+      "rmse": 13.947956298889572,
+      "median_absolute_error": 6.516253189399414,
+      "p90_absolute_error": 20.616858084146486
+    },
+    {
+      "model": "ingredient_mass_direct",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 171.0987839892355,
+      "rmse": 196.13232056049065,
+      "median_absolute_error": 166.60467754125,
+      "p90_absolute_error": 293.3813584114063
+    },
+    {
+      "model": "ingredient_mass_direct",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.86609929763431,
+      "rmse": 11.808367939607994,
+      "median_absolute_error": 8.884273281416931,
+      "p90_absolute_error": 17.552685407673707
+    },
+    {
+      "model": "ingredient_mass_direct",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 14.593649329085807,
+      "rmse": 16.652548406026686,
+      "median_absolute_error": 14.505941366843263,
+      "p90_absolute_error": 24.801145003903077
+    },
+    {
+      "model": "ingredient_mass_direct",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 14.058201561234277,
+      "rmse": 17.044292604681072,
+      "median_absolute_error": 12.965140088431397,
+      "p90_absolute_error": 24.546717230748047
+    },
+    {
+      "model": "proportion_chain",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 142.29210798608304,
+      "rmse": 214.59445295143783,
+      "median_absolute_error": 89.6755692596073,
+      "p90_absolute_error": 348.1048417431002
+    },
+    {
+      "model": "proportion_chain",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 11.933768322646397,
+      "rmse": 19.434289222395208,
+      "median_absolute_error": 6.688578147252528,
+      "p90_absolute_error": 30.539705438837963
+    },
+    {
+      "model": "proportion_chain",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.784461570792342,
+      "rmse": 14.467167711659824,
+      "median_absolute_error": 6.3003237282049795,
+      "p90_absolute_error": 23.139412233665247
+    },
+    {
+      "model": "proportion_chain",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 10.818672551107042,
+      "rmse": 17.67523989441135,
+      "median_absolute_error": 5.744868167289633,
+      "p90_absolute_error": 27.86754307241069
+    },
+    {
+      "model": "proportion_chain_features",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 105.63882718332889,
+      "rmse": 141.92720411017248,
+      "median_absolute_error": 80.30358084467727,
+      "p90_absolute_error": 227.2486090525578
+    },
+    {
+      "model": "proportion_chain_features",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 7.425375919774164,
+      "rmse": 10.246443448409604,
+      "median_absolute_error": 5.546079575287697,
+      "p90_absolute_error": 15.904348500012956
+    },
+    {
+      "model": "proportion_chain_features",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.679767903578941,
+      "rmse": 12.532067289535032,
+      "median_absolute_error": 8.011651755557937,
+      "p90_absolute_error": 20.297377157090473
+    },
+    {
+      "model": "proportion_chain_features",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.494725643022974,
+      "rmse": 14.261712559119157,
+      "median_absolute_error": 6.65525919533623,
+      "p90_absolute_error": 19.84757290206668
+    },
+    {
+      "model": "proportion_image",
+      "target": "calories",
+      "unit": "kcal",
+      "n_dishes": 2753,
+      "mae": 106.04365849973941,
+      "rmse": 142.1313069322318,
+      "median_absolute_error": 81.15215747260072,
+      "p90_absolute_error": 227.1753089515244
+    },
+    {
+      "model": "proportion_image",
+      "target": "fat_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 7.56552598707156,
+      "rmse": 10.403863461195483,
+      "median_absolute_error": 5.664035484821824,
+      "p90_absolute_error": 16.05932290604158
+    },
+    {
+      "model": "proportion_image",
+      "target": "carb_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.677541527844019,
+      "rmse": 12.434424790492736,
+      "median_absolute_error": 8.017108513449696,
+      "p90_absolute_error": 20.033965381700597
+    },
+    {
+      "model": "proportion_image",
+      "target": "protein_g",
+      "unit": "g",
+      "n_dishes": 2753,
+      "mae": 9.497256434390863,
+      "rmse": 14.287192242625395,
+      "median_absolute_error": 6.7436469059543995,
+      "p90_absolute_error": 19.375318098496273
+    }
+  ],
+  "true_mass_diagnostic_not_model_results": [
+    {
+      "model": "proportion_image",
+      "true_mass_composition_diagnostic_mae_kcal": 87.52887335893492
+    },
+    {
+      "model": "proportion_chain_features",
+      "true_mass_composition_diagnostic_mae_kcal": 85.22972511005968
+    },
+    {
+      "model": "proportion_chain",
+      "true_mass_composition_diagnostic_mae_kcal": 109.57027283295895
+    }
+  ],
+  "max_ingredient_vs_total_label_difference_g": 3.0,
+  "outer_folds": [
+    {
+      "outer_fold": 0,
+      "training_count": 2201,
+      "validation_count": 552,
+      "group_overlap_count": 0,
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "training_count": 1652,
+          "validation_count": 549,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 1,
+          "training_count": 1650,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 2,
+          "training_count": 1650,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 3,
+          "training_count": 1651,
+          "validation_count": 550,
+          "group_overlap_count": 0
+        }
+      ],
+      "outer_probability_sha256": "0dbdd7d4cebcf2a8383f8a4c64b84d798cf7a1d6657a05e701e8d777807b5634",
+      "inner_cache": ".local/ingredient_proportion/outer_0_inner_oof.npz",
+      "inner_cache_sha256": "0890fef1a01375ea2f95b899a0ecdbd7ffd339c1e1eaa1f84e38928a19120bfd",
+      "model": ".local/models/ingredient_proportion/fold_0.joblib",
+      "model_sha256": "3bd5baafb6842fbb6ed26b4330061ae1a7b8379a873bf515583b2c6b0372f586"
+    },
+    {
+      "outer_fold": 1,
+      "training_count": 2204,
+      "validation_count": 549,
+      "group_overlap_count": 0,
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "training_count": 1652,
+          "validation_count": 552,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 1,
+          "training_count": 1653,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 2,
+          "training_count": 1653,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 3,
+          "training_count": 1654,
+          "validation_count": 550,
+          "group_overlap_count": 0
+        }
+      ],
+      "outer_probability_sha256": "98052ad895036fdf59efd121115cea55251c340af18444526a5ad985a6fef47b",
+      "inner_cache": ".local/ingredient_proportion/outer_1_inner_oof.npz",
+      "inner_cache_sha256": "cb2a4f67700721070f05a70504e0c9b75bd94d822aec011d623bb49fe93bb980",
+      "model": ".local/models/ingredient_proportion/fold_1.joblib",
+      "model_sha256": "fce3586e3b9d832a9e66c2df8498e543b1a81c1bda6ec8abf913e910d625d16f"
+    },
+    {
+      "outer_fold": 2,
+      "training_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "training_count": 1650,
+          "validation_count": 552,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 1,
+          "training_count": 1653,
+          "validation_count": 549,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 2,
+          "training_count": 1651,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 3,
+          "training_count": 1652,
+          "validation_count": 550,
+          "group_overlap_count": 0
+        }
+      ],
+      "outer_probability_sha256": "1ce1bb5ae46a679abf19c1ebf8526ae743777a9751af5ece4321a3bd8c10fd42",
+      "inner_cache": ".local/ingredient_proportion/outer_2_inner_oof.npz",
+      "inner_cache_sha256": "58917e24c372f5b5439e4355e72a24625c7a180bb5dc62cf11201cb46bd44646",
+      "model": ".local/models/ingredient_proportion/fold_2.joblib",
+      "model_sha256": "3a35304a0f07eb570954f984a062a01d3ed126fc80cfbb12eb0b49aa18d921b4"
+    },
+    {
+      "outer_fold": 3,
+      "training_count": 2202,
+      "validation_count": 551,
+      "group_overlap_count": 0,
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "training_count": 1650,
+          "validation_count": 552,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 1,
+          "training_count": 1653,
+          "validation_count": 549,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 2,
+          "training_count": 1651,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 3,
+          "training_count": 1652,
+          "validation_count": 550,
+          "group_overlap_count": 0
+        }
+      ],
+      "outer_probability_sha256": "41a09a6ba343e06e67c7602b6ddc3fe89bb983d14ae38ab79a4454288b4d2cbf",
+      "inner_cache": ".local/ingredient_proportion/outer_3_inner_oof.npz",
+      "inner_cache_sha256": "464283657aff93207c70e18cedc3b8cb77c69b533a9c496d246935a88a7d999a",
+      "model": ".local/models/ingredient_proportion/fold_3.joblib",
+      "model_sha256": "c1631c0f4af436dd1ef149e555c57baf96151f41e0331a20060b34773ff0a92b"
+    },
+    {
+      "outer_fold": 4,
+      "training_count": 2203,
+      "validation_count": 550,
+      "group_overlap_count": 0,
+      "inner_folds": [
+        {
+          "inner_fold": 0,
+          "training_count": 1651,
+          "validation_count": 552,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 1,
+          "training_count": 1654,
+          "validation_count": 549,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 2,
+          "training_count": 1652,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        },
+        {
+          "inner_fold": 3,
+          "training_count": 1652,
+          "validation_count": 551,
+          "group_overlap_count": 0
+        }
+      ],
+      "outer_probability_sha256": "635e8d10cc988275efa222c376bf1c66cd92625fa3e3b90352f9476da729ee7f",
+      "inner_cache": ".local/ingredient_proportion/outer_4_inner_oof.npz",
+      "inner_cache_sha256": "05c7f4734bc00729740c63e2931765c2ac3b5997ed1c9ea2e46422c84aaf3bc8",
+      "model": ".local/models/ingredient_proportion/fold_4.joblib",
+      "model_sha256": "fc72e2b3e46137b33a31bfa97a116cf74e9b444af2d0edffbdce25ad902426cc"
+    }
+  ],
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+    "supervision": "6f042b85430e356ee9fa93202b4e6aa47d281ce7a4431d22d22f8f78dd5c8c5c",
+    "vocabulary": "57b74d365ccc8ef9c04c4791ec8f98b4ac6a6eb1d10615451118ba7a718e4b3d"
+  },
+  "original_prediction_sha256": {
+    "direct": "1d925a2de53a5d78b984b6bb59d5ecb804ab194dac7e3179a3ed3f3560f74644",
+    "density_mass": "f9dbc76ec7fbc69be583a9778eecf46bea3bf071913614fa7e4b2d8f0b19e2ee",
+    "ingredient_mass_direct": "f0a5ef0885cbdea9392e664d2f2d74c2d4766cf2aa2df930f84be534de5c719e",
+    "chain": "643e2d3014369ee34b4d530fa203819ed98c01d5c4b3061c9a021c960af7b51c"
+  },
+  "output_sha256": "109eb349f22f8db8b9639b7563ce1027b397d7f6d4e6af3e6c2cb540e12a0a89",
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0"
+  },
+  "runtime_seconds": 33.616
+}

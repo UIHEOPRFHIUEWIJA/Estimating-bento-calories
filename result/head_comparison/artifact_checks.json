@@ -1,0 +1,17 @@
+{
+  "automated_tests_passed": 69,
+  "four_primary_methods_each_2753_oof_rows": true,
+  "input_ids_and_folds_match_fixed_cohort": true,
+  "outer_and_inner_date_groups_do_not_cross": true,
+  "NN_input_and_target_scalers_fit_training_rows_only": true,
+  "NN_config_and_epochs_match_inner_selection_only": true,
+  "all_twenty_outer_models_reloaded_and_match_outputs": true,
+  "all_twenty_repeat_seed_models_reloaded_and_match_outputs": true,
+  "same_selected_hyperparameters_for_repeat_seeds": true,
+  "nutrition_products_use_predicted_mass": true,
+  "metrics_independently_recomputed_from_saved_csv": true,
+  "ridge_reproduces_prior_metrics_to_two_decimals": true,
+  "old_features_data_and_experiment_outputs_unchanged": true,
+  "official_test_rows_used": false,
+  "isolated_timing_rerun_prediction_hash_identical": true
+}

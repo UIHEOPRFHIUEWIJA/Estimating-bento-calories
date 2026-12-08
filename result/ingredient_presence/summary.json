@@ -1,0 +1,36 @@
+{
+  "scope": "Training-only five-fold ingredient OOF validation",
+  "cohort_count": 2753,
+  "probability_shape": [
+    2753,
+    555
+  ],
+  "classifier_C": 1.0,
+  "max_iter": 2000,
+  "metrics": {
+    "threshold": 0.5,
+    "micro_precision_at_0_5": 0.42420469401730687,
+    "micro_recall_at_0_5": 0.33632773938795657,
+    "micro_f1_at_0_5": 0.3751892740137103,
+    "micro_average_precision": 0.33562820482331335,
+    "brier_score_all_cells": 0.012889578007161617,
+    "oof_positive_ingredient_count": 197,
+    "macro_average_precision_on_oof_positive_labels": 0.15715679664567117,
+    "positive_oof_cells_on_ingredients_unseen_in_their_fit_fold": 122
+  },
+  "official_test_rows_used": false,
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+    "supervision": "6f042b85430e356ee9fa93202b4e6aa47d281ce7a4431d22d22f8f78dd5c8c5c",
+    "vocabulary": "57b74d365ccc8ef9c04c4791ec8f98b4ac6a6eb1d10615451118ba7a718e4b3d"
+  },
+  "probability_sha256": "1d35a57ac954a012019bcbba9279c4b330fc97d08a52e95ea3afb408ace37d8a",
+  "fold_probability_sha256": [
+    "0dbdd7d4cebcf2a8383f8a4c64b84d798cf7a1d6657a05e701e8d777807b5634",
+    "98052ad895036fdf59efd121115cea55251c340af18444526a5ad985a6fef47b",
+    "1ce1bb5ae46a679abf19c1ebf8526ae743777a9751af5ece4321a3bd8c10fd42",
+    "41a09a6ba343e06e67c7602b6ddc3fe89bb983d14ae38ab79a4454288b4d2cbf",
+    "635e8d10cc988275efa222c376bf1c66cd92625fa3e3b90352f9476da729ee7f"
+  ]
+}

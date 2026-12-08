@@ -1,0 +1,5 @@
+model,selection_seconds,refit_seconds,inference_seconds,selection_plus_refit_seconds
+nn_density_mass,18.64150040,0.46548890,0.01046880,19.10698930
+nn_direct,17.42227960,0.38594750,0.01019240,17.80822710
+ridge_density_mass,3.41185350,0.11650920,0.00885120,3.52836270
+ridge_direct,3.58147400,0.11892640,0.00862400,3.70040040
