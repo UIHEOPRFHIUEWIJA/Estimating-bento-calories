@@ -64,9 +64,30 @@ def prepare_data(paths: ProjectPaths | None = None, config: dict | None = None) 
     if train_ids & test_ids:
         raise ValueError("Dish IDs overlap between training and testing sets.")
 
-    files = files_by_split["train"] + files_by_split["test"]
+    input_files = files_by_split["train"] + files_by_split["test"]
+    source_by_id = {p.stem: p for p in input_files}
+    exclusions = config.get("excluded_dishes", [])
+    excluded_ids = set()
+    for item in exclusions:
+        identifier = item["dish_id"]
+        if identifier in excluded_ids or identifier not in source_by_id:
+            raise ValueError(f"Duplicate or unknown exclusion ID: {identifier}")
+        if item.get("split") != "train" or source_by_id[identifier].parent.name != "train":
+            raise ValueError("This data version permits declared training exclusions only.")
+        if not item.get("reason", "").strip():
+            raise ValueError("Every excluded dish requires a recorded reason.")
+        excluded_ids.add(identifier)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        inspected = list(pool.map(inspect_image, files))
+        input_inspected = list(pool.map(inspect_image, input_files))
+    retained = [
+        (path, info) for path, info in zip(input_files, input_inspected, strict=True)
+        if path.stem not in excluded_ids
+    ]
+    if any(not any(p.parent.name == split for p, _ in retained)
+           for split in ("train", "test")):
+        raise ValueError("Exclusions cannot empty a modeling split.")
+    files = [path for path, _ in retained]
+    inspected = [info for _, info in retained]
     rows, long_rows, nutrition_flags = [], [], []
     masses = np.zeros((len(files), len(vocabulary)), dtype=np.float32)
     for index, (path, info) in enumerate(zip(files, inspected, strict=True)):
@@ -133,7 +154,11 @@ def prepare_data(paths: ProjectPaths | None = None, config: dict | None = None) 
     write_json(paths.processed / "ingredient_vocabulary.json", vocabulary)
     summary = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "input_image_count": len(input_files),
         "image_count": len(frame),
+        "excluded_count": len(excluded_ids),
+        "excluded_dishes": exclusions,
+        "full_decoded_image_count": len(input_files),
         "split_counts": dict(Counter(frame["split"])),
         "image_size": config["image_size"],
         "full_decode_errors": 0,

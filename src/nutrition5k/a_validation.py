@@ -46,8 +46,12 @@ def load_cohort_and_training_features(paths: ProjectPaths, cohort_path: Path):
         raise ValueError("Invalid feature array or duplicate IDs")
     if set(train["dish_id"]) - set(source_ids):
         raise ValueError("Final cohort has IDs absent from feature array")
-    if set(source_ids) - set(train["dish_id"]) != {"dish_1560974769"}:
-        raise ValueError("Unexpected feature/cohort difference")
+    # Current snapshots already exclude this dish; the legacy snapshot contains it.
+    # Accept either version, but reject any other unexplained extra rows.
+    extra_ids = set(source_ids) - set(train["dish_id"])
+    unexpected_ids = extra_ids - {"dish_1560974769"}
+    if unexpected_ids:
+        raise ValueError(f"Unexpected feature/cohort difference: {sorted(unexpected_ids)}")
     index = {dish_id: i for i, dish_id in enumerate(source_ids)}
     selected = np.asarray([index[dish_id] for dish_id in train["dish_id"]])
     x = all_features[selected].astype(np.float64)
@@ -130,7 +134,10 @@ def run_a_validation(paths: ProjectPaths | None = None,
         frame.to_csv(destination, index=False, float_format="%.8f")
         result_frames.append(frame)
 
-    truth = pd.DataFrame({"dish_id": train["dish_id"].to_numpy()})
+    truth = pd.DataFrame({
+        "dish_id": train["dish_id"].to_numpy(),
+        "validation_fold": fold,
+    })
     for target, _, index in NUTRIENTS:
         truth[target] = y[:, index]
     metrics = evaluate_validation(pd.concat(result_frames, ignore_index=True), truth)

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-08",
-  "automated_tests_passed": 9,
+  "automated_tests_passed": 27,
   "splits": {
     "train": {
       "features": [
-        2754,
+        2753,
         512
       ],
       "targets": [
-        2754,
+        2753,
         5
       ],
       "ids_and_supervision_aligned": true
@@ -32,5 +32,16 @@
   ],
   "sample_tensor_dtype": "float32",
   "source_files_copied_and_hash_verified": 3267,
-  "nutrition_models_trained": false
+  "excluded_dish_ids": [
+    "dish_1560974769"
+  ],
+  "raw_source_retained": true,
+  "nutrition_models_trained": true,
+  "nutrition_model_scope": "Training-only grouped cross-validation for median, direct Ridge and density-mass Ridge; food-ingredient chain pending.",
+  "official_test_used_for_modeling": false,
+  "calorie_oof_mae_kcal": {
+    "median": 164.55216133655136,
+    "direct": 96.18977827656772,
+    "density_mass": 110.75339245911435
+  }
 }

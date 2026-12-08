@@ -67,3 +67,43 @@ def test_image_without_label_does_not_silently_disappear(tmp_path):
     (paths.splits / "depth_train_ids.txt").write_text("dish_9\n", encoding="utf-8")
     with pytest.raises(ValueError, match="without cafe1 labels"):
         prepare_data(paths, CONFIG)
+
+
+def test_declared_training_exclusion_updates_every_supervision_array(tmp_path):
+    paths = miniature_project(tmp_path)
+    with (paths.metadata / "dish_metadata_cafe1.csv").open(
+        "a", newline="", encoding="utf-8"
+    ) as stream:
+        csv.writer(stream).writerow([
+            "dish_3", 20, 10, 1, 2, 3,
+            "ingr_0000000001", "rice", 10, 20, 1, 2, 3,
+        ])
+    Image.new("RGB", (224, 224), (150, 0, 0)).save(
+        paths.images / "train" / "dish_3.png"
+    )
+    (paths.splits / "depth_train_ids.txt").write_text(
+        "dish_1\ndish_3\n", encoding="utf-8"
+    )
+    config = {**CONFIG, "excluded_dishes": [{
+        "dish_id": "dish_1", "split": "train", "reason": "Visual label review",
+    }]}
+    report = prepare_data(paths, config)
+    data = np.load(paths.processed / "supervision.npz", allow_pickle=False)
+    assert report["input_image_count"] == 3
+    assert report["image_count"] == 2
+    assert report["excluded_count"] == 1
+    assert report["split_counts"] == {"train": 1, "test": 1}
+    assert report["missing_from_official_depth_split"]["train"] == []
+    assert data["dish_ids"].tolist() == ["dish_3", "dish_2"]
+    assert data["targets"].shape == (2, 5)
+    assert data["ingredient_mass_g"].shape == (2, 2)
+    assert (paths.images / "train" / "dish_1.png").exists()
+
+
+def test_test_set_cannot_be_silently_excluded(tmp_path):
+    paths = miniature_project(tmp_path)
+    config = {**CONFIG, "excluded_dishes": [{
+        "dish_id": "dish_2", "split": "test", "reason": "Visual label review",
+    }]}
+    with pytest.raises(ValueError, match="training exclusions only"):
+        prepare_data(paths, config)

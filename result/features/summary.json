@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-08T03:28:54.284312+00:00",
+  "created_at_utc": "2026-12-08T05:58:40.824055+00:00",
   "encoder": "torchvision.models.resnet18",
   "weights": "ResNet18_Weights.IMAGENET1K_V1",
   "frozen": true,
@@ -28,9 +28,17 @@
     "num_workers": 0,
     "cpu_threads": 8,
     "device": "cpu",
-    "seed": 42
+    "seed": 42,
+    "excluded_dishes": [
+      {
+        "dish_id": "dish_1560974769",
+        "split": "train",
+        "reason": "Suspected label anomaly identified before nutrition-model fitting: CSV white rice 2991 g, total mass 3051 g and calories 3943.325195 kcal are implausible relative to the visible portion. Original files and labels are retained; no corrected values are inferred.",
+        "review_date": "2026-12-08"
+      }
+    ]
   },
-  "manifest_sha256": "274aed6fd5395c2f0153eaa0e7ed68b2db8f26c698af4c27d79d92d9506ca6d4",
+  "manifest_sha256": "a9fe8dff449350976279685f5d150e9c593dd50d7adc0d312e1cc706e0ba09fe",
   "checkpoint_sha256": {
     "resnet18-f37072fd.pth": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
   },
@@ -45,11 +53,11 @@
   "splits": {
     "train": {
       "feature_shape": [
-        2754,
+        2753,
         512
       ],
       "target_shape": [
-        2754,
+        2753,
         5
       ],
       "first_batch_tensor_shape": [
@@ -61,7 +69,7 @@
       "feature_dtype": "float32",
       "finite": true,
       "dish_id_order_matches_manifest": true,
-      "sha256": "6525c4fade4697d5140fd7aed7dc5b67c052bf8c1e83fc94e4a119feb523e1e9"
+      "sha256": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55"
     },
     "test": {
       "feature_shape": [
@@ -84,7 +92,7 @@
       "sha256": "81ad79480ebde2ffa2e4b246ecface877dedc75e8967153d1f6a3fc6be3c0dd8"
     }
   },
-  "runtime_seconds": 41.886,
+  "runtime_seconds": 39.603,
   "normalization": "RGB / 255, then fixed ImageNet channel mean/std; no additional resize, crop or augmentation.",
   "scope": "Frozen feature extraction only; no nutrition regression, chain model, or test-set model selection."
 }

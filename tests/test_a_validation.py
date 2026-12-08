@@ -24,9 +24,11 @@ def test_frozen_cohort_keeps_day_groups_in_one_fold():
 
 
 def test_common_scorer_aligns_ids_and_rejects_missing_predictions():
-    truth = pd.DataFrame({"dish_id": ["a", "b"], "calories": [100, 200],
+    truth = pd.DataFrame({"dish_id": ["a", "b"], "validation_fold": [0, 1],
+                          "calories": [100, 200],
                           "fat_g": [2, 4], "carb_g": [10, 20], "protein_g": [5, 7]})
-    pred = pd.DataFrame({"dish_id": ["b", "a"], "model": ["x", "x"],
+    pred = pd.DataFrame({"dish_id": ["b", "a"], "validation_fold": [1, 0],
+                         "model": ["x", "x"],
                          "pred_calories": [190, 120], "pred_fat_g": [4, 2],
                          "pred_carb_g": [20, 10], "pred_protein_g": [7, 5]})
     metrics = evaluate_validation(pred, truth)
