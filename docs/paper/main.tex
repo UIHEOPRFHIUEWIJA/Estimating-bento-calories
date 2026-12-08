@@ -1,0 +1,160 @@
+% Overleaf：XeLaTeX；同一層需有 kaiu.ttf 與 references.bib。
+% 僅整合已撰寫的精簡緒論，其餘章節依後續指示逐步補充。
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{TeX Gyre Termes}
+    {\setmainfont{TeX Gyre Termes}}
+    {\setmainfont{Times New Roman}}
+\IfFontExistsTF{TeX Gyre Heros}
+    {\setsansfont{TeX Gyre Heros}}
+    {\setsansfont{Arial}}
+\IfFontExistsTF{Latin Modern Mono}
+    {\setmonofont{Latin Modern Mono}}
+    {\setmonofont{Consolas}}
+\IfFileExists{kaiu.ttf}{%
+    \setCJKmainfont[AutoFakeBold=2]{kaiu.ttf}
+    \setCJKsansfont[AutoFakeBold=2]{kaiu.ttf}
+    \setCJKmonofont{kaiu.ttf}
+}{%
+    \IfFontExistsTF{DFKai-SB}{%
+        \setCJKmainfont[AutoFakeBold=2]{DFKai-SB}
+        \setCJKsansfont[AutoFakeBold=2]{DFKai-SB}
+        \setCJKmonofont{DFKai-SB}
+    }{%
+        \PackageError{project}{Please upload kaiu.ttf}
+            {Use XeLaTeX and upload the DFKai-SB font file.}
+    }
+}
+\usepackage{amsmath,amssymb,booktabs,longtable,tabularx,array}
+\usepackage{graphicx,caption,float,enumitem,setspace,fancyhdr}
+\usepackage{fancyvrb,xurl}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={餐點影像營養估計}}
+\setstretch{1.22}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist{nosep,leftmargin=2em,topsep=0.4em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{餐點影像營養估計}
+\fancyhead[R]{研究論文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\contentsname}{目錄}
+\renewcommand{\refname}{參考文獻}
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{[#1]_{+}}
+\title{\bfseries 餐點影像營養估計}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{緒論}
+\label{sec:introduction}
+\subsection{研究背景與動機}
+本研究的動機源於團隊成員的健身經驗，
+以及對餐點熱量與蛋白質資訊的需求。
+近年健身與體態管理受到重視，
+114 年運動現況調查亦顯示，
+國內規律運動人口比例達 35.6\%
+\cite{sports_survey_114}，
+使便利的飲食記錄工具具有生活應用價值。
+
+日常飲食記錄通常需要手動查詢食材與估計份量，
+對包含多種食材的餐點尤其費時。
+利用照片輔助估計營養資訊，
+有機會降低記錄負擔，
+但仍須處理食材辨識、份量估計及遮蔽等問題。
+
+本研究將採用具有食材、重量與營養標註的
+Nutrition5k 資料集
+\cite{thames2021nutrition5k}，
+結合遷移學習與統計模型，
+在共同影像特徵下比較直接預測、
+營養密度與重量分解，以及食材推論鏈，
+並分析各步驟誤差對最終營養預測的影響。
+
+\subsection{研究問題與目的}
+\subsection{研究貢獻}
+\subsection{文章架構}
+
+\section{相關研究}
+\label{sec:related-work}
+\subsection{餐點影像與營養估計}
+\subsection{影像特徵與遷移學習}
+\subsection{分階段預測與推論鏈}
+
+\section{資料與前處理}
+\label{sec:data}
+\subsection{資料來源}
+\subsection{資料格式與標註內容}
+\subsection{影像前處理}
+\subsection{資料切分與品質檢查}
+\subsection{資料探索與描述統計}
+
+\section{理論基礎與研究方法}
+\label{sec:methods}
+\subsection{問題設定與符號定義}
+\subsection{共同影像特徵與遷移學習}
+\subsection{直接預測模型}
+\subsection{營養密度與整餐重量分解模型}
+\subsection{食材辨識與重量估計推論鏈}
+\subsection{統計學習比較方法}
+
+\section{實驗設計}
+\label{sec:experiments}
+\subsection{比較方法與實驗條件}
+\subsection{模型訓練與超參數選擇}
+\subsection{評估指標}
+\subsection{統計比較與不確定性評估}
+\subsection{消融實驗設計}
+
+\section{研究結果與討論}
+\label{sec:results}
+\subsection{整體預測表現}
+\subsection{不同預測架構之比較}
+\subsection{中間步驟與誤差分析}
+\subsection{消融實驗結果}
+\subsection{研究限制與討論}
+
+\section{結論}
+\label{sec:conclusion}
+\subsection{研究結論}
+\subsection{未來研究方向}
+
+\clearpage
+\phantomsection
+\section*{\refname}
+\addcontentsline{toc}{section}{\refname}
+\printbibliography[heading=none]
+
+\clearpage
+\appendix
+\section{補充推導}
+\label{app:derivations}
+\section{補充圖表}
+\label{app:figures-tables}
+\section{實作設定與重現資訊}
+\label{app:implementation}
+\end{document}

@@ -1,0 +1,450 @@
+% Overleaf：選擇 XeLaTeX，將 kaiu.ttf 上傳到本檔同一層。
+% 同時上傳 research_flowchart.pdf、research_flowchart.mmd 與 feature_extraction.pdf。
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Times New Roman}}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Arial}}
+\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}}{\setmonofont{Consolas}}
+\IfFileExists{kaiu.ttf}{%
+  \setCJKmainfont[AutoFakeBold=2]{kaiu.ttf}
+  \setCJKsansfont[AutoFakeBold=2]{kaiu.ttf}
+  \setCJKmonofont{kaiu.ttf}
+}{%
+  \IfFontExistsTF{DFKai-SB}{%
+    \setCJKmainfont[AutoFakeBold=2]{DFKai-SB}
+    \setCJKsansfont[AutoFakeBold=2]{DFKai-SB}
+    \setCJKmonofont{DFKai-SB}
+  }{\PackageError{project}{Please upload kaiu.ttf}{Use XeLaTeX and upload the Windows DFKai-SB font file.}}
+}
+\usepackage{amsmath,amssymb,booktabs,longtable,tabularx,array}
+\usepackage{graphicx,caption,float,enumitem,setspace,fancyhdr}
+\usepackage{fancyvrb,xurl,hyperref}
+\hypersetup{hidelinks,pdftitle={餐點影像營養估計：統計學習期末專案初步規劃}}
+\setstretch{1.22}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.3em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist{nosep,leftmargin=2em,topsep=0.4em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{統計學習期末專案}
+\fancyhead[R]{初步規劃}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\contentsname}{目錄}
+\renewcommand{\refname}{參考資料}
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\pos}[1]{[#1]_{+}}
+\newcommand{\lec}[2]{講義 #1，第 #2 頁}
+\title{\bfseries 餐點影像營養估計\\[0.3em]\large 結合遷移學習、統計模型與推論鏈的期末專案規劃}
+\author{}
+\date{2026 年 12 月 6 日}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}{\Large\bfseries\@title\par}\vspace{0.7em}\@date\end{center}\vspace{0.5em}}
+\makeatother
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\noindent\textbf{文件定位：}本文是研究與實作計畫。已完成的是資料來源查核、公開中繼資料稽核及八份講義的內容對照；影像模型尚未訓練，尚無準確率或誤差結果。本文的數值示例、模型配置與時程均明確作為規劃，不代表已驗證成效。
+
+\section{先確認便當店計價資料，再決定主題}
+\subsection{本次查核結果與採用決策}
+使用者較偏好「看便當或自助餐照片算錢」。本次先查核影像、菜色、份量及售價能否成套取得，再決定是否改題。查核日期為 2026 年 12 月 6 日，結果如下。
+\begin{longtable}{@{}p{3.1cm}p{5.7cm}p{6.4cm}@{}}
+\toprule
+來源 & 已確認內容 & 對本專案的影響\\\midrule
+\endhead
+台灣便當視覺結帳研究 \cite{bento} & 研究針對台灣自助餐，包含 22 類菜色與深度影像估體積；論文第 4.2 節說明資料蒐集。 & 論文的 Data Availability Statement 寫為 Not applicable；未確認可直接下載的原始影像與逐餐實際售價標註。可作系統設計參考，不能視為已取得的公開訓練集。\\
+UNIMIB2016 \cite{unimib} & 官方公開 1,027 張餐盤影像、73 類食物，以及標註和資料切分下載入口。 & 官方資料介紹未提供本任務所需的逐餐售價。若自行配置價格，評估的是自訂規則下的計價，須與店家實際收費預測分開。\\
+Nutrition5k \cite{n5k} & 提供餐點影像、食材與重量、整餐營養，以及官方訓練／測試清單。 & 依使用者指定的備案，選為主資料。主題先做營養估計；便當計價保留為需要補資料的延伸。\\
+\bottomrule
+\end{longtable}
+以上結論是「本次未確認可直接取得且附實際售價的合適資料」，不表示所有相關資料都不存在。本階段也未聯絡論文作者索取非公開資料。
+
+\subsection{便當計價為何需要另外的標籤}
+固定單份售價的規則可寫為
+\[
+ P=\sum_{k=1}^{K}q_k c_k,
+\]
+其中 $q_k$ 是份數，$c_k$ 是店家提供的每份價格。按重量計價則可寫為
+\[
+ P=\sum_{k=1}^{K}m_k r_k,
+\]
+其中 $m_k$ 以克計，$r_k$ 為每克價格。這兩式都是給定價格表後的計算；若要學習店家實際收費，還需要照片對應的實際金額、計價規則、日期與店別。Nutrition5k 的營養值不能直接當作售價。
+
+\section{研究動機、生活需求與研究問題}
+\subsection{希望替使用者完成什麼}
+手動記錄餐點營養，需要辨識食物、估份量、查營養資料再加總，步驟繁瑣。本專案希望輸入一張完整餐點照片，輸出整餐熱量與蛋白質估計，並列出各食材對結果的貢獻。初期只研究資料集涵蓋的食材與拍攝條件；台灣便當是後續外部測試場景。
+
+\subsection{要回答的三個問題}
+\begin{enumerate}
+\item \textbf{課內模型能做到什麼程度？}固定影像特徵後，比較線性迴歸、Ridge、Lasso、PCR、樹模型等方法。
+\item \textbf{明確的 chain 是否有幫助？}比較直接預測整餐營養，與先預測食材及重量、再查表加總的方式。
+\item \textbf{誤差在哪裡產生？}分析食材漏判、誤判及份量估計對最後熱量與蛋白質誤差的影響。
+\end{enumerate}
+本研究不預設 chain 一定較準，也不預設深度模型一定優於課內模型。可解釋性、計算成本與預測誤差都屬於比較內容，對應\lec{1}{31--37}。
+
+\section{資料在做什麼：Nutrition5k 與實際檔案格式}
+\subsection{觀察單位與輸入範圍}
+官方資料包含 5,006 筆餐點掃描，每筆可有多角度影片，部分另有俯視 RGB 與深度影像。\textbf{5,006 不等於 5,006 個完全獨立的餐盤，也不等於全部都有俯視影像。}同一餐盤逐次添加食材所產生的掃描具有相依性，官方切分已考慮這種關係 \cite{n5k}。
+
+主要實驗採\textbf{每筆餐點一張俯視 RGB}，不把影片所有影格當作獨立樣本。為使 RGB 與 RGB 加深度的延伸實驗可以比較，先以官方深度子集清單作候選母體：訓練 2,758 筆、測試 507 筆。清單列入不代表本次已逐張下載及驗證圖檔；最終樣本數仍須取可讀圖檔與有效標籤的交集並公告。
+
+\subsection{已完成的小型中繼資料稽核}
+本次實際下載 CSV 與切分文字檔核對 \cite{audit}，沒有下載完整影像包，也沒有進行模型訓練。以下是直接檢查檔案得到的結果，與官方論文的實驗結論不同。
+\begin{enumerate}
+\item 第一間餐廳的餐點 CSV 有 4,768 列；第二間有 238 列，合計 5,006 列。食材營養字典有 555 列食材。
+\item 實際檔名為 \texttt{ingredients\_metadata.csv}，比 README 所寫檔名多一個字母 s。
+\item 餐點 CSV 沒有標題列；本次取得版本每列為\textbf{前 6 欄餐點資訊，加上每食材 7 欄的重複區塊}，並沒有另外一欄 \texttt{num\_ingrs}。不能直接照 README 的文字敘述套固定欄數。
+\item 第二間餐廳的 238 列，其整餐熱量及三大營養素欄位均為零，但食材層級有正的營養數值。這些零不能直接解讀為真實零熱量；主實驗先採官方清單所對應的第一間餐廳資料。
+\item 第一間餐廳中，用食材重量乘營養字典重建熱量，與餐點熱量最大絕對差約為 $0.00057$ kcal。這只驗證標籤間的算術一致性，沒有驗證照片能否準確估出食材與重量。
+\item 以 $|\sum_km_{ik}-M_i|>\max(2,0.02M_i)$ 克作重量一致性旗標，第一間餐廳共有 82 列被標記。候選深度子集的 2,758／507 筆中，依此規則均未被標記。該規則是本次提出的品質檢查，不是官方定理或官方清理規則。
+\end{enumerate}
+即使數值已通過一致性檢查，仍需檢查影像是否模糊、錯配或讀取失敗；清理規則須在評估模型前固定，並保存排除清單。
+
+\subsection{主要檔案與用途}
+\begin{longtable}{@{}p{5.8cm}p{3.0cm}p{6.4cm}@{}}
+\toprule
+檔案或目錄 & 格式 & 用途\\\midrule
+\endhead
+\path{imagery/realsense_overhead/<dish_id>/rgb.png} & PNG、RGB & 主要模型輸入；一筆餐點只選一張。\\
+\path{imagery/realsense_overhead/<dish_id>/} 內的原始深度圖 & 16 位元深度影像 & 延伸實驗輸入。原始值除以 10,000 為公尺；不能把視覺化彩色深度圖當作原始距離。\\
+\path{metadata/dish_metadata_cafe1.csv} & 無標題、可變欄數 CSV & 餐點營養、食材名稱及重量等訓練標籤。\\
+\path{metadata/ingredients_metadata.csv} & 有標題 CSV & 食材 ID 與每克營養值的固定查詢表。\\
+\path{dish_ids/splits/depth_train_ids.txt} & 每行一個 ID & 主實驗候選訓練餐點。\\
+\path{dish_ids/splits/depth_test_ids.txt} & 每行一個 ID & 主實驗候選測試餐點，保留作最後評估。\\
+\bottomrule
+\end{longtable}
+此資料\textbf{沒有直接提供本專案可立即使用的逐食材框選或分割遮罩，也沒有便當售價}。初版用整張餐點影像預測食材及重量向量；若加入物件偵測或逐食材分割，要另取得或補做對應標註。
+
+\subsection{餐點 CSV 的真實欄位結構}
+前 6 欄依序為
+\begin{center}
+\texttt{dish\_id, total\_calories, total\_mass,}\\
+\texttt{total\_fat, total\_carb, total\_protein}。
+\end{center}
+其後每個食材重複以下 7 欄：
+\begin{center}
+\texttt{ingredient\_id, ingredient\_name, grams,}\\
+\texttt{calories, fat, carb, protein}。
+\end{center}
+若一列共有 $L$ 個食材區塊，欄數應為 $6+7L$。讀取時先驗證此關係，再以食材 ID 合併同餐盤重複食材。$L$ 是由檔案推得，不是直接讀取不存在的欄位。
+
+\subsection{食材字典與整理後的分析資料}
+食材字典的原始標題為
+\begin{center}
+\texttt{ingr, id, cal/g, fat(g), carb(g), protein(g)}。
+\end{center}
+後四個數值用作每克食材的熱量、脂肪、碳水化合物與蛋白質換算率。字典數字 ID 須與餐點欄位的 \texttt{ingr\_} 前綴及補零 ID 正確對應。
+
+建議整理成三張長表，欄位名稱以下列自訂名稱為準，勿誤認為官方檔案原名：
+\begin{description}
+\item[餐點表] \texttt{dish\_id, group\_id, split, rgb\_path, calories, protein\_g, fat\_g, carb\_g, quality\_flag}。
+\item[食材表] \texttt{dish\_id, ingredient\_id, mass\_g, present}；未出現者補 $0$，同餐同 ID 先加總重量。
+\item[營養字典表] \texttt{ingredient\_id, name, kcal\_per\_g, protein\_per\_g, fat\_per\_g, carb\_per\_g}。
+\end{description}
+其中 \texttt{group\_id} 是分析時建立的群組欄位，不能假設原始 CSV 已提供。同餐點的其他視角、近重複照片及同一逐次加料系列必須置於同一群組。
+
+\section{預測目標、符號與禁止使用的資訊}
+令 $I_i$ 為第 $i$ 筆餐點 RGB，$z_i=\phi(I_i)\in\R^d$ 為預訓練模型擷取的特徵。令 $m_{ik}\geq0$ 為食材 $k$ 的真實克數，$a_{ik}=\ind(m_{ik}>0)$，且 $r_{kj}$ 是食材 $k$ 對營養項目 $j$ 的每克換算率。
+
+\textbf{主要輸出}為熱量 $y_{iE}$（kcal）及蛋白質 $y_{iP}$（g）；脂肪與碳水化合物為次要輸出。食材存在與重量是 chain 的中間監督目標。營養標籤的重建值定義為
+\[
+ y^{\mathrm{lookup}}_{ij}=\sum_{k=1}^{K}m_{ik}r_{kj}.
+\]
+實際推論可使用照片、模型參數及固定營養字典。\textbf{不得把真實食材、真實重量、真實整餐營養或由它們計算的特徵，放進一般測試模型的輸入。}它們只能用於訓練監督、計算指標與明確標示的診斷實驗。
+
+食材詞彙以公開字典預先定義；常見或稀有食材的門檻只由訓練資料決定。評估時須保留稀有與未見食材造成的最終誤差，不能只報容易辨識的食材。
+
+\section{遷移學習與推論鏈設計}
+\subsection{共同的影像特徵}
+初版採 ImageNet 預訓練 ResNet-18，移除原本 1,000 類分類頭，取全域池化後的 512 維向量作 $z_i$ \cite{resnet}。先固定編碼器，只訓練後方統計模型，降低計算負擔，也使模型比較更公平。
+
+影像以固定規則保留完整餐點、等比例縮放及補邊至 $224\times224$，再採對應權重的正規化設定。補邊方案與官方常見的中心裁切不同，須記錄此選擇並對所有比較模型一致使用。訓練資料增強只在訓練階段使用。
+
+另外建立 40 維人工特徵作基準：RGB 各通道平均與標準差共 6 維、HSV 各通道 8 格直方圖共 24 維，以及 10 維局部二值樣式紋理直方圖。這些只是可重現的視覺摘要，不代表已量到真實體積或重量。
+
+圖~\ref{fig:shared-feature} 說明共同影像特徵的來源。ResNet-18 先將照片轉為 512 個通道的特徵圖，再對每個通道的 $7\times7$ 個位置取平均，得到 512 維向量。這 512 個數字是模型學得的視覺特徵，\textbf{不代表 512 種食材，也不是各食材的重量}。直接預測與 chain 模型讀取同一個 $z_i$，差別在於後續是否先形成食材與份量的中間結果。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth,height=0.57\textheight,keepaspectratio]{feature_extraction.pdf}
+\caption{共同影像特徵的擷取與使用方式。初版固定預訓練 ResNet-18 的參數；兩條比較路徑使用相同的影像特徵。}
+\label{fig:shared-feature}
+\end{figure}
+
+\subsection{第一步：預測每個食材是否出現}
+同一餐點可以有多種食材，因此是\textbf{多標籤分類}。對每一食材建立一個二元分類器，初版使用邏輯斯迴歸：
+\[
+ \widehat p_{ik}=\Pr(a_{ik}=1\mid z_i)
+ =\frac{\exp(\alpha_k+\beta_k^\top z_i)}{1+\exp(\alpha_k+\beta_k^\top z_i)}.
+\]
+分類器可替換為線性／RBF SVM、隨機森林作比較。SVM 若需要機率，要在訓練折內校準；決策分數不能直接當機率。稀有食材須報告訓練正樣本數；若某折沒有正樣本，採明確記錄的常數分類器，不讓程式自動失敗或偷看驗證標籤。
+
+\subsection{第二步：估計出現時的食材重量}
+對訓練中確實出現食材 $k$ 的餐點，學習
+\[
+ \widehat\mu_{ik}=\pos{g_k(z_i)}\approx
+ E[m_{ik}\mid a_{ik}=1,z_i],\qquad \pos{x}=\max(0,x).
+\]
+主要份量模型使用 Ridge，替代模型為隨機森林；正樣本少於預定門檻（初定 20 個訓練群組）時，使用該訓練折正樣本重量中位數作保守基準。完全未見食材的重量設為零並記錄，不能稱為已學會該食材。
+
+主要比較兩種門控方式：
+\begin{align}
+ \widehat m^{\mathrm{soft}}_{ik}&=\widehat p_{ik}\widehat\mu_{ik},\\
+ \widehat m^{\mathrm{hard}}_{ik}&=\ind(\widehat p_{ik}\geq t_k)\widehat\mu_{ik}.
+\end{align}
+soft 方式使用條件期望恆等式
+\[
+ E[m_{ik}\mid z_i]
+ =\Pr(a_{ik}=1\mid z_i)E[m_{ik}\mid a_{ik}=1,z_i].
+\]
+但估計模型是否近似此條件期望，仍需資料驗證。hard 方式更容易列出明確食材清單，但可能因漏判而把某食材重量直接歸零。閾值 $t_k$ 只在訓練內的驗證程序決定。
+
+初版 $g_k$ 只讀影像特徵，不把模型在本身訓練樣本上的機率再當新特徵。若後續讓第二階段直接讀取第一階段機率，必須使用折外預測產生訓練特徵，避免訓練與實際推論條件不同。
+
+\subsection{第三步：營養換算與整餐加總}
+\[
+ \widehat y^{\mathrm{chain}}_{ij}
+ =\sum_{k=1}^{K}\widehat m_{ik}r_{kj}.
+\]
+最後輸出只能由預測食材份量與營養字典產生，不另加一條直接讀影像預測營養的捷徑，才能檢查這個中間表示是否足以解釋結果。畫面若只列高信心食材，也要揭露其餘食材的加總貢獻，避免顯示明細與總額不一致。
+
+\subsection{數值示例與誤差傳遞}
+以下為\textbf{教學示例，非資料集中某筆真實餐點}：假設白飯 200 g，每克熱量 1.30 kcal、蛋白質 0.027 g；雞胸肉 100 g，每克熱量 1.65 kcal、蛋白質 0.31 g。則熱量為 $200(1.30)+100(1.65)=425$ kcal，蛋白質為 $200(0.027)+100(0.31)=36.4$ g。
+
+若雞胸肉漏判，hard chain 會漏掉 165 kcal 與 31 g 蛋白質。當字典固定時，有下列自行推導的界：
+\[
+ |\widehat y_{ij}-y_{ij}|
+ \leq \sum_k |r_{kj}|\,|\widehat m_{ik}-m_{ik}|
+      +|y^{\mathrm{lookup}}_{ij}-y_{ij}|.
+\]
+因此重量誤差相同的兩種食材，對熱量的影響可能不同；最後一項則是原始標籤與查表重建本身的差異。此界沒有保證 chain 優於直接預測。
+
+\section{如果不使用 chain，要怎麼做？}
+\subsection{直接迴歸整餐營養}
+輸入同一張照片，取得相同 $z_i$，直接建立
+\[
+ \widehat y^{\mathrm{direct}}_{ij}=f_j(z_i).
+\]
+例如 Ridge 模型對每個營養輸出最小化
+\[
+ \sum_{i\in\mathcal T}(y_{ij}-b_{0j}-z_i^\top b_j)^2
+ +\lambda\|b_j\|_2^2.
+\]
+這條路徑不必先輸出食材或重量。即使有 CNN 擷取特徵與後方迴歸器，本文仍把它歸為「直接預測」，因為沒有具明確食材意義且必須經過的營養計算中間層。
+
+\subsection{一個重要比較陷阱：線性 chain 可能等價}
+令 $M$ 為訓練餐點的食材重量矩陣，$R$ 為固定營養換算矩陣，且 $Y=MR$。若直接模型與重量模型使用相同輸入、相同 Ridge 平滑算子 $H_\lambda$、相同截距處理與共同 $\lambda$，又沒有門控、截斷或不同輸出尺度處理，則
+\[
+ \widehat Y_{\mathrm{chain}}=H_\lambda MR
+ =H_\lambda Y=\widehat Y_{\mathrm{direct}}.
+\]
+此為自行推導的線性代數結果。測試點亦可用相同的交叉預測算子得到此關係。當標籤只近似滿足 $Y=MR$ 時，等式亦只近似成立。
+
+因此，不能只把「Ridge 預測重量再加總」換個名稱，就宣稱 chain 帶來進步。本研究另外比較門控、非負限制及條件份量模型，並實際檢查它們改善或惡化哪些情況。chain 使用食材層級監督，直接迴歸只使用整餐監督，兩者的標註需求差異也須列入討論。
+
+\section{八份講義如何整合與比較}
+下表頁碼均為使用者提供 PDF 的第幾頁，非參考書章節頁碼。一般交叉驗證與 bootstrap 依本資料的相依性改成群組版本；這些群組設計是本專案的延伸。
+\begin{longtable}{@{}p{1.7cm}p{4.0cm}p{9.5cm}@{}}
+\toprule
+講義與頁碼 & 課內重點 & 在本專案中的角色\\\midrule
+\endhead
+1：31--37 & 可解釋性、測試誤差、偏差與變異 & 比較直接預測與 chain 的準確度、成本及可解釋性；避免以訓練誤差判定模型較好。\\
+2：13、29--38、39--46 & 多元線性迴歸、交互作用與診斷 & 40 維人工特徵的 OLS 基準；檢查殘差、非線性與共線性。交互作用只預先選少數項，不能窮舉所有像素交乘。\\
+3：6--14、19--38 & 邏輯斯、LDA／QDA、Naive Bayes、ROC & 食材存在分類。每個食材分別作二元分類；比較召回率、精確率及閾值。LDA／QDA 須先在訓練折內降維，稀有食材不適合直接估高維共變異矩陣。\\
+4：11--17、22--35 & 交叉驗證與 bootstrap & 用群組交叉驗證選模型；測試結果採餐盤群組的配對 bootstrap，比較兩模型誤差差值的不確定性。\\
+5：22--38、42--53 & Ridge、Lasso、PCR、PLS & 高維影像特徵的主要課內基準。縮放、選 $\lambda$、PCA／PLS 都只在訓練折內擬合。PLS 有使用反應值，更不能先用全資料擬合。\\
+6：3--18、20、26--38 & 多項式、樣條、局部迴歸、GAM & 在少量視覺摘要或少數主成分上比較非線性；樣條自由度以訓練內驗證決定。GAM 提供形狀檢查，但不能把影像主成分解釋成因果營養效果。\\
+7：15--18、22--24、30--48 & 樹、剪枝、bagging、RF、boosting & 分類及迴歸皆可比較。先用剪枝樹作簡單基準，再比較 RF／boosting；OOB 不取代本專案的餐盤群組測試。\\
+8：20--39 & 軟邊界、核函數與 SVM & 比較食材分類的線性及 RBF SVM；於訓練內選正則化與核參數。講義主體講分類，本文不把 SVR 說成講義已完整教過。\\
+\bottomrule
+\end{longtable}
+
+\subsection{實作時的參數意義}
+Ridge 與 Lasso 的差別在於對係數使用平方或絕對值懲罰：
+\[
+ \mathrm{RSS}+\lambda\sum_j b_j^2,
+ \qquad
+ \mathrm{RSS}+\lambda\sum_j|b_j|.
+\]
+GAM 則保留加法結構，但允許少量預測變數的非線性效應：
+\[
+ y_i=b_0+\sum_{j=1}^{d_0}s_j(u_{ij})+\epsilon_i,
+\]
+其中 $u_i$ 為低維特徵，不把 512 個深度特徵全部無限制展開。
+
+另須注意：\lec{8}{23--24}的 $C$ 是容許違反邊界的「預算」參數；常見 SVM 軟體的 $C_{\mathrm{pen}}$ 是違反程度的懲罰係數，對應
+\[
+ \min_{w,b,\xi}\frac12\|w\|^2+C_{\mathrm{pen}}\sum_i\xi_i.
+\]
+兩種參數化的增減方向不同，不能直接照抄同一數值或同一方向的解釋 \cite{svc}。
+
+\section{預計執行的模型與比較順序}
+\subsection{最低完成範圍與延伸範圍}
+\begin{longtable}{@{}p{1.4cm}p{8.0cm}p{5.8cm}@{}}
+\toprule
+代號 & 模型與輸入 & 目的與優先順序\\\midrule
+\endhead
+D0 & 訓練集營養中位數，所有餐點同一預測 & 必做；確認模型有超越常數基準。\\
+D1 & 40 維人工特徵加 OLS & 必做；課內簡單迴歸基準。\\
+D2 & 固定 ResNet-18 特徵加 Ridge & 必做；主要不使用 chain 的比較對象。\\
+D3 & 相同深度特徵加 Lasso／PCR & 必做；比較正則化及降維選擇。\\
+D4 & 相同深度特徵加隨機森林 & 必做；非線性樹集成基準。\\
+C0 & 深度特徵預測全食材重量，再查表加總 & 必做；檢查語意中間層及線性等價陷阱。\\
+C1 & 邏輯斯食材分類加正值重量 Ridge，再作 soft／hard 門控及加總 & 必做；主要 chain。\\
+C2 & 將 C1 分類器換為線性 SVM 或 RF，其餘盡量固定 & 時間許可；辨識方法的影響。\\
+E1 & PLS、剪枝樹、bagging、boosting、低維 GAM & 延伸；依計算量挑代表模型，對應講義完整方法圖譜。\\
+E2 & 相同 RGB 子集加深度特徵；或微調編碼器最後一個區塊 & 延伸；研究份量資訊或特徵適應，與主比較分開。\\
+\bottomrule
+\end{longtable}
+本表區分必做與延伸，避免把所有方法的每種組合都列為必須跑完。若資源有限，先完成 D0--D4、C0、C1 的兩個主要輸出，再擴展脂肪與碳水化合物。
+
+\subsection{初始調參範圍}
+這些是預定搜尋範圍，並非最佳參數或實驗結果。
+\begin{itemize}
+\item Ridge／Lasso：先比較標準化後的 $\lambda\in\{0.01,0.1,1,10,100\}$；對照軟體目標函數的縮放定義。
+\item PCR：成分數先比較 $8,16,32,64$，上限須小於各訓練折有效秩。
+\item RF：先固定 300 棵樹，比較最大深度 $8,16$ 與不限制，以及葉節點最小樣本數 $2,5,10$。
+\item SVM：先比較線性核；RBF 只在可負擔的食材子任務比較 $C_{\mathrm{pen}}\in\{0.1,1,10\}$ 與少量 $\gamma$。
+\item GAM：少量主成分或人工特徵，樣條自由度先比較 $3,5$；節點與平滑參數只使用訓練資訊。
+\end{itemize}
+模型選擇使用訓練內驗證的平均標準化 MAE：每個輸出 MAE 除以該訓練折的反應值標準差後再平均。最終報告仍以 kcal 與 g 分別呈現，不能直接把不同單位的原始誤差相加。
+
+\section{公平比較、資料切分與洩漏防範}
+\subsection{固定外部測試與群組驗證}
+沿用官方候選訓練／測試清單，不重新混洗兩者。訓練清單內採 5 折群組交叉驗證；某些食材正群組數不足時，對該食材減少折數或使用常數基準並註明。
+
+官方清單已把同一逐次加料系列置於同一側，但沒有可直接假定為完備的分析用 \texttt{group\_id}。訓練內群組須利用可取得的拍攝系列資訊、影像相似性與人工檢查建立；日期可作保守群組依據，跨日疑似近重複影像須合併檢查。若群組關係仍無法確認，須揭露驗證可能偏樂觀，不能宣稱已完全排除相依性。
+
+\subsection{每一折真正要重新做的事}
+\begin{enumerate}
+\item 先按餐盤群組分開訓練與驗證；同餐的影格、視角及資料增強版本不可跨折。
+\item 只以該折訓練資料估計缺值處理、標準化、PCA／PLS、稀有食材門檻、分類權重及校準。
+\item 訓練模型，對該折驗證餐點預測，記錄中間食材／重量及最終營養誤差。
+\item 各模型使用同樣折與同樣目標，選定設定後，才以完整訓練集重訓並評估保留測試集。
+\end{enumerate}
+固定且未微調的預訓練編碼器可預先擷取特徵；若微調編碼器，必須在各折的訓練部分內進行。不能先用所有餐點的營養標籤微調，再宣稱後續驗證沒有洩漏。
+
+\subsection{分開回答三種效果}
+\begin{itemize}
+\item D1 與 D2 的差別同時包含特徵及模型差異，不能完全歸因於遷移學習。特徵比較時另外以同一 Ridge 分別使用人工與預訓練特徵。
+\item D2 與 C1 共用照片及固定編碼器，主要比較輸出結構；但 C1 多用了食材／重量監督，須明示標註成本差異。
+\item 若要單獨研究預訓練的效益，可另以同一架構、同一訓練預算比較隨機初始化與預訓練微調。隨機權重保持凍結只測試隨機特徵，不能稱為完整從頭訓練。
+\end{itemize}
+
+\section{評估指標與錯誤來源分析}
+\subsection{最終營養預測}
+對每一營養輸出分別報告
+\begin{align}
+ \mathrm{MAE}_j&=\frac1n\sum_i|y_{ij}-\widehat y_{ij}|,\\
+ \mathrm{RMSE}_j&=\sqrt{\frac1n\sum_i(y_{ij}-\widehat y_{ij})^2},\\
+ R_j^2&=1-\frac{\sum_i(y_{ij}-\widehat y_{ij})^2}{\sum_i(y_{ij}-\overline y_j)^2}.
+\end{align}
+另外呈現絕對誤差中位數與第 90 百分位，檢查少數大錯誤。若分母接近零，逐餐 MAPE 會失真，故不作主指標；如採官方百分比指標，另明確寫出其分母定義。
+
+\subsection{中間分類與重量}
+食材分類報告 micro-F1、符合樣本條件的 macro-F1、各常見食材的精確率與召回率；稀有／未見食材另列覆蓋率。多標籤任務通常沒有單一張多類別混淆矩陣，可改列各食材的二元混淆表。ROC-AUC 僅在有正負樣本時報告，並增加 PR 曲線觀察稀有食材。
+
+重量指標須分開計算「真實出現食材的正值重量誤差」與「含未出現食材的整個重量向量誤差」，避免大量零值讓表現看起來過好。另報每種食材造成的營養貢獻誤差。
+
+\subsection{以真實中間答案作診斷}
+固定已訓練模型後，建立以下診斷組；使用真實答案的組別不視為可部署模型。
+\begin{longtable}{@{}p{2.3cm}p{5.3cm}p{7.6cm}@{}}
+\toprule
+組別 & 供應的中間資訊 & 可觀察的問題\\\midrule
+\endhead
+一般 chain & 預測存在、預測重量 & 實際可用的完整鏈表現。\\
+正確存在 & 真實存在、預測正值重量 & 去除存在判斷的不確定性後，剩下多少份量誤差。\\
+正確重量 & 預測存在門控、真實重量 & 若份量已知，漏判食材仍會造成多少誤差。\\
+查表重建 & 真實食材與真實重量 & 檢查字典與營養標籤的算術一致性；不是照片模型的準確率。\\
+\bottomrule
+\end{longtable}
+分類與份量誤差會互相作用，上述差值不一定可相加為固定比例。查表重建也不自動構成任何預測器不可超越的理論下界。
+
+\subsection{配對 bootstrap 與群組不確定性}
+在同一測試餐點計算
+\[
+ d_i=|y_i-\widehat y_i^{\mathrm{chain}}|
+     -|y_i-\widehat y_i^{\mathrm{direct}}|.
+\]
+以餐盤群組為單位，有放回抽取 2,000 次，兩模型使用完全相同的抽樣群組，重算平均差值，取第 2.5 與第 97.5 百分位作信賴區間。群組內所有餐點一起抽入；不逐張抽高度相似的影格。區間描述的是固定模型在此測試母體上的抽樣不確定性，不包含所有可能重訓變異。
+
+\section{初步規劃流程圖}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.97\linewidth,height=0.70\textheight,keepaspectratio]{research_flowchart.pdf}
+\caption{以中文 Mermaid 製作的流程。chain 與直接方法使用相同的影像與測試餐盤，模型選擇只使用訓練內驗證。}
+\end{figure}
+原始檔為 \texttt{research\_flowchart.mmd}；Overleaf 直接載入已輸出的向量 PDF，不需要啟用 shell escape 或在雲端安裝 Mermaid。
+
+\clearpage
+\section{執行時程、成果與可行性}
+\begin{longtable}{@{}p{1.7cm}p{7.2cm}p{6.3cm}@{}}
+\toprule
+階段 & 工作 & 可檢查產物\\\midrule
+\endhead
+第 1 週 & 下載候選影像，建立資料表、品質規則及群組；抽樣核對食材與照片。 & 檔案清單、排除原因、類別頻率、群組切分及資料說明。\\
+第 2 週 & 固定影像特徵，完成 D0--D4 與訓練內驗證。 & 不使用 chain 的基準結果與調參紀錄。\\
+第 3 週 & 完成 C0、C1，作 hard／soft 比較及正確中間答案診斷。 & 中間結果表、各食材份量誤差、完整鏈預測。\\
+第 4 週 & 固定模型後評估測試集，作配對 bootstrap、錯誤案例與示範。 & 比較表、誤差圖、可重現程式及中文報告。\\
+\bottomrule
+\end{longtable}
+時程可依截止日縮放，但保留資料稽核、直接基準、主要 chain 及同一測試集比較四項核心。固定編碼器後先儲存特徵，減少每次調參重新跑 CNN 的成本。
+
+預計交付：資料字典與固定切分清單、特徵與模型設定、各模型逐餐預測、食材及重量的中間結果、實驗紀錄、誤差分析及單張餐點示範。報告表格在實驗完成前以「待實驗」表示，不填入假想準確率。
+
+\section{預期貢獻、限制與便當計價延伸}
+\subsection{預期能回答的內容}
+研究預期能找出課內方法在預訓練影像特徵上的表現，並判定食材／重量中間層在什麼條件下有幫助或造成誤差放大。即使直接 Ridge 優於 chain，若能用嚴謹比較說明原因，仍是有意義的專案結果。
+
+\subsection{主要限制}
+單張 RGB 對真實厚度、遮蔽食材與烹調用油的資訊有限；照片看不到的部分可能無法可靠推回。資料來自美國餐廳，外觀及烹調方式與台灣便當不同。食材分布不均，少量食材的分類與重量模型可能不穩；固定字典也未涵蓋所有料理變化。原始資料沒有現成分割遮罩，因此不能聲稱初版已做到逐食材精確定位。
+
+\subsection{如何延伸成便當店算錢}
+後續若能取得店家同意與資料，可固定一家店、相機視角及計價方式，建立照片、菜色、份量、價目表、實收金額與日期的配對。價格按份或按克計算須先選定。先用一份公開且固定的自訂價目表作展示時，成果名稱應為「規則式模擬計價」；要驗證店家實收金額預測，則另外使用真實售價測試資料。
+
+計價延伸可保留同一比較架構：直接模型 $\widehat P=f(z)$，以及辨識菜色與份量後計價的 $\widehat P=\sum_k\widehat m_k r_k$。更換價格表的測試可觀察 chain 是否能在不重訓影像模型下套用新價格；這是待實驗的可維護性問題，不先宣稱成效。
+
+\appendix
+\section{中文 Mermaid 原始碼}
+\subsection{共同影像特徵圖}
+\VerbatimInput[fontsize=\footnotesize]{feature_extraction.mmd}
+\subsection{整體研究流程圖}
+\VerbatimInput[fontsize=\footnotesize]{research_flowchart.mmd}
+
+\section{八份講義的原文索引}
+\begin{enumerate}
+\item 陳春樹，\textit{Lecture 1: Introduction of Statistical Learning}，2026 秋。本文使用第 31--37 頁的模型取捨、測試誤差與偏差變異討論。
+\item 陳春樹，\textit{Lecture 2: Linear Regression}，2026 秋。本文使用第 13 頁、第 29--38 頁及第 39--46 頁。
+\item 陳春樹，\textit{Lecture 3: Classification}，2026 秋。本文使用第 6--14 頁、第 19--38 頁。
+\item 陳春樹，\textit{Lecture 4: Resampling Methods}，2026 秋。本文使用第 11--17 頁、第 22--35 頁。
+\item 陳春樹，\textit{Lecture 5: Linear Model Selection and Regularization}，2026 秋。本文使用第 22--38 頁、第 42--53 頁。
+\item 陳春樹，\textit{Lecture 6: Basis Expansions and Nonlinear Regression}，2026 秋。本文使用第 3--18 頁、第 20 頁、第 26--38 頁。
+\item 陳春樹，\textit{Lecture 7: Tree-Based Methods}，2026 秋。本文使用第 15--18 頁、第 22--24 頁、第 30--48 頁。
+\item 陳春樹，\textit{Lecture 8: Support Vector Machines}，2026 秋。本文使用第 20--39 頁；特別核對第 23--24 頁的 $C$ 參數定義。
+\end{enumerate}
+以上為使用者提供的課堂講義。模型配置、群組驗證設計、線性 chain 等價推導與應用建議，均為本專案規劃，並非講義原文的實驗結論。
+
+\begin{thebibliography}{9}
+\bibitem{n5k} Thames, Q., et al. (2021). \textit{Nutrition5k: Towards Automatic Nutritional Understanding of Generic Food}. CVPR, 8903--8911. 論文第 3 節說明資料，第 3.6 節討論相依掃描與限制。官方資料：\url{https://github.com/google-research-datasets/Nutrition5k}。
+\bibitem{audit} Nutrition5k 官方雲端中繼資料，本次存取於 2026-12-06。檔案位置前綴：\url{https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/}；本文稽核使用 \path{metadata/ingredients_metadata.csv}、兩份 \path{dish_metadata_cafe*.csv} 及 \path{dish_ids/splits/} 內四份 RGB／深度清單。
+\bibitem{bento} Wu, M.-Y., Lee, J.-H., and Hsueh, C.-Y. (2021). \textit{A Framework of Visual Checkout System Using Convolutional Neural Networks for Bento Buffet}. Sensors, 21(8), 2627. 第 3.1 節為計價流程，第 4.2 節為影像資料；另見 Data Availability Statement。\url{https://doi.org/10.3390/s21082627}。
+\bibitem{unimib} Ciocca, G., Napoletano, P., and Schettini, R. (2017). \textit{Food Recognition: A New Dataset, Experiments, and Results}. IEEE JBHI, 21(3), 588--598. 官方資料頁：\url{https://www.ivl.disco.unimib.it/activities/food-recognition/}。
+\bibitem{resnet} TorchVision，ResNet-18 模型、預訓練權重與影像前處理說明。\url{https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html}。
+\bibitem{svc} scikit-learn，SVC 的 $C$ 參數與核函數說明。\url{https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}。
+\end{thebibliography}
+\end{document}

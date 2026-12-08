@@ -1,0 +1,46 @@
+{
+  "cafe1_rows": 4768,
+  "cafe2_rows": 238,
+  "nutrition_dictionary_rows": 555,
+  "cafe1_max_abs_density_reconstruction_difference": [
+    0.0005699999983335147,
+    1.8000000068241206e-05,
+    8.822200004487968e-05,
+    1.995699997792144e-05
+  ],
+  "cafe1_max_abs_mass_difference": 7935.0,
+  "split_counts_and_mass_flags": {
+    "rgb_train": {
+      "original": 4059,
+      "mass_flagged": 75,
+      "not_flagged": 3984
+    },
+    "rgb_test": {
+      "original": 709,
+      "mass_flagged": 7,
+      "not_flagged": 702
+    },
+    "depth_train": {
+      "original": 2758,
+      "mass_flagged": 0,
+      "not_flagged": 2758
+    },
+    "depth_test": {
+      "original": 507,
+      "mass_flagged": 0,
+      "not_flagged": 507
+    }
+  },
+  "note": "Metadata audit only; no model training or full image download was performed.",
+  "date": "2026-12-06",
+  "original_shape": "6 fixed columns, followed by 7 columns per ingredient, no header",
+  "source_sha256": {
+    "depth_test_ids.txt": "6e43a5334a72bd06fa9c0d4b3bc86e2f57e5342b0b260d3fa003a76f7e39eca2",
+    "depth_train_ids.txt": "d9702b71ade32b012fcb272f1f58b1d19178acd4536eccc651857760eab4bc30",
+    "dish_metadata_cafe1.csv": "881df31f27c2343d0ce219964527e0796f6ddadd60701ce6840fa801e8c2a960",
+    "dish_metadata_cafe2.csv": "ef9f800d7b9c2e7e9a9e7cda5cbb4cfe51c760a8c1af4c05786ccf051bf5d77d",
+    "ingredients_metadata.csv": "87a9bbd1fd2e28f09f16305a04946ddbe31eb7d9d03686d7e2fb3d8f19f3effb",
+    "rgb_test_ids.txt": "560ff0eedb1a2027c21f5da3a4c38a53fa201c87d108e76b11cceaa1d956ac8e",
+    "rgb_train_ids.txt": "efd34a682b5483b01e6bd0a7c1267efec28440a8194985f9d3817d8ebc8169bd"
+  }
+}
