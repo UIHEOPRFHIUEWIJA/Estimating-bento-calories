@@ -1,5 +1,5 @@
 % Overleaf：XeLaTeX；同一層需有 kaiu.ttf 與 references.bib。
-% 僅整合已撰寫的精簡緒論，其餘章節依後續指示逐步補充。
+% 已整合精簡緒論與資料章節，其餘章節依後續指示逐步補充。
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=22mm,headheight=15pt]{geometry}
 \usepackage{fontspec,xeCJK}
@@ -105,13 +105,7 @@ Nutrition5k 資料集
 \subsection{影像特徵與遷移學習}
 \subsection{分階段預測與推論鏈}
 
-\section{資料與前處理}
-\label{sec:data}
-\subsection{資料來源}
-\subsection{資料格式與標註內容}
-\subsection{影像前處理}
-\subsection{資料切分與品質檢查}
-\subsection{資料探索與描述統計}
+\input{sections/data}
 
 \section{理論基礎與研究方法}
 \label{sec:methods}

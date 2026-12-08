@@ -2,17 +2,17 @@
 
 GitHub 儲存庫：[Estimating-bento-calories](https://github.com/shu-ming0808/Estimating-bento-calories)。
 
-[資料與前處理](docs/data_preprocessing.md) · [完整重現指令](process.md) · [兩人兩天分工](docs/planning/notion_two_day_plan.md) · [論文 LaTeX](docs/paper/main.tex) · [原規劃與流程圖](docs/archive/overleaf_proposal_20261206/README.txt)
+[資料與前處理](docs/data_preprocessing.md) · [完整重現指令](process.md) · [B 的下一步與 A 已完成成果](docs/b_handoff.md) · [兩人兩天分工](docs/planning/notion_two_day_plan.md) · [論文 LaTeX](docs/paper/main.tex) · [原規劃與流程圖](docs/archive/overleaf_proposal_20261206/README.txt)
 
 ## 研究問題與資料
 
 本研究源於組員的健身經驗，希望從餐點照片估計熱量、蛋白質、脂肪與碳水化合物。比較直接迴歸、整餐營養密度與重量分解，以及「食材辨識 → 食材重量 → 營養加總」推論鏈。
 
-使用 Nutrition5k 的俯視 RGB 影像與官方食材、重量、營養標註。目前選定 **3,260 張處理後圖片**，保留已有的 224×224 等比例縮放與補邊；資料和產出集中存放於本專案。
+使用 Nutrition5k 的俯視 RGB 影像與官方食材、重量、營養標註。原始快照包含 **3,260 張處理後圖片**，於建模前排除一筆疑似標籤異常後使用 **3,259 張**，保留已有的 224×224 等比例縮放與補邊；資料和產出集中存放於本專案。
 
 | 項目 | 本機資料版本 |
 |---|---|
-| 訓練／測試圖片 | 2,754／506 張；保留官方 RGB-D 切分中實際存在的 RGB 圖片 |
+| 建模用訓練／測試圖片 | 2,753／506 張；保留原歸屬並排除一筆訓練標註異常 |
 | 影像 | 三通道 RGB；目前不使用深度圖 |
 | 主要預測目標 | 熱量 kcal；脂肪、碳水化合物、蛋白質 g |
 | 輔助標註 | 整餐重量 g、各食材種類與重量 |
@@ -38,18 +38,18 @@ flowchart LR
 | 資料集中與雜湊核對 | scripts/import_local_data.py；本機匯入紀錄位於 .local/import_manifest.json |
 | 完整解碼與標註對應 | scripts/prepare_data.py；data/processed/manifest.csv、supervision.npz |
 | RGB 張量與固定特徵 | scripts/extract_features.py；data/features/train_resnet18.npz、test_resnet18.npz |
-| 營養模型比較 | 尚未訓練，後續在相同圖片與特徵上進行 |
+| 營養模型比較 | 直接 Ridge、整餐分解已完成固定五折；食材鏈待接續 |
 
 實際執行狀態與形狀請見 [前處理摘要](result/preprocessing/summary.json) 和 [特徵摘要](result/features/summary.json)。特徵擷取不等於已驗證營養預測準確度。
 
-本次已完整執行（2026-12-08）：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；9 項自動檢查通過。
+本次已完整執行（2026-12-08）：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；27 項自動檢查通過。另依建模前的影像與標註檢查，排除 dish_1560974769：白飯標為 2,991 g、整餐 3,051 g、約 3,943 kcal，與影像份量不相稱。原始檔保留，排除名單記錄於 configs/preprocessing.json。
 
 | 已產生的陣列 | 形狀與型別 |
 |---|---|
 | 單張標準化 RGB 張量 | 3×224×224，float32 |
-| 訓練共用特徵 | 2,754×512，float32 |
+| 訓練共用特徵 | 2,753×512，float32 |
 | 測試共用特徵 | 506×512，float32 |
-| 各食材重量／存在標註 | 3,260×555；字典尚未依頻率篩選 |
+| 各食材重量／存在標註 | 3,259×555；字典尚未依頻率篩選 |
 
 本次使用 Python 3.13.11、CPU PyTorch 2.9.1、Torchvision 0.24.1；完整版本與權重雜湊保存在特徵摘要。特徵值全部有限，列順序已與 manifest 核對。
 
@@ -57,11 +57,21 @@ flowchart LR
 
 | 方法 | 路徑 | 狀態 |
 |---|---|---|
-| 直接預測 | 512 維特徵 → Ridge／隨機森林 → 整餐營養 | 待實作與評估 |
-| 整餐分解 | 相同特徵 → 每克營養、整餐重量 → 相乘 | 待實作與評估 |
+| 直接預測 | 512 維特徵 → Ridge → 整餐營養 | 已完成訓練集五折驗證 |
+| 整餐分解 | 相同特徵 → 每克營養、整餐重量 → 相乘 | 已完成訓練集五折驗證 |
 | 食材推論鏈 | 相同特徵 → 食材存在機率 → 結合特徵估各食材重量 → 查表加總 | 待實作與評估 |
 
 三類方法使用相同最終目標，但中間標註的使用量不同，實驗時需明確報告。測試時的食材與重量必須由模型預測。食材與重量真值僅用於訓練或另列的診斷實驗。
+
+## 已驗證的基準結果
+
+使用同一份 2,753 筆 train、固定日期群組五折及折內選參，熱量折外 MAE 如下；這些不是官方 test 成績。
+
+| 方法 | 熱量 MAE（kcal） |
+|---|---:|
+| 訓練折中位數參照 | 164.55 |
+| Ridge 直接預測 | 96.19 |
+| Ridge 整餐分解 | 110.75 |
 
 ## 快速重現
 
@@ -71,7 +81,7 @@ flowchart LR
 uv sync --extra features --extra analysis --group dev
 uv run --extra features python -X utf8 scripts/prepare_data.py
 uv run --extra features python -X utf8 scripts/extract_features.py
-uv run --extra features pytest
+uv run --extra features --extra analysis pytest
 ~~~
 
 首次執行需將合法取得的官方圖片與標註放入 data/raw；[匯入指令與格式](process.md) 有完整說明。模型權重會下載到本專案 .local/torch/hub，預設使用 CPU。資料、特徵、模型權重與本機字型已由 .gitignore 排除；公開儲存庫保留程式、設定、文件和摘要。
@@ -103,8 +113,8 @@ uv run --extra features pytest
 
 ## 資料與實驗界線
 
-- 目前僅擷取固定 ImageNet 特徵，沒有用 Nutrition5k 訓練骨幹或任何營養預測器。
-- 保留官方 train/test，目前未額外建立 validation。後續需處理逐次加菜的群組關係，再設計驗證切分；不得將 test 用於選模。
+- 影像骨幹維持固定，已用共同特徵完成兩種 Ridge 營養模型的訓練集交叉驗證；食材鏈尚未完成，官方 test 尚未用於模型評估。
+- 保留官方 train/test；train 已依 79 個洛杉磯拍攝日期代理群組固定五折，每組只在一折。日期並非官方餐盤系列 ID；test 不參與選模。
 - 原始 CSV 無表頭，實際格式為 6 個固定欄位，加上每種食材 7 欄。解析程式依實際檔案撰寫。
 - 現有影像全部對應 cafe1。cafe2 原檔保留，但其整餐營養零值問題使它不納入本版標註。
 - 食材字典提供食材名稱及每克營養；目前沒有逐食材框選或分割標註。

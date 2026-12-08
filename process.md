@@ -38,7 +38,7 @@ data/raw/
 uv run python -X utf8 scripts/prepare_data.py
 ~~~
 
-程式完整解碼每張圖片、核對尺寸、依 dish_id 對應 cafe1 標註，並檢查官方切分、跨集合 ID 及相同圖片雜湊。缺少標註、無法解碼或跨集合重複將停止執行。已知缺少的官方圖片會列入摘要，不會以其他圖片替補。
+程式完整解碼每張圖片、核對尺寸、依 dish_id 對應 cafe1 標註，並檢查官方切分、跨集合 ID 及相同圖片雜湊。缺少標註、無法解碼或跨集合重複將停止執行。已知缺少的官方圖片會列入摘要，不會以其他圖片替補。設定檔 excluded_dishes 記錄建模前人工判定的訓練標註異常；原始影像保留，相關監督陣列與特徵必須一併重建。目前排除 dish_1560974769，建模使用 train 2,753／test 506 張。
 
 | 檔案 | 用途 |
 |---|---|
@@ -97,9 +97,21 @@ print(X.shape, y.shape, train["target_names"])
 ## 5. 檢查與後續工作
 
 ~~~powershell
-uv run --extra features pytest
+uv run --extra features --extra analysis pytest
 ~~~
 
 檢查實際 6+7K 欄位格式、引號食材名稱、ID 補零、多階段標註對齊、跨集合相同圖片、缺失標註，以及 RGB 通道順序和數值標準化。
 
-目前先完成資料與固定特徵。後續才建立驗證切分、直接迴歸、整餐分解與食材推論鏈。營養模型的標準化與選參需在訓練折內完成；目前尚無可報告的預測 MAE。
+目前已完成資料、固定特徵、固定日期群組五折，以及直接 Ridge 與整餐分解的折外驗證。食材推論鏈待實作。標準化與選參在當次訓練折內完成，官方 test 不參與本次驗證。
+
+## 6. 固定五折基準與 B 的工作交接
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_a_validation.py
+~~~
+
+此指令使用 docs/provenance/week1/cohort.csv，接受已排除異常的 2,753 筆特徵，也接受僅多出該異常樣本的舊版特徵。它重新產生 median、direct、density_mass 的折外預測，以及 result/evaluation 下的指標、選參紀錄與摘要。
+
+共用評分函式要求預測表和可信真值表都包含 validation_fold，依 dish_id 對齊後逐筆比對；可信 fold 應取自固定 cohort，不能抄自待評分的預測檔。日期僅為餐盤群組的代理。
+
+B 接續食材機率、條件重量與營養加總，詳細步驟見 docs/b_handoff.md。獨立讀取任意預測 CSV 的命令列入口仍待補齊。

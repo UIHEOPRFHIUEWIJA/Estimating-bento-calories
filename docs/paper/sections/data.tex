@@ -1,0 +1,100 @@
+\section{資料與前處理}
+\label{sec:data}
+
+\subsection{資料來源}
+
+本研究使用 Nutrition5k 資料集的俯視 RGB 影像、
+食材重量及營養標註
+\cite{thames2021nutrition5k}。
+圖~\ref{fig:data-examples} 呈現單一主體、多食材餐點，
+以及本研究列為疑似標籤異常的樣本。
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.46\linewidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{figures/data_olives.png}
+        \par\small (a) 橄欖
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.46\linewidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{figures/data_eggs.png}
+        \par\small (b) 炒蛋
+    \end{minipage}
+
+    \vspace{0.6em}
+
+    \begin{minipage}{0.46\linewidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{figures/data_mixed.png}
+        \par\small (c) 多食材餐點
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.46\linewidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{figures/data_label_anomaly.png}
+        \par\small (d) 疑似標籤異常
+    \end{minipage}
+    \caption{Nutrition5k 訓練影像示例。
+    (d) 的白飯重量標註為 2,991 g，
+    與影像所見份量明顯不相稱。}
+    \label{fig:data-examples}
+\end{figure}
+
+\subsection{資料格式與標註內容}
+
+影像與 CSV 以 \texttt{dish\_id} 對應。
+餐點 CSV 無表頭，前六欄為餐點編號、
+整餐熱量、重量、脂肪、碳水化合物與蛋白質；
+後續每七欄記錄一種食材的編號、名稱、克數及四項營養。
+另有食材字典提供每克營養值。
+熱量單位為 kcal，重量及三大營養素單位為 g；
+標註未提供逐食材框選或分割範圍。
+
+\subsection{影像前處理}
+
+本研究沿用已縮放並補邊至 $224\times224$ 的影像。
+載入時轉為 $3\times224\times224$ 的 RGB 浮點數張量，
+將像素除以 255，再以 ImageNet 固定均值與標準差正規化。
+接著由固定參數的 ResNet-18 擷取 512 維共同特徵，
+供各比較方法使用。
+
+\subsection{資料切分與品質檢查}
+
+本研究保留官方訓練與測試歸屬。
+其中訓練樣本 \texttt{dish\_1560974769}
+的 CSV 標示白飯 2,991 g、整餐 3,051 g、
+熱量約 3,943 kcal；影像中的白飯份量明顯低於此重量，
+因此列為疑似標籤異常，於建模前排除，
+並保留原始檔與排除紀錄。
+排除後共 3,259 張，包含訓練集 2,753 張、
+測試集 506 張；影像皆可解碼並對應標註，
+兩集合無相同編號或完全相同影像。
+訓練集另依洛杉磯當地拍攝日期分組為五折；
+日期僅為餐盤群組的代理，並非官方餐盤系列編號，
+測試集不參與選參。
+
+\subsection{資料探索與描述統計}
+
+表~\ref{tab:data-description} 為排除異常樣本後，
+訓練集各目標的平均值、樣本標準差及範圍。
+後續資料驅動的前處理與選參僅使用訓練資料。
+
+\begin{table}[htbp]
+    \centering
+    \caption{訓練集描述統計（$n=2{,}753$）。}
+    \label{tab:data-description}
+    \small
+    \begin{tabular}{lrrrr}
+        \toprule
+        變數（單位） & 平均值 & 標準差 & 最小值 & 最大值 \\
+        \midrule
+        熱量（kcal）       & 253.68 & 209.55 & 1.84 & 1,324.08 \\
+        重量（g）          & 217.03 & 153.93 & 5.00 & 1,102.00 \\
+        脂肪（g）          & 12.71  & 13.41  & 0.00 & 106.34 \\
+        碳水化合物（g）    & 19.04  & 15.80  & 0.00 & 101.26 \\
+        蛋白質（g）        & 18.08  & 20.19  & 0.07 & 147.49 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
