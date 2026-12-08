@@ -1,0 +1,7 @@
+dish_id,split,reason
+dish_1556575700,train,plate_only
+dish_1557861216,test,plate_only
+dish_1557862384,train,missing_rgb
+dish_1558109511,train,missing_rgb
+dish_1558109714,train,missing_rgb
+dish_1560974769,train,suspected_mass_label_error_2991g_rice
