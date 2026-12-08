@@ -55,11 +55,12 @@ def load_training_presence(source: Path, dish_ids: np.ndarray):
 class IngredientPresenceModel:
     """One binary Logistic per ingredient, with training-only constant fallbacks."""
 
-    def __init__(self, c: float = 1.0, max_iter: int = 2000):
+    def __init__(self, c: float = 1.0, max_iter: int = 2000, verbose: bool = True):
         if not np.isfinite(c) or c <= 0 or max_iter < 1:
             raise ValueError("C must be positive and max_iter must be at least one")
         self.c = c
         self.max_iter = max_iter
+        self.verbose = verbose
 
     def fit(self, features, labels):
         x = np.asarray(features, dtype=np.float64)
@@ -89,7 +90,7 @@ class IngredientPresenceModel:
                     raise RuntimeError(f"Logistic did not converge for ingredient column {j}")
                 self.models_.append(model)
                 self.status_.append("logistic")
-            if (j + 1) % 100 == 0 or j + 1 == y.shape[1]:
+            if self.verbose and ((j + 1) % 100 == 0 or j + 1 == y.shape[1]):
                 print(f"ingredient classifiers: {j + 1}/{y.shape[1]}", flush=True)
         return self
 
@@ -234,5 +235,96 @@ def run_ingredient_presence(paths: ProjectPaths | None = None,
                    "model": sha256_file(model_path)},
         "runtime_seconds": round(time.perf_counter() - started, 3),
     }
+    write_json(result_dir / "summary.json", report)
+    return report
+
+
+def load_presence_fold(paths, cohort, ingredient_ids, fold, *, c, max_iter, hashes):
+    """Verify a cached classifier fold against trusted IDs and input hashes."""
+    result_dir = paths.root / "result/ingredient_presence" / f"fold_{fold}"
+    report = json.loads((result_dir / "summary.json").read_text(encoding="utf-8"))
+    if (report["validation_fold"] != fold or report["model"]["C"] != c
+            or report["model"]["max_iter"] != max_iter
+            or any(report["sha256"][key] != value for key, value in hashes.items())):
+        raise ValueError(f"Ingredient fold {fold} has stale data or settings; rerun it")
+    source = paths.features / "ingredient_presence" / f"fold_{fold}.npz"
+    if sha256_file(source) != report["sha256"]["probabilities"]:
+        raise ValueError(f"Ingredient fold {fold} probability hash mismatch")
+    val = cohort.loc[cohort["validation_fold"] == fold, "dish_id"].to_numpy(dtype=str)
+    fit = cohort.loc[cohort["validation_fold"] != fold, "dish_id"].to_numpy(dtype=str)
+    with np.load(source, allow_pickle=False) as saved:
+        probabilities = saved["probabilities"]
+        if (saved["dish_ids"].tolist() != val.tolist()
+                or saved["fit_dish_ids"].tolist() != fit.tolist()
+                or saved["ingredient_ids"].tolist() != ingredient_ids.tolist()
+                or saved["validation_fold"].tolist() != [fold] * len(val)):
+            raise ValueError(f"Ingredient fold {fold} has incorrect IDs, columns or membership")
+    if (probabilities.shape != (len(val), len(ingredient_ids))
+            or not np.isfinite(probabilities).all()
+            or (probabilities < 0).any() or (probabilities > 1).any()):
+        raise ValueError(f"Ingredient fold {fold} has invalid probabilities")
+    return probabilities, report
+
+
+def run_all_ingredient_presence(paths: ProjectPaths | None = None,
+                                cohort_path: Path | None = None, *,
+                                c: float = 1.0, max_iter: int = 2000) -> dict:
+    """Complete missing folds and assemble exactly one OOF row per training dish."""
+    paths = paths or ProjectPaths()
+    cohort_path = cohort_path or paths.root / "docs/provenance/week1/cohort.csv"
+    cohort, _, _, feature_source = load_cohort_and_training_features(paths, cohort_path)
+    ids = cohort["dish_id"].to_numpy(dtype=str)
+    labels, ingredients = load_training_presence(paths.processed / "supervision.npz", ids)
+    vocabulary_source = paths.processed / "ingredient_vocabulary.json"
+    vocabulary = json.loads(vocabulary_source.read_text(encoding="utf-8"))
+    if [item["ingredient_id"] for item in vocabulary] != ingredients.tolist():
+        raise ValueError("Ingredient vocabulary order differs from supervision")
+    hashes = {"cohort": sha256_file(cohort_path),
+              "training_features": sha256_file(feature_source),
+              "supervision": sha256_file(paths.processed / "supervision.npz"),
+              "vocabulary": sha256_file(vocabulary_source)}
+    folds = cohort["validation_fold"].to_numpy(dtype=int)
+    probabilities = np.full(labels.shape, np.nan, dtype=np.float32)
+    reports, fold_metrics = [], []
+    for fold in range(5):
+        summary = paths.root / "result/ingredient_presence" / f"fold_{fold}/summary.json"
+        if not summary.is_file():
+            run_ingredient_presence(paths, cohort_path, fold=fold, c=c, max_iter=max_iter)
+        pred, report = load_presence_fold(paths, cohort, ingredients, fold,
+                                         c=c, max_iter=max_iter, hashes=hashes)
+        probabilities[folds == fold] = pred
+        reports.append(report)
+        fold_metrics.append({"validation_fold": fold, "n_dishes": len(pred),
+                             **report["metrics"]})
+    if not np.isfinite(probabilities).all():
+        raise ValueError("Missing ingredient OOF probabilities")
+    rows, metrics = ingredient_metrics(
+        labels, probabilities, ingredients, [item["name"] for item in vocabulary],
+        ["fold_specific"] * len(ingredients), np.zeros(len(ingredients), dtype=int))
+    # There is no single training frequency for an OOF matrix: each row has its own fit fold.
+    rows = rows.drop(columns=["fit_status", "training_positive_count"]).rename(
+        columns={"validation_positive_count": "oof_positive_count"})
+    metrics.pop("validation_positive_ingredients_unseen_in_training")
+    metrics["oof_positive_ingredient_count"] = metrics.pop("validation_positive_ingredient_count")
+    metrics["macro_average_precision_on_oof_positive_labels"] = metrics.pop(
+        "macro_average_precision_on_validation_positive_labels")
+    unseen_cells = 0
+    for fold in range(5):
+        unseen = labels[folds != fold].sum(axis=0) == 0
+        unseen_cells += int(labels[folds == fold][:, unseen].sum())
+    metrics["positive_oof_cells_on_ingredients_unseen_in_their_fit_fold"] = unseen_cells
+    output = paths.features / "ingredient_presence/oof.npz"
+    np.savez_compressed(output, probabilities=probabilities, dish_ids=ids,
+                        ingredient_ids=ingredients, validation_fold=folds)
+    result_dir = paths.root / "result/ingredient_presence"
+    rows.to_csv(result_dir / "oof_ingredient_metrics.csv", index=False, float_format="%.8f")
+    pd.DataFrame(fold_metrics).to_csv(result_dir / "fold_metrics.csv", index=False,
+                                    float_format="%.8f")
+    report = {"scope": "Training-only five-fold ingredient OOF validation",
+              "cohort_count": len(ids), "probability_shape": list(probabilities.shape),
+              "classifier_C": c, "max_iter": max_iter, "metrics": metrics,
+              "official_test_rows_used": False, "input_sha256": hashes,
+              "probability_sha256": sha256_file(output),
+              "fold_probability_sha256": [item["sha256"]["probabilities"] for item in reports]}
     write_json(result_dir / "summary.json", report)
     return report
