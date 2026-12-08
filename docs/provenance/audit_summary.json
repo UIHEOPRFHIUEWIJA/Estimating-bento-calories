@@ -1,0 +1,12 @@
+{
+  "cafe1_rows": 4768,
+  "cafe2_rows": 238,
+  "nutrition_dictionary_rows": 555,
+  "cafe1_max_abs_density_reconstruction_difference": [
+    0.0005699999983335147,
+    1.8000000068241206e-05,
+    8.822200004487968e-05,
+    1.995699997792144e-05
+  ],
+  "cafe1_max_abs_mass_difference": 7935.0
+}

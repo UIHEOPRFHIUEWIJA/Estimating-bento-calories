@@ -1,0 +1,22 @@
+{
+  "rgb_train": {
+    "original": 4059,
+    "mass_flagged": 75,
+    "not_flagged": 3984
+  },
+  "rgb_test": {
+    "original": 709,
+    "mass_flagged": 7,
+    "not_flagged": 702
+  },
+  "depth_train": {
+    "original": 2758,
+    "mass_flagged": 0,
+    "not_flagged": 2758
+  },
+  "depth_test": {
+    "original": 507,
+    "mass_flagged": 0,
+    "not_flagged": 507
+  }
+}

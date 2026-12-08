@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-08",
+  "automated_tests_passed": 9,
+  "splits": {
+    "train": {
+      "features": [
+        2754,
+        512
+      ],
+      "targets": [
+        2754,
+        5
+      ],
+      "ids_and_supervision_aligned": true
+    },
+    "test": {
+      "features": [
+        506,
+        512
+      ],
+      "targets": [
+        506,
+        5
+      ],
+      "ids_and_supervision_aligned": true
+    }
+  },
+  "sample_tensor_shape": [
+    3,
+    224,
+    224
+  ],
+  "sample_tensor_dtype": "float32",
+  "source_files_copied_and_hash_verified": 3267,
+  "nutrition_models_trained": false
+}

@@ -1,0 +1,57 @@
+{
+  "created_at_utc": "2026-12-08T03:27:18.467538+00:00",
+  "image_count": 3260,
+  "split_counts": {
+    "train": 2754,
+    "test": 506
+  },
+  "image_size": [
+    224,
+    224
+  ],
+  "full_decode_errors": 0,
+  "dish_id_overlap": 0,
+  "cross_split_identical_image_count": 0,
+  "missing_labels": 0,
+  "mass_flagged_dish_ids": [],
+  "nutrition_sum_flagged_dish_ids": [],
+  "ingredient_vocabulary_size": 555,
+  "supervision_shapes": {
+    "targets": [
+      3260,
+      5
+    ],
+    "nutrition_per_g": [
+      3260,
+      4
+    ],
+    "ingredient_presence": [
+      3260,
+      555
+    ],
+    "ingredient_mass_g": [
+      3260,
+      555
+    ]
+  },
+  "missing_from_official_depth_split": {
+    "train": [
+      "dish_1556575700",
+      "dish_1557862384",
+      "dish_1558109511",
+      "dish_1558109714"
+    ],
+    "test": [
+      "dish_1557861216"
+    ]
+  },
+  "manifest_sha256": "274aed6fd5395c2f0153eaa0e7ed68b2db8f26c698af4c27d79d92d9506ca6d4",
+  "source_sha256": {
+    "data/raw/metadata/dish_metadata_cafe1.csv": "881df31f27c2343d0ce219964527e0796f6ddadd60701ce6840fa801e8c2a960",
+    "data/raw/metadata/ingredients_metadata.csv": "87a9bbd1fd2e28f09f16305a04946ddbe31eb7d9d03686d7e2fb3d8f19f3effb",
+    "data/raw/dish_ids/splits/depth_train_ids.txt": "d9702b71ade32b012fcb272f1f58b1d19178acd4536eccc651857760eab4bc30",
+    "data/raw/dish_ids/splits/depth_test_ids.txt": "6e43a5334a72bd06fa9c0d4b3bc86e2f57e5342b0b260d3fa003a76f7e39eca2"
+  },
+  "runtime_seconds": 3.561,
+  "scope": "Full image decoding and label preparation only; no fitted model or validation split."
+}
