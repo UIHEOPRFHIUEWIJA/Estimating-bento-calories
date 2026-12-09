@@ -1,0 +1,91 @@
+{
+  "scope": "Training-only five-fold T08 integration",
+  "train_dishes": 2753,
+  "official_test_dishes_excluded": 506,
+  "date_proxy_groups": 79,
+  "fold_sizes": [
+    552,
+    549,
+    551,
+    551,
+    550
+  ],
+  "targets": [
+    {
+      "name": "calories",
+      "unit": "kcal"
+    },
+    {
+      "name": "fat_g",
+      "unit": "g"
+    },
+    {
+      "name": "carb_g",
+      "unit": "g"
+    },
+    {
+      "name": "protein_g",
+      "unit": "g"
+    }
+  ],
+  "local_manifest_sha256": "274aed6fd5395c2f0153eaa0e7ed68b2db8f26c698af4c27d79d92d9506ca6d4",
+  "published_cleaned_manifest_sha256": "a9fe8dff449350976279685f5d150e9c593dd50d7adc0d312e1cc706e0ba09fe",
+  "local_manifest_is_older_pre_exclusion_snapshot": true,
+  "audited_prediction_files": [
+    {
+      "model": "direct",
+      "path": "result/direct/validation_predictions.csv",
+      "rows": 2753,
+      "unique_dish_ids": 2753,
+      "folds": [
+        552,
+        549,
+        551,
+        551,
+        550
+      ]
+    },
+    {
+      "model": "density_mass",
+      "path": "result/density_mass/validation_predictions.csv",
+      "rows": 2753,
+      "unique_dish_ids": 2753,
+      "folds": [
+        552,
+        549,
+        551,
+        551,
+        550
+      ]
+    },
+    {
+      "model": "chain",
+      "path": "result/chain/validation_predictions.csv",
+      "rows": 2753,
+      "unique_dish_ids": 2753,
+      "folds": [
+        552,
+        549,
+        551,
+        551,
+        550
+      ]
+    },
+    {
+      "model": "proportion_chain_features",
+      "path": "result/ingredient_proportion/proportion_chain_features/validation_predictions.csv",
+      "rows": 2753,
+      "unique_dish_ids": 2753,
+      "folds": [
+        552,
+        549,
+        551,
+        551,
+        550
+      ]
+    }
+  ],
+  "max_absolute_metric_difference_from_published": 9.454979021938925e-9,
+  "max_absolute_metric_difference_from_T03": 4.841989920123524e-9,
+  "python_cli_reexecuted": false
+}
