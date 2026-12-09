@@ -1,0 +1,73 @@
+{
+  "scope": "T08 local verification against current cleaned data, after merging T03",
+  "reviewed_pr": 3,
+  "reviewed_head_sha": "6285b73c76326a047340f426da9631938a43148d",
+  "reviewed_main_tip": "0ac3193a61cca5741681cfcb2a63d5cebce4e932",
+  "python_cli_reexecuted": true,
+  "cleaned_manifest_sha256": "a9fe8dff449350976279685f5d150e9c593dd50d7adc0d312e1cc706e0ba09fe",
+  "cleaned_manifest_matches_published": true,
+  "excluded_anomaly_absent": true,
+  "manifest_rows": 3259,
+  "train_dishes": 2753,
+  "official_test_dishes_excluded": 506,
+  "group_count": 79,
+  "fold_sizes": [
+    552,
+    549,
+    551,
+    551,
+    550
+  ],
+  "no_group_overlap_across_folds": true,
+  "max_absolute_difference_from_T08": 0.0,
+  "prediction_sources": [
+    {
+      "path": "result/direct/validation_predictions.csv",
+      "sha256": "1d925a2de53a5d78b984b6bb59d5ecb804ab194dac7e3179a3ed3f3560f74644",
+      "rows": 2753,
+      "fold_sizes": [
+        552,
+        549,
+        551,
+        551,
+        550
+      ]
+    },
+    {
+      "path": "result/density_mass/validation_predictions.csv",
+      "sha256": "f9dbc76ec7fbc69be583a9778eecf46bea3bf071913614fa7e4b2d8f0b19e2ee",
+      "rows": 2753,
+      "fold_sizes": [
+        552,
+        549,
+        551,
+        551,
+        550
+      ]
+    },
+    {
+      "path": "result/chain/validation_predictions.csv",
+      "sha256": "643e2d3014369ee34b4d530fa203819ed98c01d5c4b3061c9a021c960af7b51c",
+      "rows": 2753,
+      "fold_sizes": [
+        552,
+        549,
+        551,
+        551,
+        550
+      ]
+    }
+  ],
+  "proportion_extension_calories_mae": 105.63882718812205,
+  "additional_ingredient_supervision_confirmed_from_implementation": true,
+  "chain_weight_overestimation_numbers_match_published": true,
+  "inference_inputs_are_predictions_not_true_ingredient_labels": true,
+  "official_test_used_for_metrics": false,
+  "interpretation": "Three original Ridge/ingredient-chain validation results only. Extra ingredient identity and mass supervision disclosed; original chain retained as a failure case, proportion variant as exploratory extension.",
+  "merge_commit_sha": "0579b3ccdd18d200eb61df1bacfbbf2d5881b1b2",
+  "pr_url": "https://github.com/shu-ming0808/Estimating-bento-calories/pull/3",
+  "original_artifact_checks_retained_as_submission_snapshot": true,
+  "cohort_sha256": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+  "evaluation_entry_sha256": "0555303826bbc4bfcf17f5b6a65adda27054304d47af965353c428c15d3f0b63",
+  "validation_summary_sha256": "20dd33935c0f77809bba1d76a6eae2d70b1a806aad68ecccf4099c7e192f73b1"
+}

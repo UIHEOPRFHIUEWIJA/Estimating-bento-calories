@@ -1,6 +1,6 @@
-# T08：三種方法 validation 整合初稿
+# T08：三種方法 validation 整合
 
-本頁整合 A 的三種原定方法；數值採用同一批 2,753 筆訓練集的五折 out-of-fold 預測。官方測試集 506 筆未納入。三列使用相同的 fold 分配與四種營養目標（熱量 kcal、脂肪 g、碳水 g、蛋白質 g）。目前是待複核初稿，尚未完成 T03 Python CLI 重跑與 B 的審查。
+本頁整合三種原定方法；數值採用同一批 2,753 筆訓練集的五折 out-of-fold 預測。官方測試集 506 筆未納入。三列使用相同的 fold 分配與四種營養目標（熱量 kcal、脂肪 g、碳水 g、蛋白質 g）。PR #2 的 T03 入口與 PR #3 的 T08 整合均已合併，並用目前清理版 manifest 實際重跑；下表與重算結果一致。
 
 | 方法 | 熱量 MAE | 熱量 RMSE | 脂肪 MAE | 脂肪 RMSE | 碳水 MAE | 碳水 RMSE | 蛋白質 MAE | 蛋白質 RMSE |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -10,6 +10,6 @@
 
 原版鏈的熱量 MAE 明顯偏高；其預測總重平均 360.44 g，真值平均 217.03 g，缺席食材每餐仍被分配約 293.80 g。另有食材比例版本，熱量 MAE 105.64（只用影像估比例為 106.04），但它改變了原本方法，故僅列探索結果，不能替換上表原版鏈。
 
-核對依據見 [validation_summary.csv](validation_summary.csv) 與 [artifact_checks.json](artifact_checks.json)；待處理事項見 [open_issues.md](open_issues.md)。核對了逐餐點 ID、79 個日期代理群組、各折 552/549/551/551/550 筆，以及四種營養素 MAE/RMSE。重算數值與 B 已發布結果的最大絕對差小於 1e-8。
+核對依據見 [validation_summary.csv](validation_summary.csv) 與 [current_review.json](current_review.json)；報告需保留的限制見 [open_issues.md](open_issues.md)。已核對逐餐點 ID、79 個代理群組、各折 552/549/551/551/550 筆，以及四種營養素 MAE/RMSE。此次 CLI 輸出與本表在 CSV 儲存精度下完全一致。食材鏈另使用食材存在與重量標註，故此表比較完整方法，不能視為相同中間監督成本的比較。
 
-注意：本機標註 manifest 的雜湊與倉庫中清理異常圖片後版本不同。固定的 2,753 筆驗證樣本可對齊，仍需用最新 manifest 重跑 T03 CLI，並由 B 複核後才能視為 T08 完成。
+目前本機 manifest 與發布的清理版雜湊相同，建模共 3,259 筆，已排除 dish_1560974769。[artifact_checks.json](artifact_checks.json) 保留原 PR 提交時舊環境的快照，其中「CLI 未重跑」及「本機 manifest 較舊」描述當時狀態；最新核對以 current_review.json 為準。此表屬原始 Ridge／食材鏈整合，後續 NN 調參與公平比較另列於各實驗目錄。

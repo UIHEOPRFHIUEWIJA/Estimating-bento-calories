@@ -1,5 +1,7 @@
 # B 的工作起點與 A 已完成的成果
 
+T03 與 T08 已合併並同步本機。共用入口 scripts/evaluate_predictions.py 已用最新清理版 manifest 執行，2,753 筆與固定五折核對通過，T08 三路總表與輸出在 CSV 儲存精度下完全一致。整合結果見 [T08](../result/integration/README.md)，最新核對見 [current_review.json](../result/integration/current_review.json)。原始 artifact_checks.json 保留提交時的舊環境快照，現有 CLI 與 manifest 問題已排除。
+
 目前已完成共同特徵、Ridge／NN 四組比較、架構調參與固定設定診斷，並已首次評估 506 筆官方 test。四個預先指定模型均只在 train 選參與重擬合後才載入 test；結果待 B 複核、A 協助圖表整合。資料與權重留本機，食材鏈保留為延伸實驗。
 
 ## 最新：公平架構比較與Overleaf小節（T24）
@@ -127,6 +129,6 @@ ResNet-18 已在 src/nutrition5k/features.py 建立並凍結，移除原分類�
 
 ### 最後交接格式
 
-完整食材鏈輸出 validation_predictions.csv，包含 dish_id、validation_fold、model，以及 pred_calories、pred_fat_g、pred_carb_g、pred_protein_g。以相同 cohort 與共用評分函式比較；本次已輸出 result/chain/validation_predictions.csv，並以共用函式完成四種方法比較，見 result/ingredient_mass/nutrition_comparison.csv。獨立的 CSV 評估命令列入口仍待補齊。
+完整食材鏈輸出 validation_predictions.csv，包含 dish_id、validation_fold、model，以及 pred_calories、pred_fat_g、pred_carb_g、pred_protein_g。以相同 cohort 與共用評分函式比較；本次已輸出 result/chain/validation_predictions.csv，並以共用函式完成四種方法比較，見 result/ingredient_mass/nutrition_comparison.csv。獨立 CSV 評估入口已由 PR #2 加入，T08 三路整合另由 PR #3 合併；可執行 scripts/evaluate_predictions.py 重算。
 
 Overleaf 資料章已更新為「官方訓練集內依拍攝日期分組五折，日期為餐盤群組代理」；食材鏈現有結果屬固定初始設定，Overleaf 方法與結果仍待 B 複核後逐段撰寫。
