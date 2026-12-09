@@ -14,6 +14,8 @@ GitHub 儲存庫：[Estimating-bento-calories](https://github.com/shu-ming0808/E
 
 [ResNet-18 與三條路徑的 TikZ 原始圖](docs/paper/figures/resnet18_three_paths.tikz) · [架構圖與公平比較的四頁預覽](output/pdf/model_architecture_and_comparison_preview.pdf)。主檔已載入圖與比較小節；圖中食材鏈為 Logistic／Ridge 延伸方法，公平 NN 比較使用前兩條路徑。
 
+架構圖已依參考圖重畫為特徵圖堆疊、殘差捷徑與密集神經元連線；[Overleaf 圖檔包](output/overleaf/resnet18_tensor_diagram.zip)包含可獨立編譯的 TikZ、餐點與真實啟動值圖片，[向量圖](output/pdf/resnet18_tensor_architecture.pdf)可直接插入論文。補上本機 kaiu.ttf 並以 XeLaTeX 編譯；圖中通道深度與神經元數為示意。
+
 程式、比較表與圖檔依本次授權納入GitHub；資料、特徵與權重留本機。實驗文件保留當時先留本機的紀錄，詳見 [發布範圍與歷史說明](docs/publication.md)。
 
 ## 研究問題與資料

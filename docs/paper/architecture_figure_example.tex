@@ -1,0 +1,16 @@
+% Overleaf：XeLaTeX；kaiu.ttf 放在本檔同一層。
+% 本檔產生可插入論文的向量圖；正文仍使用 main.tex。
+\documentclass[tikz,border=3mm]{standalone}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx}
+\IfFontExistsTF{TeX Gyre Termes}
+  {\setmainfont{TeX Gyre Termes}}{\setmainfont{Times New Roman}}
+\IfFileExists{kaiu.ttf}
+  {\setCJKmainfont[AutoFakeBold=2]{kaiu.ttf}}
+  {\IfFontExistsTF{DFKai-SB}
+    {\setCJKmainfont[AutoFakeBold=2]{DFKai-SB}}
+    {\PackageError{project}{Please upload kaiu.ttf}{Use XeLaTeX and upload kaiu.ttf.}}}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\input{figures/resnet18_three_paths.tikz}
+\end{document}

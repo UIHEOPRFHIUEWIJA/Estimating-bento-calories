@@ -1,5 +1,9 @@
 # 論文來源
 
+架構圖依使用者提供的 CNN 示意圖重畫為特徵圖堆疊與密集神經元連線。骨幹紋理來自同一張餐點圖經固定模型的真實單通道啟動值，產生程式為 scripts/plots/render_resnet_activations.py；來源、通道與顯示尺度記錄於 result/architecture_figure/activation_provenance.json。堆疊深度及神經元數未依比例，該程式僅繪圖。
+
+architecture_figure_example.tex 可獨立編譯成緊貼邊界的向量圖；main.tex 仍維持 A4 直式。可直接上傳 [Overleaf 圖檔包](../../output/overleaf/resnet18_tensor_diagram.zip)，保留資料夾結構，另補 kaiu.ttf，再選 XeLaTeX。圖碼需搭配 figures/data_eggs.png 及 figures/resnet_maps/ 下五張紋理；圖檔包已包含這些圖片。最新向量圖位於 output/pdf/resnet18_tensor_architecture.pdf，圖中符號與單位請配合正文圖說。
+
 main.tex 整合論文框架、精簡研究背景與 sections/data.tex 資料章節，另在「不同預測架構之比較」引入 sections/architecture_comparison.tex。新增小節比較兩種方法及原／新增損失，依已完成結果說明目前未證明分解優於直接NN，也未證明等效；其餘章節仍維持框架，依後續指示逐段撰寫。
 
 在 Overleaf 使用 XeLaTeX，將 main.tex、references.bib 與本機的 kaiu.ttf 上傳到同一層。本版使用 biblatex/biber，引用方式仍是 \cite{文獻代號}。

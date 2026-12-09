@@ -1,0 +1,89 @@
+{
+  "purpose": "Illustration only; no training, tuning, test evaluation or cached-feature replacement.",
+  "input_image": "docs/paper/figures/data_eggs.png",
+  "input_sha256": "8c48b230a02606e8195387909948af782de92e6dd25343f392493ba42074e515",
+  "checkpoint": ".local/torch/hub/checkpoints/resnet18-f37072fd.pth",
+  "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "frozen_eval_mode": true,
+  "feature_shape": [
+    1,
+    512
+  ],
+  "normalization": "Existing make_transform: RGB / 255 then ImageNet mean/std.",
+  "channel_selection": "Largest spatial variance at each stage, solely for display.",
+  "display": "One real channel per front plane; 1st/99th percentile contrast. Stack depth schematic.",
+  "stages": [
+    {
+      "stage": "maxpool",
+      "shape_chw": [
+        64,
+        56,
+        56
+      ],
+      "channel_zero_based": 59,
+      "display_percentiles": [
+        0.2071742072701454,
+        1.784041166305542
+      ]
+    },
+    {
+      "stage": "layer1",
+      "shape_chw": [
+        64,
+        56,
+        56
+      ],
+      "channel_zero_based": 8,
+      "display_percentiles": [
+        0.0,
+        2.7098853111267105
+      ]
+    },
+    {
+      "stage": "layer2",
+      "shape_chw": [
+        128,
+        28,
+        28
+      ],
+      "channel_zero_based": 115,
+      "display_percentiles": [
+        0.0,
+        2.4600626182556153
+      ]
+    },
+    {
+      "stage": "layer3",
+      "shape_chw": [
+        256,
+        14,
+        14
+      ],
+      "channel_zero_based": 229,
+      "display_percentiles": [
+        0.0,
+        2.5157859086990357
+      ]
+    },
+    {
+      "stage": "layer4",
+      "shape_chw": [
+        512,
+        7,
+        7
+      ],
+      "channel_zero_based": 196,
+      "display_percentiles": [
+        0.0,
+        14.28082103729248
+      ]
+    }
+  ],
+  "texture_sha256": {
+    "docs/paper/figures/resnet_maps/layer1.png": "e936acb142e8e98e4c8211032f7dfe1f2148d1d0f6df54a90f4af4bff41d7004",
+    "docs/paper/figures/resnet_maps/layer2.png": "38aaff0f8990ee58629ffc0ba404aa5f2a3fdd3a61e904aed670a9cc4da86f24",
+    "docs/paper/figures/resnet_maps/layer3.png": "3adf8eb4d5ef2ced514fab12c0d26c5ed0d537213dd2d224a862962cd3db00c5",
+    "docs/paper/figures/resnet_maps/layer4.png": "a3754b7114012c03eed30108bad0c6e1f0711a735327f3e0d03e3ac842d14d22",
+    "docs/paper/figures/resnet_maps/maxpool.png": "58ff9fadf169dca4a1a7d9a68a0800b4b2730342d7f5216fc51bd8e737a77189"
+  }
+}
