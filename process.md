@@ -1,5 +1,7 @@
 # 重現流程與檔案定義
 
+截至 2026-12-09，四組主模型已完成首次 506 筆測試評估，見第14節及result/final_test。第1–13節保留各輪當時的執行範圍；其中「test未用」不代表目前尚未評估。
+
 ## 1. 環境
 
 套件設定支援 Python 3.11–3.13；本次實際使用 Python 3.13.11，並由 .python-version 固定為此版本。專案提供 uv 的套件設定與鎖定檔。CPU 版本 PyTorch 可完成本階段工作。
@@ -199,3 +201,23 @@ uv run --extra plots python -X utf8 scripts/plots/plot_regularization_study.py -
 各子集合各自擬合輸入與目標尺度，驗證列不隨資料比例改變；報告誤差均關閉Dropout、不含L2懲罰。本輪不分析日期因素，不載入官方test特徵，前輪結果保留。固定epochs下資料量同時影響更新次數，且標準化誤差的尺度隨子集合改變，跨資料量解讀以kcal／g為主。完整結果與限制在result/regularization_study/README.md。
 
 公開產出包含逐epoch指標、五折加權摘要、設定與四張圖；模型保存在.local/models/regularization_study，預測陣列在data/features/regularization_study。97項測試通過，另重載80模型及160組checkpoint獨立核對輸出與尺度，見artifact_checks.json。
+
+## 14. 固定模型的首次測試評估與誤差分析
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_final_test.py
+uv run --extra plots python -X utf8 scripts/plots/plot_test_evaluation.py
+~~~
+
+入口先沿用第二輪16個NN、15個Ridge候選與可信原五折，只在2753筆train選參和NN輪數，再以全train重訓四模型。儲存全部權重及frozen_choices.json後，才讀取506筆test，核對ID、形狀、尺度與標註。固定結果位於result/final_test，權重留在.local/models/final_test；test不參與訓練、選模或early stopping。
+
+四張圖分別比較train／原OOF／test、真實值對預測值、signed殘差、重量與密度。OOF是原巢狀五折模型，本次train/test是全train重擬合，不能當成同模型的epoch曲線。另有按訓練四分位門檻的分組誤差、各模型前十筆失敗案例與真值替換oracle診斷，後者另表且不列為實際成績。本輪沒有分析日期效應或根據test改模型；113項測試通過。
+
+程式拒絕覆寫首次評估。已有結果時，若要核對相同程序，指定新名稱，不改原資料或原結果：
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_final_test.py --experiment-name final_test_reproduction
+uv run --extra plots python -X utf8 scripts/plots/plot_test_evaluation.py --source result/final_test_reproduction
+~~~
+
+這是同一程序的重現，不是看完test再選參。詳細方法、分組門檻與解讀範圍見result/final_test/README.md；目前尚未對一般手機照片作外部驗證。

@@ -2,6 +2,8 @@
 
 GitHub 儲存庫：[Estimating-bento-calories](https://github.com/shu-ming0808/Estimating-bento-calories)。
 
+**最新：已完成 506 筆留出測試評估。**四個模型先在訓練資料選參、重訓並凍結後才讀取測試集。熱量 MAE：直接 Ridge 84.94、直接 NN 84.13、分解 Ridge 94.30、分解 NN 81.18 kcal；未依測試結果調參。低熱量餐偏高估、高熱量餐偏低估，重量與密度兩部分都有誤差。見 [測試泛化、殘差圖與失敗案例](result/final_test/README.md)。全套 113 項測試通過；以下舊實驗的「test 未用」指各該輪當時的狀態。
+
 [資料與前處理](docs/data_preprocessing.md) · [完整重現指令](process.md) · [B 的下一步與 A 已完成成果](docs/b_handoff.md) · [兩人兩天分工](docs/planning/notion_two_day_plan.md) · [論文 LaTeX](docs/paper/main.tex) · [原規劃與流程圖](docs/archive/overleaf_proposal_20261206/README.txt)
 
 程式、比較表與圖檔依本次授權納入GitHub；資料、特徵與權重留本機。實驗文件保留當時先留本機的紀錄，詳見 [發布範圍與歷史說明](docs/publication.md)。
@@ -48,7 +50,7 @@ flowchart LR
 
 實際執行狀態與形狀請見 [前處理摘要](result/preprocessing/summary.json) 和 [特徵摘要](result/features/summary.json)。特徵擷取不等於已驗證營養預測準確度。
 
-已完整執行：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；截至 2026-12-09，97 項自動檢查通過。另依建模前的影像與標註檢查，排除 dish_1560974769：白飯標為 2,991 g、整餐 3,051 g、約 3,943 kcal，與影像份量不相稱。原始檔保留，排除名單記錄於 configs/preprocessing.json。
+已完整執行：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；截至 2026-12-09，113 項自動檢查通過。另依建模前的影像與標註檢查，排除 dish_1560974769：白飯標為 2,991 g、整餐 3,051 g、約 3,943 kcal，與影像份量不相稱。原始檔保留，排除名單記錄於 configs/preprocessing.json。
 
 | 已產生的陣列 | 形狀與型別 |
 |---|---|
@@ -154,7 +156,7 @@ uv run --extra features --extra analysis pytest
 
 ## 資料與實驗界線
 
-- 影像骨幹維持固定，已用共同特徵完成兩種 Ridge 營養模型的訓練集交叉驗證；食材鏈初版亦已完成五折驗證，仍需調整；官方 test 尚未用於模型評估。
+- 影像骨幹維持固定，已完成 Ridge／NN 直接與分解四組的交叉驗證及 506 筆留出測試。測試未用於選參、early stopping 或重訓；食材鏈仍僅作訓練集驗證的延伸。
 - 保留官方 train/test；train 已依 79 個洛杉磯拍攝日期代理群組固定五折，每組只在一折。日期並非官方餐盤系列 ID；test 不參與選模。
 - 原始 CSV 無表頭，實際格式為 6 個固定欄位，加上每種食材 7 欄。解析程式依實際檔案撰寫。
 - 現有影像全部對應 cafe1。cafe2 原檔保留，但其整餐營養零值問題使它不納入本版標註。

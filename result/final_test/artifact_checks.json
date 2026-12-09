@@ -1,0 +1,15 @@
+{
+  "automated_tests_passed": 113,
+  "four_prespecified_models_all_reported": true,
+  "training_only_fixed_five_fold_selection_and_epoch_rule_verified": true,
+  "all_four_saved_models_reloaded_and_train_test_predictions_reproduced": true,
+  "all_input_and_NN_target_scalers_fit_only_2753_training_rows": true,
+  "exact_trusted_506_test_ID_alignment_and_disjoint_train_verified": true,
+  "test_label_perturbation_leaves_choices_weights_and_predictions_unchanged_in_integration_test": true,
+  "frozen_choices_saved_before_test_loading_in_integration_test": true,
+  "all_metrics_independently_recomputed": true,
+  "density_error_decomposition_and_oracle_diagnostics_recomputed": true,
+  "old_63_input_and_result_files_unchanged": true,
+  "post_test_tuning_performed": false,
+  "date_effects_analyzed": false
+}

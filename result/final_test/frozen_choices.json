@@ -1,0 +1,80 @@
+{
+  "frozen_at_utc": "2026-12-09T03:34:33.175653+00:00",
+  "choices": {
+    "ridge_direct": {
+      "kind": "direct",
+      "family": "ridge",
+      "candidate": 7,
+      "cv_standardized_mae": 0.492178140221257,
+      "alpha": 1000.0
+    },
+    "nn_direct": {
+      "kind": "direct",
+      "family": "nn",
+      "candidate": 15,
+      "cv_standardized_mae": 0.4567961108310034,
+      "config": {
+        "hidden_dim": 256,
+        "weight_decay": 0.01,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 200,
+        "patience": 20,
+        "second_hidden_dim": 64,
+        "dropout": 0.2
+      },
+      "refit_epochs": 24,
+      "refit_seed": 92
+    },
+    "ridge_density_mass": {
+      "kind": "density_mass",
+      "family": "ridge",
+      "candidate": 10,
+      "cv_standardized_mae": 0.541170043056552,
+      "alpha": 6000.0
+    },
+    "nn_density_mass": {
+      "kind": "density_mass",
+      "family": "nn",
+      "candidate": 15,
+      "cv_standardized_mae": 0.46638517574481264,
+      "config": {
+        "hidden_dim": 256,
+        "weight_decay": 0.01,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 200,
+        "patience": 20,
+        "second_hidden_dim": 64,
+        "dropout": 0.2
+      },
+      "refit_epochs": 26,
+      "refit_seed": 92
+    }
+  },
+  "model_audit": [
+    {
+      "model": "ridge_direct",
+      "path": ".local/models/final_test/ridge_direct.joblib",
+      "sha256": "f60d660e585953272797e051d715ff994afa3fef49023d3bf7f900beadacd3a0"
+    },
+    {
+      "model": "nn_direct",
+      "path": ".local/models/final_test/nn_direct.joblib",
+      "sha256": "919bbc8171c913f90b0958e6dfa09e4a3f912a9db69c1a4486fd9ae5efe846b3"
+    },
+    {
+      "model": "ridge_density_mass",
+      "path": ".local/models/final_test/ridge_density_mass.joblib",
+      "sha256": "586c9841ee9098828d18aa13e0ff55b64b2c3187731f99162e44d5b43d599157"
+    },
+    {
+      "model": "nn_density_mass",
+      "path": ".local/models/final_test/nn_density_mass.joblib",
+      "sha256": "3a2220fdb2ec296af90adc177984c6959c9df7f0627be643e3febc51965a0ad2"
+    }
+  ],
+  "all_four_models_fitted_before_test_access": true,
+  "official_test_features_loaded": false,
+  "official_test_labels_loaded": false
+}

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "automated_tests_passed": 97,
+  "automated_tests_passed": 113,
   "splits": {
     "train": {
       "features": [
@@ -37,7 +37,7 @@
   ],
   "raw_source_retained": true,
   "nutrition_models_trained": true,
-  "nutrition_model_scope": "Grouped OOF Ridge/NN comparisons and exploratory fixed-setting epoch/data-size learning curves with one-factor regularization diagnostics; original folds retained, date effects not analyzed, no final model selected, official test not used.",
+  "nutrition_model_scope": "Training-only OOF model comparison and exploratory learning-curve diagnostics completed, followed by first held-out official test evaluation of four prespecified heads fitted on all 2753 training rows; test not used for selection or fit, original folds retained, date effects not analyzed.",
   "official_test_used_for_modeling": false,
   "calorie_oof_mae_kcal": {
     "median": 164.55216133655136,
@@ -1085,5 +1085,417 @@
       "date_effects_analyzed": false
     },
     "publication_requested": true
+  },
+  "official_test_evaluation_completed": true,
+  "official_test_used_for_modeling_definition": "Modeling means training or parameter/epoch/model selection; it excludes held-out evaluation, which has now been completed.",
+  "official_test_used_for_training_or_selection": false,
+  "official_test_rows_evaluated": 506,
+  "post_test_tuning_performed": false,
+  "final_test": {
+    "scope": "First held-out test evaluation of four prespecified training-only fitted heads",
+    "report": "result/final_test/README.md",
+    "metrics_source": "result/final_test/metrics.csv",
+    "training_count": 2753,
+    "models": [
+      "ridge_direct",
+      "nn_direct",
+      "ridge_density_mass",
+      "nn_density_mass"
+    ],
+    "fixed_training_folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "test_access_rule": "Load test features/labels only after all four final models and frozen choices saved",
+    "official_test_features_loaded": true,
+    "official_test_rows_evaluated": 506,
+    "official_test_used_for_selection_or_fit": false,
+    "post_test_tuning_performed": false,
+    "date_effects_analyzed": false,
+    "selection_criterion": "Mean of five fold-specific four-nutrient standardized MAEs",
+    "nn_epoch_rule": "Rounded median of winning candidate's five best training-CV epochs",
+    "choices": {
+      "ridge_direct": {
+        "kind": "direct",
+        "family": "ridge",
+        "candidate": 7,
+        "cv_standardized_mae": 0.492178140221257,
+        "alpha": 1000.0
+      },
+      "nn_direct": {
+        "kind": "direct",
+        "family": "nn",
+        "candidate": 15,
+        "cv_standardized_mae": 0.4567961108310034,
+        "config": {
+          "hidden_dim": 256,
+          "weight_decay": 0.01,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "max_epochs": 200,
+          "patience": 20,
+          "second_hidden_dim": 64,
+          "dropout": 0.2
+        },
+        "refit_epochs": 24,
+        "refit_seed": 92
+      },
+      "ridge_density_mass": {
+        "kind": "density_mass",
+        "family": "ridge",
+        "candidate": 10,
+        "cv_standardized_mae": 0.541170043056552,
+        "alpha": 6000.0
+      },
+      "nn_density_mass": {
+        "kind": "density_mass",
+        "family": "nn",
+        "candidate": 15,
+        "cv_standardized_mae": 0.46638517574481264,
+        "config": {
+          "hidden_dim": 256,
+          "weight_decay": 0.01,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "max_epochs": 200,
+          "patience": 20,
+          "second_hidden_dim": 64,
+          "dropout": 0.2
+        },
+        "refit_epochs": 26,
+        "refit_seed": 92
+      }
+    },
+    "test_metrics": [
+      {
+        "model": "ridge_direct",
+        "split": "test",
+        "target": "calories",
+        "unit": "kcal",
+        "n": 506,
+        "mae": 84.94402245,
+        "rmse": 121.253188,
+        "mean_error": -20.71061214,
+        "median_absolute_error": 59.14771819,
+        "p90_absolute_error": 188.83103836,
+        "r2": 0.67267985
+      },
+      {
+        "model": "ridge_direct",
+        "split": "test",
+        "target": "fat_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 6.32923008,
+        "rmse": 9.37653534,
+        "mean_error": -0.91195088,
+        "median_absolute_error": 4.19355305,
+        "p90_absolute_error": 14.73252516,
+        "r2": 0.5602734
+      },
+      {
+        "model": "ridge_direct",
+        "split": "test",
+        "target": "carb_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 8.17345431,
+        "rmse": 11.56510906,
+        "mean_error": -1.44075007,
+        "median_absolute_error": 6.19982113,
+        "p90_absolute_error": 17.7233223,
+        "r2": 0.55910044
+      },
+      {
+        "model": "ridge_direct",
+        "split": "test",
+        "target": "protein_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 8.78839381,
+        "rmse": 12.48457626,
+        "mean_error": -1.15893887,
+        "median_absolute_error": 6.43962044,
+        "p90_absolute_error": 20.48942614,
+        "r2": 0.56899032
+      },
+      {
+        "model": "nn_direct",
+        "split": "test",
+        "target": "calories",
+        "unit": "kcal",
+        "n": 506,
+        "mae": 84.13141039,
+        "rmse": 118.98564747,
+        "mean_error": -14.60594388,
+        "median_absolute_error": 56.7131691,
+        "p90_absolute_error": 190.47529602,
+        "r2": 0.68480772
+      },
+      {
+        "model": "nn_direct",
+        "split": "test",
+        "target": "fat_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 5.91557702,
+        "rmse": 8.9398479,
+        "mean_error": -0.77929283,
+        "median_absolute_error": 3.75493185,
+        "p90_absolute_error": 14.70421171,
+        "r2": 0.60027786
+      },
+      {
+        "model": "nn_direct",
+        "split": "test",
+        "target": "carb_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 7.68283646,
+        "rmse": 10.80139105,
+        "mean_error": -0.64931672,
+        "median_absolute_error": 5.28992462,
+        "p90_absolute_error": 17.12049103,
+        "r2": 0.61540859
+      },
+      {
+        "model": "nn_direct",
+        "split": "test",
+        "target": "protein_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 8.07415593,
+        "rmse": 12.09213663,
+        "mean_error": -0.79010078,
+        "median_absolute_error": 4.81090331,
+        "p90_absolute_error": 19.6827898,
+        "r2": 0.59566112
+      },
+      {
+        "model": "ridge_density_mass",
+        "split": "test",
+        "target": "calories",
+        "unit": "kcal",
+        "n": 506,
+        "mae": 94.30130078,
+        "rmse": 127.89168364,
+        "mean_error": -3.68560219,
+        "median_absolute_error": 72.9024964,
+        "p90_absolute_error": 204.79040273,
+        "r2": 0.63585779
+      },
+      {
+        "model": "ridge_density_mass",
+        "split": "test",
+        "target": "fat_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 7.11418558,
+        "rmse": 9.85264021,
+        "mean_error": 0.94668803,
+        "median_absolute_error": 5.15283946,
+        "p90_absolute_error": 14.85293589,
+        "r2": 0.5144844
+      },
+      {
+        "model": "ridge_density_mass",
+        "split": "test",
+        "target": "carb_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 8.50081201,
+        "rmse": 11.96599333,
+        "mean_error": -1.22245528,
+        "median_absolute_error": 5.99414717,
+        "p90_absolute_error": 18.65481278,
+        "r2": 0.52800466
+      },
+      {
+        "model": "ridge_density_mass",
+        "split": "test",
+        "target": "protein_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 9.10783282,
+        "rmse": 13.10926281,
+        "mean_error": -1.40249361,
+        "median_absolute_error": 6.190225,
+        "p90_absolute_error": 21.16477448,
+        "r2": 0.52477864
+      },
+      {
+        "model": "nn_density_mass",
+        "split": "test",
+        "target": "calories",
+        "unit": "kcal",
+        "n": 506,
+        "mae": 81.17678509,
+        "rmse": 114.64142749,
+        "mean_error": 0.34004015,
+        "median_absolute_error": 57.18448255,
+        "p90_absolute_error": 194.76891638,
+        "r2": 0.70740319
+      },
+      {
+        "model": "nn_density_mass",
+        "split": "test",
+        "target": "fat_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 5.84560204,
+        "rmse": 8.44728044,
+        "mean_error": 0.49535793,
+        "median_absolute_error": 3.99866717,
+        "p90_absolute_error": 12.67129737,
+        "r2": 0.64311215
+      },
+      {
+        "model": "nn_density_mass",
+        "split": "test",
+        "target": "carb_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 7.56961384,
+        "rmse": 10.851146,
+        "mean_error": -1.04361996,
+        "median_absolute_error": 5.21051925,
+        "p90_absolute_error": 18.82828545,
+        "r2": 0.61185731
+      },
+      {
+        "model": "nn_density_mass",
+        "split": "test",
+        "target": "protein_g",
+        "unit": "g",
+        "n": 506,
+        "mae": 8.05952878,
+        "rmse": 12.11644189,
+        "mean_error": 0.1761541,
+        "median_absolute_error": 5.03329528,
+        "p90_absolute_error": 19.05196329,
+        "r2": 0.59403404
+      }
+    ],
+    "calorie_test_mae_kcal": {
+      "ridge_direct": 84.94402245,
+      "nn_direct": 84.13141039,
+      "ridge_density_mass": 94.30130078,
+      "nn_density_mass": 81.17678509
+    },
+    "signed_error_definition": "prediction minus truth; positive overestimation",
+    "calorie_low_high_error_groups": [
+      {
+        "model": "nn_density_mass",
+        "grouping_variable": "calories",
+        "group": "Q1_low",
+        "n": 137,
+        "calories_mae": 38.77092277,
+        "calories_mean_error": 32.35154743,
+        "mean_true_calories": 41.31954682
+      },
+      {
+        "model": "nn_density_mass",
+        "grouping_variable": "calories",
+        "group": "Q4_high",
+        "n": 121,
+        "calories_mae": 134.98943878,
+        "calories_mean_error": -86.02441992,
+        "mean_true_calories": 557.58113817
+      },
+      {
+        "model": "nn_direct",
+        "grouping_variable": "calories",
+        "group": "Q1_low",
+        "n": 137,
+        "calories_mae": 35.11251716,
+        "calories_mean_error": 21.55250567,
+        "mean_true_calories": 41.31954682
+      },
+      {
+        "model": "nn_direct",
+        "grouping_variable": "calories",
+        "group": "Q4_high",
+        "n": 121,
+        "calories_mae": 155.53562599,
+        "calories_mean_error": -105.22025331,
+        "mean_true_calories": 557.58113817
+      },
+      {
+        "model": "ridge_density_mass",
+        "grouping_variable": "calories",
+        "group": "Q1_low",
+        "n": 137,
+        "calories_mae": 54.79573884,
+        "calories_mean_error": 48.34752043,
+        "mean_true_calories": 41.31954682
+      },
+      {
+        "model": "ridge_density_mass",
+        "grouping_variable": "calories",
+        "group": "Q4_high",
+        "n": 121,
+        "calories_mae": 153.24119635,
+        "calories_mean_error": -119.09986161,
+        "mean_true_calories": 557.58113817
+      },
+      {
+        "model": "ridge_direct",
+        "grouping_variable": "calories",
+        "group": "Q1_low",
+        "n": 137,
+        "calories_mae": 42.9905809,
+        "calories_mean_error": 27.67857669,
+        "mean_true_calories": 41.31954682
+      },
+      {
+        "model": "ridge_direct",
+        "grouping_variable": "calories",
+        "group": "Q4_high",
+        "n": 121,
+        "calories_mae": 159.67336116,
+        "calories_mean_error": -148.33577339,
+        "mean_true_calories": 557.58113817
+      }
+    ],
+    "subgroup_boundaries_from_training_only": {
+      "calories": [
+        81.95065307617188,
+        208.11599731445312,
+        376.5263366699219
+      ],
+      "mass_g": [
+        94.0,
+        179.0,
+        308.0
+      ]
+    },
+    "prior_oof_scope": "Earlier nested CV fits; different fitted models and training sizes from final train/test fits",
+    "ranking_interpretation": "Observed ordering is specific to this held-out evaluation; different fits and training sizes from prior OOF results; no universal superiority claim or test-based model choice.",
+    "generalization_scope": "Held-out subset under current Nutrition5k image conditions; not an external phone-photo validation",
+    "input_sha256": {
+      "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+      "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+      "existing_grid": "2aa3fcfdc8031358ed33d7268773d73dad8ffc61f035ba5b519e83f85951b398"
+    },
+    "test_features_sha256": "81ad79480ebde2ffa2e4b246ecface877dedc75e8967153d1f6a3fc6be3c0dd8",
+    "frozen_choices_sha256": "2027a71e10906371c20cb421d7779ee8e2ebb1fdbb206a236002ddaf2b974d12",
+    "artifact_checks": {
+      "automated_tests_passed": 113,
+      "four_prespecified_models_all_reported": true,
+      "training_only_fixed_five_fold_selection_and_epoch_rule_verified": true,
+      "all_four_saved_models_reloaded_and_train_test_predictions_reproduced": true,
+      "all_input_and_NN_target_scalers_fit_only_2753_training_rows": true,
+      "exact_trusted_506_test_ID_alignment_and_disjoint_train_verified": true,
+      "test_label_perturbation_leaves_choices_weights_and_predictions_unchanged_in_integration_test": true,
+      "frozen_choices_saved_before_test_loading_in_integration_test": true,
+      "all_metrics_independently_recomputed": true,
+      "density_error_decomposition_and_oracle_diagnostics_recomputed": true,
+      "old_63_input_and_result_files_unchanged": true,
+      "post_test_tuning_performed": false,
+      "date_effects_analyzed": false
+    }
   }
 }

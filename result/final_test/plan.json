@@ -1,0 +1,222 @@
+{
+  "created_at_utc": "2026-12-09T03:32:50.148354+00:00",
+  "scope": "First held-out test evaluation of four prespecified training-only fitted heads",
+  "models": [
+    "ridge_direct",
+    "nn_direct",
+    "ridge_density_mass",
+    "nn_density_mass"
+  ],
+  "nn_grid": [
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.03,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.1,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.03,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.1,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 64,
+      "weight_decay": 0.1,
+      "learning_rate": 0.0003,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.0003,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.1,
+      "learning_rate": 0.0003,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    },
+    {
+      "hidden_dim": 256,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.0
+    },
+    {
+      "hidden_dim": 256,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    }
+  ],
+  "ridge_alpha_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    300.0,
+    600.0,
+    1000.0,
+    2000.0,
+    3000.0,
+    6000.0,
+    10000.0,
+    20000.0,
+    30000.0,
+    100000.0
+  ],
+  "seed": 42,
+  "cpu_threads": 2,
+  "training_count": 2753,
+  "fixed_training_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "date_effects_analyzed": false,
+  "backbone_frozen": true,
+  "selection_criterion": "Mean of five fold-specific four-nutrient standardized MAEs",
+  "nn_epoch_rule": "Rounded median of winning candidate's five best training-CV epochs",
+  "test_access_rule": "Load test features/labels only after all four final models and frozen choices saved",
+  "stopping_rule": "Report all four prespecified models; no test-based tuning or winner selection",
+  "subgroup_boundaries_from_training_only": {
+    "calories": [
+      81.95065307617188,
+      208.11599731445312,
+      376.5263366699219
+    ],
+    "mass_g": [
+      94.0,
+      179.0,
+      308.0
+    ]
+  },
+  "input_sha256": {
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55",
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "existing_grid": "2aa3fcfdc8031358ed33d7268773d73dad8ffc61f035ba5b519e83f85951b398"
+  }
+}
