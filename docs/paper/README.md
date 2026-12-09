@@ -1,5 +1,7 @@
 # 論文來源
 
+架構圖已移除 a／b／c／d 標記，方法一與二標為「原論文方法」，其意義是參考 Nutrition5k 第4.3及4.4節的預測策略；固定ResNet-18、共用512維特徵與256→64預測頭是本研究改寫。方法三的標題改為「辨識食材 → 估計食材重量 → 查表加總營養」，對應Logistic機率、結合影像特徵的Ridge重量估計及固定營養係數加總。
+
 架構圖依使用者提供的 CNN 示意圖重畫為特徵圖堆疊與密集神經元連線。骨幹紋理來自同一張餐點圖經固定模型的真實單通道啟動值，產生程式為 scripts/plots/render_resnet_activations.py；來源、通道與顯示尺度記錄於 result/architecture_figure/activation_provenance.json。堆疊深度及神經元數未依比例，該程式僅繪圖。
 
 architecture_figure_example.tex 可獨立編譯成緊貼邊界的向量圖；main.tex 仍維持 A4 直式。可直接上傳 [Overleaf 圖檔包](../../output/overleaf/resnet18_tensor_diagram.zip)，保留資料夾結構，另補 kaiu.ttf，再選 XeLaTeX。圖碼需搭配 figures/data_eggs.png 及 figures/resnet_maps/ 下五張紋理；圖檔包已包含這些圖片。最新向量圖位於 output/pdf/resnet18_tensor_architecture.pdf，圖中符號與單位請配合正文圖說。

@@ -47,7 +47,9 @@
   small/.style={align=center,font=\fontsize{8}{10}\selectfont,inner sep=.5mm},
   mathlabel/.style={fill=white,inner sep=.5mm,font=\fontsize{8}{9}\selectfont}
 ]
-  \node[method] at (0,30) {（a）共用 ResNet-18：ImageNet 預訓練，參數固定};
+  \node[method] at (0,30) {共用 ResNet-18：ImageNet 預訓練，參數固定};
+  \node[small,anchor=west] at (0,25)
+    {「原論文方法」指預測策略；ResNet-18 與預測頭為本研究改寫。};
   \node[inner sep=0pt] (meal) at (10,0)
     {\includegraphics[width=18mm,height=18mm]{figures/data_eggs.png}};
   \draw (1,-9) rectangle (19,9);
@@ -107,7 +109,7 @@
       \node[layerlabel] at (\x,{\y-14}) {\n};
   }
 
-  \node[method] at (9,-54) {（b）方法一：直接預測 NN};
+  \node[method] at (9,-54) {方法一：直接預測 NN（原論文方法）};
   \nfconnect{77}{-78}{9,6,3,-3,-6,-9}{107}{-78}{7.5,2.5,-2.5,-7.5}
   \foreach \v/\name in {7.5/{熱量（kcal）},2.5/{脂肪（g）},-2.5/{碳水（g）},-7.5/{蛋白質（g）}} {
     \node[neuron,fill=black!55] at (107,{-78+\v}) {};
@@ -116,7 +118,7 @@
   \node[layerlabel] at (121,-60) {整餐營養 $\widehat y$};
   \node[layerlabel] at (107,-92) {4};
 
-  \node[method] at (9,-98) {（c）方法二：整餐重量 $\times$ 每克營養 NN};
+  \node[method] at (9,-98) {方法二：整餐重量 $\times$ 每克營養 NN（原論文方法）};
   \nfconnect{77}{-122}{9,6,3,-3,-6,-9}{107}{-122}{10,5,0,-5,-10}
   \foreach \v in {5,0,-5,-10} \draw[weight] (107,{-122+\v}) -- (128,-124.5);
   \draw[flow] (128,-124.5) -- (134,-124.5);
@@ -137,7 +139,7 @@
   \node[layerlabel] at (143,-136) {$\widehat y=\widehat m\,\widehat d$};
 
   % 統計鏈：Logistic -> [z,p] -> Ridge -> 固定營養係數加總。
-  \node[method] at (9,-142) {（d）方法三：食材推論鏈（延伸實驗）};
+  \node[method] at (9,-142) {方法三：辨識食材 $\to$ 估計食材重量 $\to$ 查表加總營養};
   \nfconnect{15}{-166}{9,6,3,-3,-6,-9}{48}{-166}{9,6,3,-3,-6,-9}
   \foreach \v in {9,6,3,-3,-6,-9} \draw[weight] (48,{-166+\v}) -- (74.5,-166);
   \nfconnect{77}{-166}{9,6,3,-3,-6,-9}{108}{-166}{9,6,3,-3,-6,-9}

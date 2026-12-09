@@ -4,13 +4,13 @@
   "main_contains_unfinished_framework_sections": true,
   "preview_pages": 4,
   "preview_path": "output/pdf/model_architecture_and_comparison_preview.pdf",
-  "preview_sha256": "f2b0b6039dde2a42eac78859d3dff73d3fb44389af4d4b34140d48e0aeed182f",
+  "preview_sha256": "5300b7bae0a4055151ce228caa848fa6a4bceea7c43092384230ece0e5dc585c",
   "source_sha256": {
     "docs/paper/main.tex": "c28af75c6f3d3a3d430af01da47d6adf4bde4fd3a511c93fcccef5e4020a7200",
     "docs/paper/references.bib": "d73610167cb6e1a13c9a7cc118a8043ddd8823ec55555bc474ef130d0b06afb0",
-    "docs/paper/sections/model_architecture.tex": "29021ae28604421ba62fa49e3f202aa88853f21b44735c4a77f9cf28970a1df8",
+    "docs/paper/sections/model_architecture.tex": "6a25960d212e7bcd7f504ba1675ea5551c52613f653d0a5c1860b0a64e762e6c",
     "docs/paper/sections/architecture_comparison.tex": "345f61eb01f1e1d61059a47123763bd57a123e08470328272e0fb765475a7b1f",
-    "docs/paper/figures/resnet18_three_paths.tikz": "274eee404655a1755d701fd9e2ff46967c3411bfe9e91e606e62bb75b4238530",
+    "docs/paper/figures/resnet18_three_paths.tikz": "6cc458cbfdbc4f3279c8a7cd8b6484257e0ed27d9a88ba9311818d6b4495cfe1",
     "docs/paper/figures/architecture_loss_comparison.png": "321bf1ab28f16cd542b428ae1552bf259fe28641530f50e944f3a25522a1648c",
     "docs/paper/figures/paired_architecture_inference.png": "2b84402aa046e6e73420aede85edc6d54366da218b3922221754cff1518f3c9b",
     "docs/paper/architecture_figure_example.tex": "9072f75c7f2806dccd0f0fd01607604c6d79475dbbb7c165b1933fbac828fbc4",
@@ -42,7 +42,7 @@
     11,
     12
   ],
-  "inspection": "Updated tensor stacks, real activation textures, shortcut, neuron edges, Chinese, math, labels, tables, references and page breaks visually reviewed for all four preview and twelve main pages.",
+  "inspection": "Latest heading labels, original-strategy scope note, method-three steps, fonts, references, tables and page breaks reviewed: 12 main pages, 4 preview pages and the standalone vector figure. No overlap or cropping.",
   "resnet_architecture_only_forward_check": {
     "weights_loaded": false,
     "scope": "Architecture-only forward pass; dataset features use pretrained weights as recorded separately.",
@@ -105,7 +105,7 @@
   "figure_style": "Stacked feature-map planes and dense neuron connections, following the user reference images.",
   "standalone_vector_figure": {
     "path": "output/pdf/resnet18_tensor_architecture.pdf",
-    "sha256": "33b283a3b23fde71e93cfc0e47ba4aee85bf21202cc76e9a3ed87b1cdf0b2558",
+    "sha256": "c830f959729f24e09ddf75c78f60af955dd5e53108ae3b1152574f3b399e3476",
     "pages": 1,
     "purpose": "Cropped vector illustration asset; main paper and combined preview remain A4 portrait.",
     "rendered_and_visually_reviewed": true
@@ -113,11 +113,33 @@
   "activation_texture_provenance": "result/architecture_figure/activation_provenance.json",
   "overleaf_package": {
     "path": "output/overleaf/resnet18_tensor_diagram.zip",
-    "sha256": "39f05c540acdbedfaea5d363e66dd0b4d2eacf67a5cd02808e9ef3a8ec055200",
+    "sha256": "cf9724d11d326b03aa1fd3a982e03fd15200b41c8433686dcdda2a8783c36cc6",
     "archive_integrity_and_source_bytes_verified": true,
     "extracted_package_compiled_successfully": true,
     "font_not_bundled": true,
     "local_compile_used_installed_DFKai_SB_fallback": true
   },
-  "legacy_shape_check_scope": "Original random-initialized architecture shape check retained below; real textures use the pretrained checkpoint recorded in activation_provenance.json."
+  "legacy_shape_check_scope": "Original random-initialized architecture shape check retained below; real textures use the pretrained checkpoint recorded in activation_provenance.json.",
+  "label_update": {
+    "panel_letters_removed": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "original_paper_marker_on_methods": [
+      1,
+      2
+    ],
+    "method_three_title": "辨識食材 → 估計食材重量 → 查表加總營養",
+    "original_method_marker_means_prediction_strategy_only": true,
+    "original_paper_url": "https://arxiv.org/pdf/2103.03375",
+    "original_paper_sections": [
+      "4.3 Direct Prediction",
+      "4.4 RGB with Volume Estimate Input"
+    ],
+    "original_factorized_models_separate_and_volume_assisted": true,
+    "project_backbone_and_head_identified_as_adaptation": true,
+    "updated_package_extracted_and_compiled": true
+  }
 }
