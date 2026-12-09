@@ -1,0 +1,104 @@
+% 由 main.tex 載入；使用 XeLaTeX、xeCJK 與 TikZ。
+% 此圖依本專案 features.py、head_comparison.py、ingredient_mass.py 繪製。
+% 座標單位為 mm；不以 resizebox 縮小中文字。
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  font=\fontsize{9}{11}\selectfont,
+  line width=0.45pt,
+  flow/.style={-{Stealth[length=1.6mm,width=1.2mm]}},
+  box/.style={draw,align=center,inner sep=2mm,minimum height=9mm},
+  backbone/.style={box,text width=68mm},
+  head/.style={box,text width=44mm,minimum height=18mm},
+  result/.style={box,text width=44mm},
+  detail/.style={box,text width=31mm,minimum height=10mm},
+  note/.style={align=center,font=\fontsize{8}{10}\selectfont},
+  sum/.style={draw,circle,inner sep=0pt,minimum size=5mm}
+]
+  % 共用、凍結的影像編碼器：張量尺寸採「通道 × 高 × 寬」。
+  \node[backbone] (image) at (-29,0)
+    {餐點 RGB 影像\quad $3\times224\times224$\\
+     轉張量與 ImageNet 通道標準化};
+  \node[backbone] (stem) at (-29,-18)
+    {$7\times7$ 卷積，64 通道，步長 2；BN、ReLU\\
+     $3\times3$ 最大池化，步長 2\quad $\to64\times56\times56$};
+  \node[backbone] (stage1) at (-29,-35)
+    {殘差群組 1：BasicBlock $\times2$\quad $64\times56\times56$};
+  \node[backbone] (stage2) at (-29,-48)
+    {殘差群組 2：BasicBlock $\times2$\quad $128\times28\times28$};
+  \node[backbone] (stage3) at (-29,-61)
+    {殘差群組 3：BasicBlock $\times2$\quad $256\times14\times14$};
+  \node[backbone] (stage4) at (-29,-74)
+    {殘差群組 4：BasicBlock $\times2$\quad $512\times7\times7$};
+  \node[backbone] (pool) at (-29,-88)
+    {全域平均池化（GAP）與展平\\
+     移除原 ImageNet 分類層};
+  \foreach \from/\to in {image/stem,stem/stage1,stage1/stage2,
+    stage2/stage3,stage3/stage4,stage4/pool}
+    \draw[flow] (\from.south) -- (\to.north);
+
+  % 右側插圖：BasicBlock 的殘差加法，而非把兩層直接串接。
+  \node[align=center,font=\bfseries\fontsize{9}{11}\selectfont]
+    at (47,0) {共用 ResNet-18\\ImageNet 預訓練，參數固定};
+  \node[note] at (47,-15) {BasicBlock 內部結構};
+  \node (u) at (42,-24) {$u$};
+  \node[detail] (conv1) at (42,-36)
+    {$3\times3$ 卷積\ $\to$ BN\ $\to$ ReLU};
+  \node[detail] (conv2) at (42,-52)
+    {$3\times3$ 卷積\ $\to$ BN};
+  \node[sum] (add) at (42,-65) {$+$};
+  \node[detail,minimum height=8mm] (relu) at (42,-78) {ReLU};
+  \node[note] (resout) at (42,-90) {$\operatorname{ReLU}(F(u)+S(u))$};
+  \draw[flow] (u) -- (conv1);
+  \draw[flow] (conv1) -- (conv2);
+  \draw[flow] (conv2) -- (add);
+  \draw[flow] (add) -- (relu);
+  \draw[flow] (relu) -- (resout);
+  \draw[flow] (u.east) -- (72,-24) -- (72,-65) -- (add.east);
+  \node[note,text width=13mm] at (64,-44) {捷徑\\$S(u)$};
+  \node[note,text width=60mm] at (47,-101)
+    {尺寸相同：$S(u)=u$；尺寸改變：$1\times1$ 投影。};
+
+  % 所有下游模型都使用相同 z；第三條是統計模型推論鏈。
+  \node[box,text width=73mm,minimum height=10mm] (z) at (0,-116)
+    {共同影像特徵 $z\in\mathbb{R}^{512}$\\
+     下游模型的尺度參數僅由各訓練折估計};
+  \draw[flow] (pool.south) -- (-29,-105) -| (z.north);
+  \coordinate (fork) at (0,-126);
+  \draw (z.south) -- (fork);
+
+  \node[head] (direct) at (-55,-141)
+    {\textbf{方法一：直接預測 NN}\\
+     全連接層 $512\to256\to64\to4$};
+  \node[head] (density) at (0,-141)
+    {\textbf{方法二：重量與密度 NN}\\
+     全連接層 $512\to256\to64\to5$};
+  \node[head] (presence) at (55,-141)
+    {\textbf{方法三：食材推論鏈}\\
+     Logistic：555 種食材機率 $\widehat p$};
+  \draw[flow] (fork) -| (direct.north);
+  \draw[flow] (fork) -- (density.north);
+  \draw[flow] (fork) -| (presence.north);
+
+  \node[result,minimum height=12mm] (directout) at (-55,-167)
+    {直接輸出四項整餐營養\\$\widehat y=f_D(z)$};
+  \node[result,minimum height=14mm] (intermediate) at (0,-166)
+    {預測總重 $\widehat m$（g）\\
+     與四項每克營養 $\widehat d$};
+  \node[result,minimum height=14mm] (mass) at (55,-166)
+    {將 $z$ 與 $\widehat p$ 串接後輸入 Ridge\\
+     各食材重量 $\widehat w_j\geq0$（g）};
+  \draw[flow] (direct) -- (directout);
+  \draw[flow] (density) -- (intermediate);
+  \draw[flow] (presence) -- (mass);
+
+  \node[result,minimum height=12mm] (product) at (0,-190)
+    {相乘得到整餐營養\\$\widehat y=\widehat m\,\widehat d$};
+  \node[result,minimum height=12mm] (sumout) at (55,-190)
+    {查每克營養向量 $c_j$ 後加總\\
+     $\widehat y=\sum_{j=1}^{555}\widehat w_j c_j$};
+  \draw[flow] (intermediate) -- (product);
+  \draw[flow] (mass) -- (sumout);
+  \node[note,text width=46mm] at (-55,-189)
+    {方法一、二的隱藏層使用 ReLU；\\
+     訓練時使用 Dropout $=0.2$。};
+\end{tikzpicture}

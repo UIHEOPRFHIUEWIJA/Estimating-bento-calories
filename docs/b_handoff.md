@@ -2,7 +2,15 @@
 
 目前已完成共同特徵、Ridge／NN 四組比較、架構調參與固定設定診斷，並已首次評估 506 筆官方 test。四個預先指定模型均只在 train 選參與重擬合後才載入 test；結果待 B 複核、A 協助圖表整合。資料與權重留本機，食材鏈保留為延伸實驗。
 
-## 最新：整餐營養損失與統計檢查完成（T23）
+## 最新：公平架構比較與Overleaf小節（T24）
+
+直接方法已補足與分解方法相同的λ候選、25折與三種子預算，400次內層擬合、180次重訓；分解來源重用且雜湊核對。兩者新增整餐MAE後，25折整體分數為直接0.4655、分解0.4662，差約+0.0007、近似95%CI=[−0.0068,+0.0083]、四對照Holm p=0.8406。目前沒有足夠證據支持分解勝過直接，亦未證明等效。
+
+142項測試通過，154份先前資料與結果不變，未重評test。B複核[方法比較及統計限制](../result/architecture_comparison/README.md)，A可整合[Overleaf小節](paper/sections/architecture_comparison.tex)及兩張圖；小節已由main.tex引用。主軸仍是有根據的調參，架構優劣按證據呈現，模型開發到此收斂，其餘論文章節待後續指示。
+
+另已加入[ResNet-18與三條路徑的TikZ原始圖](paper/figures/resnet18_three_paths.tikz)，由共同影像特徵小節引入；主檔沿用標楷體與XeLaTeX，三條路徑為直接NN、重量×密度NN、Logistic／Ridge食材鏈。前兩條才是本輪公平NN比較。A可先看[四頁架構與比較預覽](../output/pdf/model_architecture_and_comparison_preview.pdf)，再依paper/README.md保留目錄結構上傳Overleaf。
+
+## 先前：整餐營養損失與統計檢查完成（T23）
 
 依訪談決策固定256→64、Dropout=0.2及L2=0.01，僅在原重量／密度MSE外增加相乘後營養MAE，內層比較λ=0／0.1／0.3／1。完成400次內層擬合、180次重訓、五次五折及三種子，133項測試通過。25折均由內層選到λ=1，但它是候選邊界，未宣稱全域最佳。
 
@@ -83,7 +91,7 @@ B 接續複核評估流程、結果與誤差解讀，A 整理 test 表格及圖�
 
 共用評分現在要求預測表與真值表都包含 validation_fold，逐餐點對照。缺失、非整數、負數或與固定名單不符的 fold 都會拒絕。真值表的 fold 必須取自固定 cohort，不能由待評分的預測表自行填入。
 
-目前全套測試為 133 項通過。重現指令：
+目前全套測試為 142 項通過。重現指令：
 
 ~~~powershell
 uv run --extra features --extra analysis pytest

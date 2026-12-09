@@ -259,3 +259,18 @@ uv run --extra features --extra analysis python -X utf8 scripts/verify_loss_alig
 同折先平均三種子分數，再形成25組「選λ程序−原模型」的配對差。主要終點是四項營養標準化MAE；Nadeau–Bengio相依修正作近似推論，另報影像比例及僅隨機重分折的敏感度。次要五項指標作Holm調整。方法是近似群組應用，不保證精確涵蓋率，不把fold或種子誤當完全獨立樣本，不宣稱新的獨立test確認。
 
 既有結果不覆寫。run_loss_alignment.py支援--experiment-name新名稱、繪圖支援--source；獨立核對腳本核對本次loss_alignment與本機.local/diagnostics的歷史雜湊，需保留先前資料／模型與本次執行前的指紋檔。完整設計、指標差異、統計假設及結果見result/loss_alignment/README.md。
+
+## 17. 直接與分解NN的公平損失對照
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_architecture_comparison.py
+uv run --extra plots python -X utf8 scripts/plots/plot_architecture_comparison.py
+uv run --extra features --extra analysis python -X utf8 scripts/verify_architecture_comparison.py
+uv run --extra features --extra analysis pytest
+~~~
+
+先完成第16節loss_alignment。新入口核對並重用分解方法的同資料、切分、模型及指標；直接方法補做相同400次內層擬合與180次重訓，λ候選、早停、種子預算不變。fit_aligned新增kind參數，預設仍為density_mass，λ=0精確委派原fit_nn；原實驗結果不改動。
+
+四個整體分數對照是原損失架構差、新增MAE後架構差、直接方法損失改善、兩方法損失改善差；同折先平均三種子，再用原近似修正與四對照Holm，另報敏感度。分解額外使用重量監督，不稱為純架構因果實驗。沒有重評test、沒有新獨立確認，142項測試通過。
+
+結果在result/architecture_comparison，直接完整OOF與模型在data/features/architecture_comparison及.local/models/architecture_comparison。完成結果不覆寫；run支援--experiment-name、plot支援--source，核對腳本使用本次標準目錄與本機.local/diagnostics/architecture_comparison_prior_hashes.json。Overleaf新增sections/architecture_comparison.tex、兩張圖與Nadeau–Bengio引用，並引入sections/model_architecture.tex及figures/resnet18_three_paths.tikz；其餘框架保留。TikZ顯示固定ResNet-18及直接NN、重量×密度NN、Logistic／Ridge食材鏈；公平NN統計比較聚焦前兩者。

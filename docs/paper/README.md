@@ -1,6 +1,6 @@
 # 論文來源
 
-main.tex 整合對話中最新的論文框架、精簡研究背景與 sections/data.tex 資料章節；其餘章節維持空白，依使用者後續指示逐段撰寫。沒有填入尚未執行的模型結果。
+main.tex 整合論文框架、精簡研究背景與 sections/data.tex 資料章節，另在「不同預測架構之比較」引入 sections/architecture_comparison.tex。新增小節比較兩種方法及原／新增損失，依已完成結果說明目前未證明分解優於直接NN，也未證明等效；其餘章節仍維持框架，依後續指示逐段撰寫。
 
 在 Overleaf 使用 XeLaTeX，將 main.tex、references.bib 與本機的 kaiu.ttf 上傳到同一層。本版使用 biblatex/biber，引用方式仍是 \cite{文獻代號}。
 
@@ -9,3 +9,11 @@ main.tex 整合對話中最新的論文框架、精簡研究背景與 sections/d
 先前完整規劃與 Mermaid 位於 ../archive/overleaf_proposal_20261206/。其中的日期、資料版本與方法細節屬早期規劃，與目前可執行程式的狀態分開保存。
 
 資料與前處理章節由 B 負責。figures 內的四張資料示意圖為原資料的直接副本；描述統計使用排除異常後的 2,753 張訓練影像。
+
+架構比較的兩張新圖與表格來自result/architecture_comparison；原固定五折的三種子描述與25折等權配對推論分開呈現，不混用先前test成績。圖表與引用經XeLaTeX／biber編譯檢查，預覽僅代表目前部分完成的論文，不是已填完所有章節的成品。
+
+`sections/model_architecture.tex` 在「共同影像特徵與遷移學習」引入 `figures/resnet18_three_paths.tikz`。圖上半部畫固定 ResNet-18 的四個殘差群組、BasicBlock 捷徑、全域平均池化與512維特徵；下半部分成直接NN、重量×密度NN及Logistic／Ridge食材鏈。第三條是訓練集驗證的延伸方法，並非三組NN比較；本圖依本專案程式繪製，不是Nutrition5k原論文架構。
+
+將整個本資料夾的來源上傳至Overleaf，保留 `sections/` 與 `figures/` 結構。`main.tex` 已載入 `tikz` 及 `arrows.meta,positioning,calc,fit,backgrounds`，不需要Mermaid、外部繪圖或shell escape。若搬到自己的主檔，先加入相同TikZ套件，再以 `\input{sections/model_architecture}` 引入。圖中中文字沿用主檔標楷體，節點座標單位為mm，請調整原始節點而非將整張圖縮小。
+
+四頁架構與公平比較預覽：`../../output/pdf/model_architecture_and_comparison_preview.pdf`。整份 `main.tex` 仍包含空白框架，預覽只抽出此次已完成的內容。

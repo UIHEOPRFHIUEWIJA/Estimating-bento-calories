@@ -1,0 +1,139 @@
+% 本小節僅使用已完成的架構×損失對照，不混用先前test成績。
+\label{sec:architecture-comparison}
+為檢查分解方法是否優於直接預測，
+本研究補充兩種預測方法與兩種損失設計的對照。
+比較問題為「分解是否較好」，不預設其必須優於直接方法。
+兩種方法均使用相同的固定 ResNet-18 特徵、
+$256\to64$ 隱藏層、Dropout $=0.2$、
+weight decay $=0.01$ 與 learning rate $=0.001$。
+直接方法輸出四項整餐營養；
+分解方法輸出總重與四項營養密度，再相乘得到整餐營養。
+分解方法使用額外重量監督，故此處比較的是兩套完整預測方法，
+不能將差異完全解讀為純架構的因果效果。
+
+\subsubsection{相同預算下的損失與選參對照}
+兩種方法分別保留其原有標準化 MSE，
+並加入相同形式的最終營養誤差：
+\begin{equation}
+  \mathcal{L}_{k}
+  =\mathcal{L}_{\mathrm{MSE},k}
+   +\lambda\frac{1}{4n}
+    \sum_{i=1}^{n}\sum_{j=1}^{4}
+       \frac{|\widehat y^{(k)}_{ij}-y_{ij}|}{s_j},
+  \qquad k\in\{D,M\},
+  \label{eq:architecture-aligned-loss}
+\end{equation}
+其中 $D$ 表示直接方法，$M$ 表示分解方法，
+$s_j$ 為當次訓練資料中第 $j$ 項整餐營養的標準差。
+直接方法的原 MSE 以四項整餐營養為目標；
+分解方法則以總重及四項密度為目標。
+所有輸入與目標尺度均只由當次訓練資料估計。
+
+兩種方法均在內層四折比較
+$\lambda\in\{0,0.1,0.3,1\}$，
+以四項營養標準化 MAE 選擇權重與停止輪數；
+外層採相同五次五折與三個初始化。
+兩者最大搜尋預算相同，各自的實際停止輪數可不同。
+分解結果重用先前已核對的模型，直接方法補足相同實驗。
+所有外層折皆在內層選到 $\lambda=1$，
+僅表示本次候選範圍偏好較大權重，並非已找到全域最佳值。
+
+\subsubsection{架構與損失的平均表現}
+表~\ref{tab:architecture-loss} 為每個外層折先平均三種子分數，
+再對 $25$ 折等權平均的結果。
+此處不同於原固定五折按影像數加權的描述結果，
+也不是將三個模型預測平均成集成。
+
+\begin{table}[H]
+  \centering
+  \caption{相同搜尋預算下的架構與損失比較。
+    整體分數為四項營養標準化 MAE；各項誤差越低越好。}
+  \label{tab:architecture-loss}
+  \small
+  \begin{tabular}{llrrrrr}
+    \toprule
+    方法 & 損失程序 & 整體 & 熱量 & 脂肪 & 碳水 & 蛋白質 \\
+         &          & 分數 & kcal & g & g & g \\
+    \midrule
+    直接 & 原 MSE     & 0.4744 & 92.50 & 6.52 & 8.21 & 9.01 \\
+    分解 & 原 MSE     & 0.4869 & 96.32 & 6.86 & 8.53 & 8.74 \\
+    直接 & 內層選 $\lambda$ & 0.4655 & 91.28 & 6.37 & 8.15 & 8.71 \\
+    分解 & 內層選 $\lambda$ & 0.4662 & 91.82 & 6.44 & 8.25 & 8.50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+兩種方法加入最終 MAE 後的平均分數均下降。
+分解方法與直接方法的差距縮小，
+但調整後整體平均分數仍略高於直接方法。
+分解方法的蛋白質平均誤差較低，其他三項略高；
+單項結果僅作描述，不能據此額外宣稱統計顯著。
+圖~\ref{fig:architecture-loss} 另呈現原固定五折的三種子比較，
+其中誤差線為初始化 SD，並非信賴區間。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/architecture_loss_comparison.png}
+  \caption{原固定五折的架構與損失比較。
+    每個種子先按樣本數彙整 OOF，再取三種子平均及 SD；
+    因彙整方式不同，數字不與表~\ref{tab:architecture-loss} 混用。}
+  \label{fig:architecture-loss}
+\end{figure}
+
+\subsubsection{配對統計比較與結論}
+統計分析沿用近似相依修正方法
+\cite{nadeau1999inference}。
+每個外層折先平均三種子的分數，再形成 $25$ 組配對差；
+不把種子當成獨立樣本。
+本補充事先宣告四個整體分數對照，
+並在四個對照內作 Holm 多重比較調整。
+表~\ref{tab:architecture-inference} 列出的區間為個別近似 $95\%$ CI，
+並非四個對照的同時區間。
+
+\begin{table}[H]
+  \centering
+  \caption{整體標準化 MAE 的配對比較。
+    前兩列負值才表示分解較好；最後一列負值表示分解的損失改善幅度較大。}
+  \label{tab:architecture-inference}
+  \small
+  \begin{tabularx}{\linewidth}{Yrrr}
+    \toprule
+    對照 & 平均差 & 個別近似 $95\%$ CI & Holm $p$ \\
+    \midrule
+    原損失：分解減直接
+      & $+0.0126$ & $[-0.0031,\;0.0282]$ & 0.2216 \\
+    內層選 $\lambda$：分解減直接
+      & $+0.0007$ & $[-0.0068,\;0.0083]$ & 0.8406 \\
+    直接方法：選 $\lambda$ 減原損失
+      & $-0.0089$ & $[-0.0174,\;-0.0003]$ & 0.1721 \\
+    損失改善差：分解減直接
+      & $-0.0118$ & $[-0.0242,\;0.0006]$ & 0.1811 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\linewidth,height=0.40\textheight,keepaspectratio]
+    {figures/paired_architecture_inference.png}
+  \caption{四個整體分數對照的平均差及個別近似 $95\%$ CI。
+    圖中 $p$ 值已作四對照 Holm 調整；
+    區間仍是個別區間，並非同時信賴區間。}
+  \label{fig:architecture-inference}
+\end{figure}
+
+新增損失後，分解減直接的平均差為 $0.0007$，
+區間跨越零，Holm 調整 $p=0.8406$；
+目前未提供分解方法優於直接方法的足夠證據。
+不顯著亦不表示已證明相同或等效，
+本研究未事先設定等效界值或進行等效檢定。
+直接方法新增損失的未調整 $p=0.0430$，
+但經本補充的多重比較調整後為 $0.1721$，
+不能僅引用前者宣稱顯著。
+
+此結果不否定先前分解方法內部新增損失的改善證據；
+「改善原分解模型」與「優於同樣調整損失的直接模型」是不同問題。
+分解方法可提供重量與密度的中間預測，具有誤差診斷價值，
+但本次未證明其最終準確度較高。
+近似修正、群組代理與既有開發選擇等限制仍須保留；
+本補充沒有重評已看過的 test，也不是新的獨立確認。

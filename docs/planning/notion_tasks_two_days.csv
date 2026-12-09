@@ -1,5 +1,5 @@
 ﻿任務名稱,任務編號,主責,複核者,階段,狀態,優先級,時段,預估小時,前置任務,交付成果,完成條件,開始日期,截止日期
-現有資料與共同特徵,P00,A,B,已完成成果,已完成,P0,開始前,0,,result/verification/summary.json,"原始 3,260 張；排除一筆後建模 3,259 張，train 2753×512、test 506×512；133 項檢查通過",,
+現有資料與共同特徵,P00,A,B,已完成成果,已完成,P0,開始前,0,,result/verification/summary.json,"原始 3,260 張；排除一筆後建模 3,259 張，train 2753×512、test 506×512；142 項檢查通過",,
 共同固定範圍與驗證規格,T01,B,A,共同準備,已完成,P0,第一天 0–1 小時,1,P00,validation 編號、群組定義、預測欄位約定,B 固定資料與模型規格；兩人都能讀取相同特徵；記錄切分、群組限制、單位與輸出格式；A 同步驗收,,
 執行已確認的 Ridge 直接預測與整餐分解,T02,A,B,基準模型,已完成,P0,第一天 1–3 小時,2,T01,result/direct 與 result/density_mass 的 validation_predictions.csv,A 執行 B 確認過的基準程式並整理四項營養結果；方法、標準化及選參方式由 B 確認,,
 共用評估入口,T03,B,A,共同評估,進行中,P0,第一天 4–5 小時,1,T01;T02,單一評估程式與 validation 比較表,共用 Python 評分函式已完成並修正 fold 檢查；獨立讀取預測 CSV 的命令列入口仍待補齊,,
@@ -23,3 +23,4 @@ Ridge 與 NN 的直接／分解四組主比較,T17,B,A,主比較更新,待複核
 四預先指定模型官方test首次評估,T21,B,A,最終保留集評估,待複核,P0,主比較最終評估,0,T17;T18;T20,result/final_test/README.md、metrics.csv、predictions.csv、artifact_checks.json,四模型只用train固定fold0–4選參並重擬合全train後才loadtest506；113項測試通過。熱量MAE依模型順序84.94/84.13/94.30/81.18；未用test調參、未分析日期。待B複核；OOF與全train/test不同擬合，排序反轉不表示分解普遍較佳；重點為低熱量高估/高熱量低估,,
 五組Dropout與L2調參及期末報告紀錄,T22,B,A,正則化調參與論文紀錄,待複核,P0,主比較局部調參,0,T18;T20;T21,docs/tuning_journal.md、result/regularization_tuning/README.md、metrics.csv、seed_stability.csv、兩張比較圖,五個單因素候選完成200次內層擬合、150次三種子重訓；122項測試通過。完整記錄調參理由、固定條件、選參及停止規則。基準→內層選參平均熱量OOF為直接92.38→92.63、分解97.08→97.57，未穩定優於基準；本輪未讀取或重評test。B複核科學解讀，A協助Overleaf表圖,,
 整餐營養損失與近似配對統計檢查,T23,B,A,損失設計與統計推論,待複核,P0,主比較損失調參,0,T20;T21;T22,result/loss_alignment/README.md、inference.csv、三張圖、docs/tuning_journal.md,"λ=0/0.1/0.3/1完成400次內層擬合、180次三種子重訓及五次五折；133項測試通過。主要標準化MAE0.4869→0.4662、差值近似95%CI[-0.0316,-0.0097]；熱量與脂肪通過次要Holm門檻，其餘未通過。B複核相依修正及探索限制，A整理Overleaf表圖；本輪未重評test，不宣稱獨立確認",,
+直接與分解NN公平比較及Overleaf小節,T24,B,A,模型收尾與論文比較,待複核,P0,主比較補足及報告整合,0,T21;T22;T23,result/architecture_comparison/README.md、inference.csv、docs/paper/sections/architecture_comparison.tex、兩張圖、docs/paper/figures/resnet18_three_paths.tikz、四頁PDF預覽,"直接方法補足400次內層擬合與180次重訓，分解重用同預算來源；142項測試通過。新增MAE後整體分數直接0.4655／分解0.4662，差+0.0007、近似95%CI[-0.0068,0.0083]、四對照Holm p0.8406；未支持分解較好，亦未證明等效。B複核，A整合Overleaf；未重評test、保留額外重量監督及探索限制；固定ResNet-18與三條下游路徑已繪為TikZ，前兩條為公平NN比較，第三條為Logistic／Ridge延伸鏈",,

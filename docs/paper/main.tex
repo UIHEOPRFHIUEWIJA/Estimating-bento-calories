@@ -13,13 +13,13 @@
     {\setmonofont{Latin Modern Mono}}
     {\setmonofont{Consolas}}
 \IfFileExists{kaiu.ttf}{%
-    \setCJKmainfont[AutoFakeBold=2]{kaiu.ttf}
-    \setCJKsansfont[AutoFakeBold=2]{kaiu.ttf}
+    \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{kaiu.ttf}
+    \setCJKsansfont[AutoFakeBold=2,AutoFakeSlant=0.2]{kaiu.ttf}
     \setCJKmonofont{kaiu.ttf}
 }{%
     \IfFontExistsTF{DFKai-SB}{%
-        \setCJKmainfont[AutoFakeBold=2]{DFKai-SB}
-        \setCJKsansfont[AutoFakeBold=2]{DFKai-SB}
+        \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{DFKai-SB}
+        \setCJKsansfont[AutoFakeBold=2,AutoFakeSlant=0.2]{DFKai-SB}
         \setCJKmonofont{DFKai-SB}
     }{%
         \PackageError{project}{Please upload kaiu.ttf}
@@ -29,6 +29,8 @@
 \usepackage{amsmath,amssymb,booktabs,longtable,tabularx,array}
 \usepackage{graphicx,caption,float,enumitem,setspace,fancyhdr}
 \usepackage{fancyvrb,xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{references.bib}
 \usepackage{hyperref}
@@ -111,6 +113,7 @@ Nutrition5k 資料集
 \label{sec:methods}
 \subsection{問題設定與符號定義}
 \subsection{共同影像特徵與遷移學習}
+\input{sections/model_architecture}
 \subsection{直接預測模型}
 \subsection{營養密度與整餐重量分解模型}
 \subsection{食材辨識與重量估計推論鏈}
@@ -128,6 +131,7 @@ Nutrition5k 資料集
 \label{sec:results}
 \subsection{整體預測表現}
 \subsection{不同預測架構之比較}
+\input{sections/architecture_comparison}
 \subsection{中間步驟與誤差分析}
 \subsection{消融實驗結果}
 \subsection{研究限制與討論}
@@ -139,8 +143,8 @@ Nutrition5k 資料集
 
 \clearpage
 \phantomsection
-\section*{\refname}
-\addcontentsline{toc}{section}{\refname}
+\section*{參考文獻}
+\addcontentsline{toc}{section}{參考文獻}
 \printbibliography[heading=none]
 
 \clearpage

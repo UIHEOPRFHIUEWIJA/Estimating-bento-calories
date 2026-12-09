@@ -1,0 +1,22 @@
+圖~\ref{fig:resnet-three-paths} 說明共同影像特徵與三條預測路徑。
+本研究固定 ImageNet 預訓練 ResNet-18 的參數，
+移除原分類層，將餐點影像轉為 $512$ 維特徵。
+ResNet 透過殘差分支與捷徑相加傳遞訊息\cite{he2015deep}。
+直接與分解 NN 使用相同隱藏層，差異在輸出目標與營養計算方式；
+食材鏈則使用 Logistic 與 Ridge，屬於另外探索的統計模型路徑。
+後續公平架構比較聚焦於前兩條 NN 路徑。
+
+\begin{figure}[H]
+  \centering
+  \input{figures/resnet18_three_paths.tikz}
+  \caption{共用 ResNet-18 與三條營養預測路徑。
+    上方為固定的影像編碼器，右側示意單一殘差區塊；
+    下方為另行訓練的預測模型。
+    張量尺寸以通道數、高、寬表示。
+    三種方法最終皆輸出熱量、脂肪、碳水化合物與蛋白質；
+    熱量單位為 kcal，其餘為 g。
+    圖中省略尺度轉換與預測值的非負截斷。
+    食材鏈使用預測機率估計重量，測試時不輸入真實食材標註。
+    本圖依本研究實作繪製，並非 Nutrition5k 原論文的架構圖。}
+  \label{fig:resnet-three-paths}
+\end{figure}
