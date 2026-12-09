@@ -48,7 +48,7 @@ flowchart LR
 
 實際執行狀態與形狀請見 [前處理摘要](result/preprocessing/summary.json) 和 [特徵摘要](result/features/summary.json)。特徵擷取不等於已驗證營養預測準確度。
 
-本次已完整執行（2026-12-08）：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；82 項自動檢查通過。另依建模前的影像與標註檢查，排除 dish_1560974769：白飯標為 2,991 g、整餐 3,051 g、約 3,943 kcal，與影像份量不相稱。原始檔保留，排除名單記錄於 configs/preprocessing.json。
+已完整執行：3,260 張影像全部成功解碼並對應標註，跨集合相同 ID 與相同圖片均為 0；截至 2026-12-09，97 項自動檢查通過。另依建模前的影像與標註檢查，排除 dish_1560974769：白飯標為 2,991 g、整餐 3,051 g、約 3,943 kcal，與影像份量不相稱。原始檔保留，排除名單記錄於 configs/preprocessing.json。
 
 | 已產生的陣列 | 形狀與型別 |
 |---|---|
@@ -71,7 +71,9 @@ flowchart LR
 
 ## 調參邏輯與泛化診斷
 
-前輪是有方向的網格搜尋，並非已先完成bias／variance診斷。本次讀取既有模型補算訓練與OOF誤差：直接NN第一輪為60.70／93.29，第二輪為40.70／92.74 kcal。容量增加後主要改善訓練誤差，提示需調查泛化落差；日期分布差異也可能影響。逐epoch與不同樣本量的learning curves尚未完成，三種子的波動也不等於統計variance。詳見 [調參邏輯、診斷與原始參考資料](result/generalization_diagnostics/README.md)。
+前輪是有方向的網格搜尋，並非已先完成 bias／variance 診斷。讀取既有模型補算訓練與 OOF 誤差後，直接 NN 第一輪為 60.70／93.29，第二輪為 40.70／92.74 kcal。容量增加主要改善訓練擬合，因而另做下列固定設定對照；原先事後診斷保留於 [調參邏輯與原始參考資料](result/generalization_diagnostics/README.md)。三種子的波動不等於統計 variance。
+
+2026-12-09 完成 80 次擬合的逐 epoch 與資料量曲線，沿用原固定五折，依要求不分析日期因素。固定第 100 epoch 時，相同兩層直接 NN 加入 Dropout，驗證熱量 MAE 由 94.69 降至 90.98 kcal；再將 L2 提高至 0.1 反而為 92.78。訓練量由 25% 增至 100% 時，參照設定由 101.68 降至 90.98。分解模型延長訓練則可能變差。這些是探索性診斷，未從外層曲線挑選最終模型，官方 test 未用。詳見 [完整設計、圖表與限制](result/regularization_study/README.md)。
 
 ## 第二輪全連接架構與調參
 
@@ -119,6 +121,7 @@ uv run --extra features python -X utf8 scripts/extract_features.py
 uv run --extra features --extra analysis python -X utf8 scripts/run_head_comparison.py
 uv run --extra features --extra analysis python -X utf8 scripts/run_head_tuning.py
 uv run --extra features --extra analysis python -X utf8 scripts/summarize_head_tuning.py
+uv run --extra features --extra analysis python -X utf8 scripts/run_regularization_study.py
 uv run --extra features --extra analysis pytest
 ~~~
 

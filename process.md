@@ -181,6 +181,21 @@ uv run --extra features --extra analysis python -X utf8 scripts/diagnose_general
 uv run --extra plots python -X utf8 scripts/plots/plot_generalization.py
 ~~~
 
-診斷只讀第一、二輪已擬合的本機模型，不重新訓練或選參。輸出在result/generalization_diagnostics，明確區分事後train／OOF gap與正式bias–variance分解；learning curves尚待執行。
+此項事後診斷只讀第一、二輪已擬合的本機模型，不重新訓練或選參。輸出在result/generalization_diagnostics，明確區分train／OOF gap與正式bias–variance分解；後續learning curves另見第13節。
 
 先前四張比較圖的來源也集中在scripts/plots，可在產生相應實驗輸出後以uv run --extra plots python執行。繪圖目前沿用Windows的C:/Windows/Fonts/msjh.ttc；其他系統需提供可顯示繁體中文的字型。原始資料與模型權重不提交；各實驗文件保留執行當時的紀錄，見docs/publication.md。
+
+## 13. 固定設定學習曲線與正則化對照
+
+~~~powershell
+uv sync --extra features --extra analysis --extra plots --group dev
+uv run --extra features --extra analysis python -X utf8 scripts/run_regularization_study.py
+uv run --extra plots python -X utf8 scripts/plots/plot_regularization_study.py
+uv run --extra plots python -X utf8 scripts/plots/plot_regularization_study.py --metric standardized_nutrient_mae --suffix _standardized
+~~~
+
+新增實作在src/nutrition5k/regularization_study.py，不改前輪訓練入口。五組設定逐項比較深度、Dropout與L2，兩種任務均用原固定五折；參照設定另取25%、50%、75%、100%的巢狀訓練子集合。共80次擬合，各固定100 epochs，記錄epoch 0–100並保存20／100的權重與預測，不從外層曲線選epoch或設定。NNConfig繼承的max_epochs／patience欄位在此入口不啟用。
+
+各子集合各自擬合輸入與目標尺度，驗證列不隨資料比例改變；報告誤差均關閉Dropout、不含L2懲罰。本輪不分析日期因素，不載入官方test特徵，前輪結果保留。固定epochs下資料量同時影響更新次數，且標準化誤差的尺度隨子集合改變，跨資料量解讀以kcal／g為主。完整結果與限制在result/regularization_study/README.md。
+
+公開產出包含逐epoch指標、五折加權摘要、設定與四張圖；模型保存在.local/models/regularization_study，預測陣列在data/features/regularization_study。97項測試通過，另重載80模型及160組checkpoint獨立核對輸出與尺度，見artifact_checks.json。

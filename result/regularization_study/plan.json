@@ -1,0 +1,81 @@
+{
+  "created_at_utc": "2026-12-09T02:51:55.703782+00:00",
+  "scope": "Exploratory fixed-setting capacity/regularization diagnostics and learning curves",
+  "date_effects_analyzed": false,
+  "fixed_original_folds_retained": true,
+  "official_test_rows_used": false,
+  "official_test_features_loaded": false,
+  "configs": {
+    "single128": {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": null,
+      "dropout": 0.0
+    },
+    "deep128_64": {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.0
+    },
+    "deep_dropout": {
+      "hidden_dim": 128,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    },
+    "deep_dropout_l2weak": {
+      "hidden_dim": 128,
+      "weight_decay": 0.001,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    },
+    "deep_dropout_l2strong": {
+      "hidden_dim": 128,
+      "weight_decay": 0.1,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    }
+  },
+  "fixed_epochs": 100,
+  "checkpoints": [
+    20,
+    100
+  ],
+  "fractions": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "base_seed": 42,
+  "subset_seed": 1729,
+  "validation_use": "Monitoring only; no best-epoch/config selection from outer scores",
+  "curve_errors": "Eval mode without dropout or regularization penalty on either split",
+  "size_design": "Nested label-independent row subsets inside each original outer training pool; same outer validation rows",
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55"
+  },
+  "stopping_rule": "Complete fixed 100-epoch/config/fraction plan; no follow-up search based on curves in this run"
+}

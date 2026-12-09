@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-08",
-  "automated_tests_passed": 82,
+  "date": "2026-12-09",
+  "automated_tests_passed": 97,
   "splits": {
     "train": {
       "features": [
@@ -37,7 +37,7 @@
   ],
   "raw_source_retained": true,
   "nutrition_models_trained": true,
-  "nutrition_model_scope": "Grouped nested OOF Ridge and NN direct/density-mass head comparison; ingredient chains retained as exploratory extensions; official test not used.",
+  "nutrition_model_scope": "Grouped OOF Ridge/NN comparisons and exploratory fixed-setting epoch/data-size learning curves with one-factor regularization diagnostics; original folds retained, date effects not analyzed, no final model selected, official test not used.",
   "official_test_used_for_modeling": false,
   "calorie_oof_mae_kcal": {
     "median": 164.55216133655136,
@@ -1030,6 +1030,60 @@
     "official_test_rows_used": false,
     "metrics_source": "result/generalization_diagnostics/summary.json",
     "full_learning_curves_completed": false,
+    "publication_requested": true
+  },
+  "regularization_study": {
+    "scope": "Exploratory diagnostics; no outer-score best-epoch/config/final-model selection",
+    "report": "result/regularization_study/README.md",
+    "metrics_source": "result/regularization_study/checkpoint_metrics.csv",
+    "completed_fits": 80,
+    "cohort_count": 2753,
+    "fixed_epochs": 100,
+    "checkpoints": [
+      20,
+      100
+    ],
+    "training_fractions": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "config_count": 5,
+    "curve_row_count": 16160,
+    "fixed_original_folds_retained": true,
+    "date_effects_analyzed": false,
+    "official_test_rows_used": false,
+    "official_test_features_loaded": false,
+    "final_model_selected": false,
+    "learning_curves_completed": true,
+    "controlled_single_factor_diagnostics_completed": true,
+    "curve_errors": "Eval mode without dropout or regularization penalty on either split",
+    "checkpoint_validation_calorie_mae_kcal": {
+      "direct_without_dropout_epoch100": 94.69102942,
+      "direct_with_dropout_epoch100": 90.97700025,
+      "direct_stronger_l2_0_1_epoch100": 92.77665019,
+      "direct_quarter_training_epoch100": 101.67983129,
+      "direct_full_training_epoch100": 90.97700025,
+      "density_mass_full_training_epoch20": 95.1527109,
+      "density_mass_full_training_epoch100": 98.14464971
+    },
+    "artifact_checks": {
+      "automated_tests_passed": 97,
+      "all_80_fixed_budget_models_verified": true,
+      "all_160_checkpoints_reloaded_and_reproduce_train_validation_outputs": true,
+      "all_scalers_fit_only_their_actual_training_subset": true,
+      "nested_subsets_reproduce_without_labels": true,
+      "held_out_dish_ids_unchanged_across_training_fractions": true,
+      "all_epochs_zero_through_100_present": true,
+      "reported_errors_use_eval_mode_without_dropout_or_L2_penalty": true,
+      "checkpoint_errors_and_five_fold_weighted_summaries_independently_recomputed": true,
+      "single_factor_config_pairs_differ_only_in_declared_field": true,
+      "old_51_result_and_data_files_unchanged": true,
+      "no_outer_best_epoch_or_model_selection": true,
+      "official_test_rows_used": false,
+      "date_effects_analyzed": false
+    },
     "publication_requested": true
   }
 }
