@@ -1,0 +1,16 @@
+{
+  "automated_tests_passed": 133,
+  "all_400_inner_fits_recorded": true,
+  "plan_unchanged_during_training": true,
+  "all_saved_models_reloaded_and_train_validation_predictions_reproduced": 180,
+  "all_scales_and_fit_memberships_training_only": true,
+  "lambda_zero_20_inner_fits_reproduce_prior_baseline": true,
+  "outer_group_memberships_and_inner_selection_rules_verified": true,
+  "held_out_label_perturbation_cannot_change_its_fold_models_in_integration_test": true,
+  "paired_differences_average_initializations_before_inference": true,
+  "corrected_intervals_p_values_and_Holm_adjustments_recomputed": true,
+  "protected_previous_files_unchanged": 139,
+  "official_test_features_loaded": false,
+  "independent_confirmation": false,
+  "date_effects_analyzed": false
+}

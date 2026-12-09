@@ -1,0 +1,57 @@
+{
+  "created_at_utc": "2026-12-09T04:56:22.597482+00:00",
+  "config": {
+    "hidden_dim": 256,
+    "weight_decay": 0.01,
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "max_epochs": 200,
+    "patience": 20,
+    "second_hidden_dim": 64,
+    "dropout": 0.2
+  },
+  "weights": [
+    0.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "repeats": 5,
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "scope": "Exploratory loss alignment and approximate paired inference after prior test inspection",
+  "loss": "mean standardized intermediate MSE + lambda * mean four-nutrient standardized absolute error after predicted mass*density",
+  "clipping": "Nonnegative clamp after inverse scaling, exactly matching incumbent inference; intermediate MSE retained",
+  "scales": "Input, intermediate and final-nutrient scales from each fit's training rows only",
+  "primary_comparison": "Inner-selected lambda procedure (including zero fallback) minus fixed lambda=0 baseline",
+  "primary_endpoint": "Four-nutrient standardized MAE; negative paired difference favors selected procedure",
+  "accepted_tradeoff": "Aggregate improvement may accompany a worse individual nutrient; report every nutrient",
+  "selection": "Four inner GroupKFold scores; best candidate mean; tie favors smaller lambda; median best inner epoch per candidate",
+  "stopping": "Finish declared weights and repetitions; no additions based on results or p-values",
+  "outer_design": "Repeat0 original frozen five folds; repeats1..4 shuffled GroupKFold with seed1729+repeat",
+  "seeds_rule": "Inner:42+1000*repeat+100*fold+inner; refit:initialization_seed+1000*repeat+100*fold+50",
+  "seed_inference": "Average scores over three initializations before inference; never treat seeds as independent folds",
+  "inference": {
+    "method": "Approximate Nadeau-Bengio corrected resampled t; two-sided95%CI, primary alpha=.05",
+    "variance": "(1/J+mean(n_validation_groups/n_training_groups))*sample_variance(paired fold differences)",
+    "sensitivity": "Row-count ratio correction, and randomized repetitions only; no naive t-test",
+    "secondary": "Five nutrient/mass MAE differences; Holm-adjust five two-sided p-values; intervals are marginal",
+    "assumptions": "Group exchangeability/independence only approximate; existing groups are capture-session proxies, not verified plate series",
+    "limits": "Correction is an approximate extension to grouped repeated nested CV; no exact coverage or post-selection-bias removal guarantee"
+  },
+  "date_effects_analyzed": false,
+  "groups_used_only_for_dependency_control": true,
+  "official_test_features_loaded": false,
+  "previous_test_already_observed": true,
+  "independent_confirmation": false,
+  "reference": "https://proceedings.neurips.cc/paper_files/paper/1999/file/7d12b66d3df6af8d429c1a357d8b9e1a-Paper.pdf",
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55"
+  }
+}

@@ -242,3 +242,20 @@ uv run --extra plots python -X utf8 scripts/plots/plot_regularization_tuning.py 
 ~~~
 
 逐項對照中部分固定候選略好，但不能看完外層成績後直接選最低者當無偏結果。報告同時呈現內層選參程序、各候選、訓練／OOF、三種子平均及SD，並保留沒有改善的結論。
+
+## 16. 新增整餐營養損失與探索性配對推論
+
+~~~powershell
+uv sync --extra features --extra analysis --extra plots --group dev
+uv run --extra features --extra analysis python -X utf8 scripts/run_loss_alignment.py
+uv run --extra plots python -X utf8 scripts/plots/plot_loss_alignment.py
+uv run --extra features --extra analysis python -X utf8 scripts/verify_loss_alignment.py
+~~~
+
+新實作src/nutrition5k/loss_alignment.py保留原訓練入口，λ=0完全委派原fit_nn；λ>0在原五個中間目標標準化MSE之外，加入相乘後四項整餐營養的標準化MAE。輸入與兩種目標尺度只在當次訓練列擬合，最終損失可回傳梯度；預測非負規則不變。SciPy納入analysis相依，版本由uv.lock固定。
+
+λ=0／0.1／0.3／1只在內層四折選參；五次外層五折先固定原切分，再做四次群組隨機切分。原五折比較全部λ三種子；其餘只重訓基準及內層勝出者。完成400次內層擬合與180次重訓，133項測試通過。模型及完整逐筆預測留.local/models/loss_alignment、data/features/loss_alignment，公開結果在result/loss_alignment。
+
+同折先平均三種子分數，再形成25組「選λ程序−原模型」的配對差。主要終點是四項營養標準化MAE；Nadeau–Bengio相依修正作近似推論，另報影像比例及僅隨機重分折的敏感度。次要五項指標作Holm調整。方法是近似群組應用，不保證精確涵蓋率，不把fold或種子誤當完全獨立樣本，不宣稱新的獨立test確認。
+
+既有結果不覆寫。run_loss_alignment.py支援--experiment-name新名稱、繪圖支援--source；獨立核對腳本核對本次loss_alignment與本機.local/diagnostics的歷史雜湊，需保留先前資料／模型與本次執行前的指紋檔。完整設計、指標差異、統計假設及結果見result/loss_alignment/README.md。
