@@ -1,0 +1,14 @@
+{
+  "automated_tests_passed": 142,
+  "direct_inner_fits_verified": 400,
+  "direct_saved_models_reloaded": 180,
+  "cached_decomposition_metrics_and_models_preserved": true,
+  "same_outer_folds_groups_and_initializations_verified": true,
+  "training_only_scalers_and_inner_lambda_epoch_selection": true,
+  "direct_zero_lambda_reproduces_prior_20_inner_fits": true,
+  "all_500_paired_contrasts_and_12_corrected_intervals_recomputed": true,
+  "Holm_family_of_four_verified": true,
+  "prior_artifacts_unchanged": 154,
+  "official_test_features_loaded": false,
+  "independent_confirmation": false
+}

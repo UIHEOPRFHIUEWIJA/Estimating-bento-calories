@@ -1,0 +1,1503 @@
+{
+  "created_at_utc": "2026-12-09T05:33:31.612536+00:00",
+  "scope": "Exploratory architecture x loss comparison, not independent confirmation",
+  "config": {
+    "hidden_dim": 256,
+    "weight_decay": 0.01,
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "max_epochs": 200,
+    "patience": 20,
+    "second_hidden_dim": 64,
+    "dropout": 0.2
+  },
+  "weights": [
+    0.0,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "repeats": 5,
+  "design": "Direct and decomposition each select lambda/epochs using the same grid, inner folds, score and seed budget",
+  "loss_direct": "Standardized final-nutrient MSE + lambda * standardized final-nutrient MAE",
+  "loss_density": "Standardized intermediate mass/density MSE + lambda * standardized final-nutrient MAE",
+  "supervision_limit": "Decomposition uses additional mass labels; this compares full methods, not a pure architectural causal effect",
+  "baseline": "Same fixed 256-64 MLP, dropout0.2, decay0.01, lr0.001; output width4 direct versus5 decomposition",
+  "contrasts": {
+    "architecture_original": "density_mass baseline minus direct baseline",
+    "architecture_aligned": "density_mass selected minus direct selected",
+    "loss_direct": "direct selected minus direct baseline",
+    "loss_interaction": "(density selected minus density baseline) minus (direct selected minus direct baseline)"
+  },
+  "primary_endpoints": "Four aggregate-score contrasts; Holm correction within this family of four",
+  "nutrients": "Individual nutrient MAEs descriptive; no unadjusted nutrient significance claims in this supplement",
+  "inference": "Same approximate corrected paired CV method and three sensitivity variants as prior loss study; seeds averaged first",
+  "stopping": "Complete declared direct training and all contrasts; no extensions based on outcomes",
+  "source_hashes": {
+    "summary.json": "86e2c1967edebe50e9af047e8ccb41e81e2a833e6f258079a45ceb6ca0fb8cb3",
+    "outer_membership.csv": "c63948c3546ba01c8ccb2410788e7182557de3b2eb1627f6686a579bda63298e",
+    "fold_metrics.csv": "47086c7a1da42fa64978b2335090072254919c9d81c061691551484ecb3cb2fa",
+    "choices.csv": "a4216874b013dd0c7c183d530e27f882fc0229bfef35ac0fb9a8c7a032845a53"
+  },
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55"
+  },
+  "official_test_features_loaded": false,
+  "previous_test_already_observed": true,
+  "date_effects_analyzed": false,
+  "independent_confirmation": false,
+  "inner_fit_count": 400,
+  "direct_refit_count": 180,
+  "cached_density_refit_count": 180,
+  "model_audit": [
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0_seed_42.joblib",
+      "sha256": "23afc335a2bedcf4c4a8b42af646f1e21f1307cdc4ed4d00200c9384043e1d48"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0_seed_43.joblib",
+      "sha256": "22f631f4c036f57fbd1601a1cc0a2cf8bff9cb54e0cff5281db154642980afb7"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0_seed_44.joblib",
+      "sha256": "eb6092011ae3402b248c2142898ab21453f076813ce35e1d738011e9a63e99c3"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.1,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0.1_seed_42.joblib",
+      "sha256": "7488dcee8f519ab43a37d6d52404d444c5a786c86c5d90e7fbad64463be119ff"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.1,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0.1_seed_43.joblib",
+      "sha256": "326113c622425b2a5240906831adf41668857cf1c8540c78e1a56497651ee718"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.1,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0.1_seed_44.joblib",
+      "sha256": "cac4c3b98fd05e4e9153002e60fc6ee2d359f2ab7b61e9450499a8c51c54c208"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.3,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0.3_seed_42.joblib",
+      "sha256": "be5ce59fa90318893db56b27edd56ab439429b6a677e9879b21146e7fef3ada3"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.3,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0.3_seed_43.joblib",
+      "sha256": "029e2990c2d254ca5c8764a6ee80c3410d083ce6e506b05bb5cf2d61f532a4e7"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 0.3,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_0.3_seed_44.joblib",
+      "sha256": "a6a31a67938233b5e6e931474579fe7aba07c0c0065bb37eb98916d2e02c04a5"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_1_seed_42.joblib",
+      "sha256": "1fce24bb0308448b164c7648909532d01061dfc594a04dfc9eb5cef824a1a7ce"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_1_seed_43.joblib",
+      "sha256": "e378324b6ce4c8e30339f7925bf0429e08f5a22885a1ad67ba72f250ebbbd77d"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_0_lambda_1_seed_44.joblib",
+      "sha256": "749492d39bc3c9da60d2eb6cf21c9120ed12379f37e63bdf8e0b4d91e0803760"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0_seed_42.joblib",
+      "sha256": "c0195da0e5f130495b547ff10a1ca729ed727d9cf46dd4200837dfa5ecd9cf54"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0_seed_43.joblib",
+      "sha256": "b4d3b6cb94b4bd3e73fcc3bfd9453aed9a4b6d1fe5096d1a7ba7c9e71e010952"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0_seed_44.joblib",
+      "sha256": "fc547f98cdb8932c59bf9b39ba7d42e3c5aec4b80e4d5afa3290655ab7d6d119"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.1,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0.1_seed_42.joblib",
+      "sha256": "5c4a5a25069791bf89dfaf3f320f6f2691e10dc8d12d0c1e43a452f9f2fa3d97"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.1,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0.1_seed_43.joblib",
+      "sha256": "4aba72bc070bd5c7829656024dfc6a29652ac1c31ef341e5d8792376a432fefc"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.1,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0.1_seed_44.joblib",
+      "sha256": "bf0fd67412137c1f2fdff092263179e1ec5cb5bec5810e11af11bcdf1291e5e7"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.3,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0.3_seed_42.joblib",
+      "sha256": "5d1cdca9ec659262c64674f103947835fb86ee84676e0b6a347d87c94c7e2dcc"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.3,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0.3_seed_43.joblib",
+      "sha256": "5515d65ebaadea9d8d24fae6c3e3207b2ebd686b7563ec549d6abea589c7f635"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 0.3,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_0.3_seed_44.joblib",
+      "sha256": "9ec5bc07f0ab6bbc74d9050884be1779d390c0a5cee0701bd8d6503d2cc377da"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_1_seed_42.joblib",
+      "sha256": "da6e765ee63f5564078551d8bd9823552467a1fc2836936c7eb0d67e93875a78"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_1_seed_43.joblib",
+      "sha256": "004e6d0f998e5d5a1cad1faa01846c6bb7ff9b1e435c7f1ccd442a72775bed82"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_1_lambda_1_seed_44.joblib",
+      "sha256": "42694ae4751620a6155bee2bb04a942b7ed45fc090ab348f8e0c282f63457cf5"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0_seed_42.joblib",
+      "sha256": "76d30e98ce0f7c43cff3aa5cecb04a66b03bb77132d6d38acdf5b1dac16dad0f"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0_seed_43.joblib",
+      "sha256": "379a04ad4b6d0dff79fed0133951e740fda0160256f571d750e54af1e89face7"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0_seed_44.joblib",
+      "sha256": "de829286a4b1b3d05f14b8264d132baac52611cdd9bcd835ed1a2ff14ff0bb9b"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.1,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0.1_seed_42.joblib",
+      "sha256": "b89425da8f2aeb796d4cb23520c495057ff2fe0a602be1a67d02d24b00cbdaa2"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.1,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0.1_seed_43.joblib",
+      "sha256": "adcdbb12765dfc017620f0d29fec9266c7e91d3f14632910d6747cf9e3d92d4f"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.1,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0.1_seed_44.joblib",
+      "sha256": "3ca1d74b01bb3648e9a8f64e371a4356d751664b3c4992f977c64c66a9c2c224"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.3,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0.3_seed_42.joblib",
+      "sha256": "ad7e0d2bba319ed06390252b9aa3d44332d8185848fe2325651fbc453c3cc5cd"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.3,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0.3_seed_43.joblib",
+      "sha256": "9fb6ef0a51cadc1a220c9e31aa38e67ea18a3c19cf16a5049c589b8035816442"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 0.3,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_0.3_seed_44.joblib",
+      "sha256": "1f1784c99fe14c89250b4766fe181b60e55b9d0e9aef0eb372cab15d266de4b4"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_1_seed_42.joblib",
+      "sha256": "047f88e62b87c5cc9c2f371f03dc9d9d5c4f39758f0fcdf785a65cd5af871ebb"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_1_seed_43.joblib",
+      "sha256": "480063a5a2819dea45c17ddb528c521d7722b773b2a6c7b36a30b0a8eab88d4a"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_2_lambda_1_seed_44.joblib",
+      "sha256": "be3a2c2b5d1259e011ba4517271a63d70424d36b24092fc3aa38a969a851cfc3"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0_seed_42.joblib",
+      "sha256": "2c5718a2fd9423cc2467d80837c048fe87ab615052059fd56387d4df6f771fbc"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0_seed_43.joblib",
+      "sha256": "e63ba1db064d4d8eabf029b49c1b24f0e44924e2bb34884f284d0e6c44807739"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0_seed_44.joblib",
+      "sha256": "7f3e712b877cdae6ba2b0063b7670e7db7f73b9bc33925d1b5558b061eb8fe46"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.1,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0.1_seed_42.joblib",
+      "sha256": "e12fed4a74c1f8e07cb475359d4d0e8d96430acd99b6541272dfa908516a0bc1"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.1,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0.1_seed_43.joblib",
+      "sha256": "ad65baf8810b60c92eb622c6f3ac18e10dcfe7a04833f80aeb3ff178bb58662f"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.1,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0.1_seed_44.joblib",
+      "sha256": "67d1229c15f298751e4ae342f85a1f4f84138dbf025f3f4b940150b8e1b5fc9a"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.3,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0.3_seed_42.joblib",
+      "sha256": "639ac41b033a2afbafb1c08ba2d49b1e3452eb116b2d2838fbb2f33e3b75b968"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.3,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0.3_seed_43.joblib",
+      "sha256": "bdc1750cbb9f2a770ac2ad591783819f5df05fefd0a516e46e6ce445b0c2546b"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 0.3,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_0.3_seed_44.joblib",
+      "sha256": "ebae6c6cac5cd3a87c5d752d8909e64ba8f4f876d3f826b43e8c7545693b5da6"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_1_seed_42.joblib",
+      "sha256": "f5cb49463348b8a38b3e10610a849924cf1d3e177e3be4b07f3008d4b301a770"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_1_seed_43.joblib",
+      "sha256": "1e6edadd12a30d704fb3499587f2f6868bf6aec50326cb77edfc272254e53973"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_3_lambda_1_seed_44.joblib",
+      "sha256": "1d70058cf6e33e71708aba1c4beec94bb8a3eafac0db49ab46213d0534f973b5"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0_seed_42.joblib",
+      "sha256": "c3da124ef3ea81408268267d59f0053aab53f533cd49c0e33675151cb9cdaf3b"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0_seed_43.joblib",
+      "sha256": "4dd09f45ba0529e032ca8848fd3b2fb06382fda41043e08e5068a3596837f6ae"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0_seed_44.joblib",
+      "sha256": "6a7e61f7481e5ff6e27b73bf95282d3a954e7571c5b89d5bf1dbd919a968b47a"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.1,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0.1_seed_42.joblib",
+      "sha256": "66606cb08bbdd101990cbc72c7f6bf1cb1c8715e31ed392b21d3dffbea4b5ab2"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.1,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0.1_seed_43.joblib",
+      "sha256": "b72dc470f3152732ef3edeb0817ebde793fdad3f673494b09bcb1b0cbc1de77b"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.1,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0.1_seed_44.joblib",
+      "sha256": "c309977d0666a5cf0c7493f4aba0608db4de335350a077b85448d73a02c628e6"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.3,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0.3_seed_42.joblib",
+      "sha256": "3b6becaa481f2884629377902adc03ab33a95c2223994262adf32d820a501fb7"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.3,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0.3_seed_43.joblib",
+      "sha256": "fd99bc3a17168eed402ba89ee39d0b9b8a3d57bcf8c605a24b6d7c1d4f9ed027"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 0.3,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_0.3_seed_44.joblib",
+      "sha256": "11258d600f9aff4937a74c7742956984ccbfd6b93bcba7aa90f71f59e41a6a1f"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_1_seed_42.joblib",
+      "sha256": "c89a424f754e4e7c9b2fb0ba1209745ced35aef903ac1799dcf777ab400ae3e1"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_1_seed_43.joblib",
+      "sha256": "67678cd52cbcbda46852189d5b608c5a97fca437ad7c7c6809a17003a62aa434"
+    },
+    {
+      "repeat": 0,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_0/fold_4_lambda_1_seed_44.joblib",
+      "sha256": "f36226160c4b9494fd84bbc501f505c6e02b290f1398dd631c88094651920cb7"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_0_lambda_0_seed_42.joblib",
+      "sha256": "64d1964ab497a14d200cb4409b9e69409551a3e0a799fbf13a88b227ee38f212"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_0_lambda_0_seed_43.joblib",
+      "sha256": "9d41f19d864aa81274bc691bb97e73cb0684b1c40b8ad80a8ab7b19db62b324b"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_0_lambda_0_seed_44.joblib",
+      "sha256": "c2f6c20fa0a173dad5919cd5904bdded39d86cc7559e084463684321f9d57299"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_0_lambda_1_seed_42.joblib",
+      "sha256": "502dd18489065d4b45db2675f00ef86beaac21d0b41a050b5273c4e237868b13"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_0_lambda_1_seed_43.joblib",
+      "sha256": "35bd189ca734b0b70044dbde1ea9b0960c9f4e35dec5d428c87a30a08f584e11"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_0_lambda_1_seed_44.joblib",
+      "sha256": "c66944b92929f4b7786b2231832a6272d62398424c34f8a84021cfca6cb04c92"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_1_lambda_0_seed_42.joblib",
+      "sha256": "4865a02ae9ec673bfeb1dcdb5b62a011174095ed7955c9e579d7d76704d08ef6"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_1_lambda_0_seed_43.joblib",
+      "sha256": "5f82773ec900489e02d12f1c8bb67b3f15134481eb11d645bf0dd9b4098f4b34"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_1_lambda_0_seed_44.joblib",
+      "sha256": "7a4af6042e578ed276ca59485fa1dd951d5ee75341fd2f6807efdd1dd0d8cb40"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_1_lambda_1_seed_42.joblib",
+      "sha256": "3e27e120658a5a0b2122b05a0760e35597f26c088a9fe978a64fe5bd5923eab1"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_1_lambda_1_seed_43.joblib",
+      "sha256": "f24398433ddeea0be0ce54837db350025cf63864ef5348abb18df2c1de2fbfd3"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_1_lambda_1_seed_44.joblib",
+      "sha256": "9ed7d4a7c368a2d45cdb9e5e860d1b0a8ecf9ab2c9fb2d7a33aaf03f614009db"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_2_lambda_0_seed_42.joblib",
+      "sha256": "d93e79e74ae3d00b87bb821890079784bab6bfc7cb887b4e064930e98272f403"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_2_lambda_0_seed_43.joblib",
+      "sha256": "b3f7bc69b870e745f35644d5ca7d075dc12b2c928671d6f99f67713417609726"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_2_lambda_0_seed_44.joblib",
+      "sha256": "2e70ab47eb81a226d11d714fa145a8fa3ffc197365b458341ae49bec5bc0b602"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_2_lambda_1_seed_42.joblib",
+      "sha256": "9bc9c7ed82ff0b5a88bb7a27721a091d8ff3f21a0eab210501d0e22b92faeab5"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_2_lambda_1_seed_43.joblib",
+      "sha256": "59b3e317aa53562738a13897a3fad9f147ce66364b10e4c046ec0d8753dc9064"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_2_lambda_1_seed_44.joblib",
+      "sha256": "d7ab67bb4ec03891c2cfacc5f32303be5fc577698dfc5be79c6a176af5e345a4"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_3_lambda_0_seed_42.joblib",
+      "sha256": "6711970b6a21117ff67ae2e6839b8348b50f78ab39b5b46f83eeda35b9364e9f"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_3_lambda_0_seed_43.joblib",
+      "sha256": "fb65334da1aa19942d8df437c6810d1680ac2971c34eb69e7502c5b8a7799f32"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_3_lambda_0_seed_44.joblib",
+      "sha256": "ce233092b9bae493d80a8229cf11fce113c2f14ef9638c9e0fdc2c233da87207"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_3_lambda_1_seed_42.joblib",
+      "sha256": "ea21cab9f57883314a99ca70b6325e5f2466b804d7535e443043179eb3411da1"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_3_lambda_1_seed_43.joblib",
+      "sha256": "5e760b74c5089526555bc23a7d18fc299e0ef436ed3f208c364665dcdd98a2d7"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_3_lambda_1_seed_44.joblib",
+      "sha256": "1a1573520e65fb62be41daa6d44f5f1e91d57cb749ff636fbf3f70e1b48b5513"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_4_lambda_0_seed_42.joblib",
+      "sha256": "7a7a7def6243401fa14e4b5c8ba98de1916db260910efa8cc795fef6520090f3"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_4_lambda_0_seed_43.joblib",
+      "sha256": "96a9c92294655732d488aba77eb17755cce3c6c91c1b9275e937c1ad765d4e8f"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_4_lambda_0_seed_44.joblib",
+      "sha256": "b57d4df016bd361b11b076da67ef9531ba5ff73068f44e6c78197d289a505319"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_4_lambda_1_seed_42.joblib",
+      "sha256": "430066833f93428f6cb8b97c0a53ea2ea29f421be756b8bb7ec2adad105b32dc"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_4_lambda_1_seed_43.joblib",
+      "sha256": "fa054de48d7f62473ad9890a7e2ff8fbe185477fa7286bc530f2e7dddfc7ac52"
+    },
+    {
+      "repeat": 1,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_1/fold_4_lambda_1_seed_44.joblib",
+      "sha256": "fbae184644fe971ab73c60330fb47fcc1f36c62044af86501cb4edcae954b78b"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_0_lambda_0_seed_42.joblib",
+      "sha256": "3a9706c6c2cb039920dddba35a04bf04fc3ed01a483c3f627c4dd98a21c41ab0"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_0_lambda_0_seed_43.joblib",
+      "sha256": "9d2c8c11ec2b40e55d0f4d95281ca0604bc894cde66ef7fde9dc920cfe8658b7"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_0_lambda_0_seed_44.joblib",
+      "sha256": "fec4e9d2d4bf2af3c0e13afa2f3b3f3745a71ea54feae8aa4bc5108a3237f11c"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_0_lambda_1_seed_42.joblib",
+      "sha256": "3933f1cac779d3109b88589b74279bc4c2bdad0dea76659d17d25a9672f56966"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_0_lambda_1_seed_43.joblib",
+      "sha256": "ff790057b7f1a699f4dca0aa2ee295041a76c2639f5933c5d6b3e04e3ab735b7"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_0_lambda_1_seed_44.joblib",
+      "sha256": "e91f7110ab4dad63d2028bec0b0c0f5dd7ef1689ced227b7d1ddaf53a742f4d0"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_1_lambda_0_seed_42.joblib",
+      "sha256": "6c5a0f07da760ece1fa398b6e9edfa3260b46ecf4019e793d3a1d6e58358dc3c"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_1_lambda_0_seed_43.joblib",
+      "sha256": "465a3b79b34175aa07ebfc31453ce45b5caf4488cffa831f4e4b6803f3d38b32"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_1_lambda_0_seed_44.joblib",
+      "sha256": "a1e14f5e7808408ff2c6004ab6beb34af5c2da45c22b7fcd9ad6d0f899efca99"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_1_lambda_1_seed_42.joblib",
+      "sha256": "37a237476cd473c45b0e960f65af03630323f49277e1a247604813a0549071c9"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_1_lambda_1_seed_43.joblib",
+      "sha256": "66b9fcfeed66d9ce853317bfeb05d40b0ab500118c8d598a16f3056dd07f30b2"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_1_lambda_1_seed_44.joblib",
+      "sha256": "25f6a0a830cde6f2b2fedf8f57f9ab42fddae5ef472b41b63d09cf8155023f90"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_2_lambda_0_seed_42.joblib",
+      "sha256": "11c1f2d32bd03632aa709b3d47f4a8894d40abc69f75674bb89133c3690e34c4"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_2_lambda_0_seed_43.joblib",
+      "sha256": "9130439bb4a6bac8dc869583c63aeafa3def0fef4d47abd35859709ef03cfae7"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_2_lambda_0_seed_44.joblib",
+      "sha256": "3a1aa59d4a28d16b311bf21464990111257fc8895fdda3758f1a40953bae47c0"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_2_lambda_1_seed_42.joblib",
+      "sha256": "ded08c1024f264f8cdffe0d474f9585aa62f97af9a102719d4da04f3f07983d4"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_2_lambda_1_seed_43.joblib",
+      "sha256": "3a72eb3915f53354d678cbb409f7674bca6f61cce0e685b327970172b19e7029"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_2_lambda_1_seed_44.joblib",
+      "sha256": "41a05e673a126cb1cff92adc79d63db0ad142fe4d03b61e9bdd360f509a9ec55"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_3_lambda_0_seed_42.joblib",
+      "sha256": "45d22eddeb8aa1f221aeab34555ddb9abc3b68536068e3937ccbcafa6f1ae8a0"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_3_lambda_0_seed_43.joblib",
+      "sha256": "a3b283c37b8b9276b5a0c1d5675792742a89fbcafbdd2c9852e221db0ace047b"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_3_lambda_0_seed_44.joblib",
+      "sha256": "72c212b48be84c60ac1f7c11aeb45a8dfa0e98151ef77cb5884970a36fb5dc86"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_3_lambda_1_seed_42.joblib",
+      "sha256": "8f820d022b5d99df3e94bbed93436fd284ae526b2651442b4d002b260ce058a6"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_3_lambda_1_seed_43.joblib",
+      "sha256": "2688a12c4877bbe5b3e65bf538f690a8dc64a04d208340e5c911c6c9864de4b3"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_3_lambda_1_seed_44.joblib",
+      "sha256": "f277a3f591e4f4f5c33b48b8c78a1ec5bf933a744fe054bf5825d4060569deda"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_4_lambda_0_seed_42.joblib",
+      "sha256": "4cbd97cf0228cb734ec090f8f256c1e15f9559ca96ad95e3721df78928091218"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_4_lambda_0_seed_43.joblib",
+      "sha256": "6635df15a1251c7da6e50be8b647051d0c11281d69c06d4de301466003f608e8"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_4_lambda_0_seed_44.joblib",
+      "sha256": "ecd9474e5757be2bbdbad63950a3812d62f05f6d5920ffa32c70df900c8e6812"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_4_lambda_1_seed_42.joblib",
+      "sha256": "deb2abd6bf253d95bbeab4652d7befe45a64c7296cce22db9bf471465336428c"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_4_lambda_1_seed_43.joblib",
+      "sha256": "8d0048d284eb6606fd8348ba96dcd1934e015b72885b3588f34d955883e96c00"
+    },
+    {
+      "repeat": 2,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_2/fold_4_lambda_1_seed_44.joblib",
+      "sha256": "70f6fde86160b56c8e42bb64ebbc879bdbfaf277226ca7058826ac4fcb8a790c"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_0_lambda_0_seed_42.joblib",
+      "sha256": "6f919cbc4f62336dd74d7a202c07087b106074176e597fe10eb58e02cdb0aaba"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_0_lambda_0_seed_43.joblib",
+      "sha256": "96f684aabb13c92972903fe88133e67fe54d3e1d878df8991e0705e8f1286af9"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_0_lambda_0_seed_44.joblib",
+      "sha256": "92546d34ace3d0f07af3752ba2cc3be2fa071c5999cc5aac45464161014aa9c2"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_0_lambda_1_seed_42.joblib",
+      "sha256": "6d352d42fe8df07bc496584382ed7dc057d4e0f84e17ceea814148281d4e4d7b"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_0_lambda_1_seed_43.joblib",
+      "sha256": "119bdde6e716508f0576af9f62dd6fb709ee0ff3ff5dc77198e90e334fba7411"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_0_lambda_1_seed_44.joblib",
+      "sha256": "e36cb4ed4f3afd07b871801c1c1eb8b6ba1af7150d1dd0a2a1cda326b759ffe8"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_1_lambda_0_seed_42.joblib",
+      "sha256": "7c5391ffa2dc20ec4976db05fe9cf05fe5830b812b75c2df4ac266de4c9cbbeb"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_1_lambda_0_seed_43.joblib",
+      "sha256": "faf5bf8ba08592a15fa81df15ccc5b664b7780ff5a80ce02b0a42f0bfad8bfca"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_1_lambda_0_seed_44.joblib",
+      "sha256": "a23be52a94fc1534d63551c9c18032870328515ba90de8eaa19f3ad58860bb3e"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_1_lambda_1_seed_42.joblib",
+      "sha256": "43e45e9ced6e817aff76d38f5ba36421d215e374a08303cef945749a5e592dfa"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_1_lambda_1_seed_43.joblib",
+      "sha256": "2fae9633d04b27287c30d4a1cc568c630d72627522f88bae58e316309fb25d46"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_1_lambda_1_seed_44.joblib",
+      "sha256": "03e693b70432087e6962213889c553d579147101eca489a1c169a0fbc8133b89"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_2_lambda_0_seed_42.joblib",
+      "sha256": "76a5f7ee54b7e628f6f0db6b0b0809af960ee5863f3d90af656eb579600fbf16"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_2_lambda_0_seed_43.joblib",
+      "sha256": "77fd611330d2544a14500d63d533cf78ab356aebee1f5951d1a85c00b226ebcf"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_2_lambda_0_seed_44.joblib",
+      "sha256": "0f5c0720ef91d7eee20626e5d7c6d944f6e777e8a3db4cdff5500278baa2da63"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_2_lambda_1_seed_42.joblib",
+      "sha256": "21054d951a5835cc247f85f4d922dc009c6eb8632d50b78c3bae7d903174dc3b"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_2_lambda_1_seed_43.joblib",
+      "sha256": "11ae853b7b7d8b449b1b35572b3c57b5c45bb484e1a0d28682d00cef8f3348da"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_2_lambda_1_seed_44.joblib",
+      "sha256": "0a52f32a4ad0727bb15c8f0a2830d6f07a73a13719846f575178641b8948aeac"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_3_lambda_0_seed_42.joblib",
+      "sha256": "38c991cab4f76d64911ac3f6489f3173892d92d43e3ccd2a1180ef6504ad024b"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_3_lambda_0_seed_43.joblib",
+      "sha256": "4c07de59ddede90fa2798564a2b82132ed727d97f91c3fcbed6a60198463f8be"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_3_lambda_0_seed_44.joblib",
+      "sha256": "c3abd5916209698cb28f51b6d0f488615407b0cb890c5f30e31ef50b4d1e39d1"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_3_lambda_1_seed_42.joblib",
+      "sha256": "b2d077044c82b71c0a3983d9fda5cd78230982009ea347c1add3ee34233a5382"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_3_lambda_1_seed_43.joblib",
+      "sha256": "98278d388fef70c1d7a2b617e4a28d21057725dce67d33f1acf36f31b2788159"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_3_lambda_1_seed_44.joblib",
+      "sha256": "8971fa51b945daf7d245a502ab99f30135ca0be4ce89b5e3e56d6b7d637950a8"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_4_lambda_0_seed_42.joblib",
+      "sha256": "5f8ddd31ef4d9815568d0287ddf547fec88e9e897f31bfb3e6f778846409bcb1"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_4_lambda_0_seed_43.joblib",
+      "sha256": "89d39431cc74db05160fe0c31762aa2ec9496d4fd66985f9d3cbc2278229db8b"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_4_lambda_0_seed_44.joblib",
+      "sha256": "487d6ff02f77226900540b8ac69304d3b95a6667312cee957d3be281f9a05569"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_4_lambda_1_seed_42.joblib",
+      "sha256": "57da5fa4127018e1297871b7f444600b209f9e011d9ab819af4276584c69f022"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_4_lambda_1_seed_43.joblib",
+      "sha256": "7974cb7b7fd2f11579d3ed76594c7d6174f0d5797525bf39ea0333d02b3a2110"
+    },
+    {
+      "repeat": 3,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_3/fold_4_lambda_1_seed_44.joblib",
+      "sha256": "6cffc5a1df8319bc276eaa3a0d77f869b2570c65f8ef6298fe9465104679c22f"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_0_lambda_0_seed_42.joblib",
+      "sha256": "19f176027009d01e6c41bc7178a0ae0d43e1bbb91f80d49195f444dc89c30137"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_0_lambda_0_seed_43.joblib",
+      "sha256": "95da0fa5023e275218364e8fbd676494245be30fb0156920a60e060b3e5851ee"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 0,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_0_lambda_0_seed_44.joblib",
+      "sha256": "b251e935f87ace8982011b2971a62aa3a556eb7bb019f964d6e90ba4c419a85e"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_0_lambda_1_seed_42.joblib",
+      "sha256": "5a312f3dbe6e21206a78d67bc5a3f946f562706ff6fa01462e2e8d67939b21be"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_0_lambda_1_seed_43.joblib",
+      "sha256": "19cb58927399a217b103c51066ddbc4888aa2e3bde58103d948533fc67b0b3d8"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 0,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_0_lambda_1_seed_44.joblib",
+      "sha256": "93427b8ca19233cc46448009cb1fcbc020a3377749fe92ee7500d88b825ee6da"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_1_lambda_0_seed_42.joblib",
+      "sha256": "d44aaae4c81a019486b7cc0a9217d09e8286cee9a01139410590efc54561e0c7"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_1_lambda_0_seed_43.joblib",
+      "sha256": "efb2a1111ffcad9c4c60e7018b408e0a81a642dc422148a46b06af1db3633ee7"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 1,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_1_lambda_0_seed_44.joblib",
+      "sha256": "5081ac8076a8badd6584628debc906b5351960ca79578ceeebc0867875d79d9c"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_1_lambda_1_seed_42.joblib",
+      "sha256": "3b34a213ccd63ad8738be8be144011178975a474508419e3a43fe49251718547"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_1_lambda_1_seed_43.joblib",
+      "sha256": "b611037d8df9f92f32764711c6e26d9c565053053bed3305095009f2cb87ed8b"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 1,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_1_lambda_1_seed_44.joblib",
+      "sha256": "e96ba86b463b7422bb324c3c9a95d626cd4693b06b19f2023ddb1ea2ee2bb40f"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_2_lambda_0_seed_42.joblib",
+      "sha256": "67b1fe0fee88562d009f518c8b2ccbba85b7a250ea2255f7026e6808f05c7d87"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_2_lambda_0_seed_43.joblib",
+      "sha256": "94023d57dc43bf4c08c044030dd64a644951c6d65f5e7bb37243c0a7f99e7b50"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 2,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_2_lambda_0_seed_44.joblib",
+      "sha256": "34b6481faa5806c07b95264ca7d0064284a47348989f0279bb49d2f8ac20a82f"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_2_lambda_1_seed_42.joblib",
+      "sha256": "ad21a571a86d8c0463630352fba6dcbf50e622ef631ea922f174930c5b6cf479"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_2_lambda_1_seed_43.joblib",
+      "sha256": "9fd148edff7fa072091fa062f3aec45d76486deacc12cae752f1c551b5073687"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 2,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_2_lambda_1_seed_44.joblib",
+      "sha256": "b2861c7f7230380449a2a10facdc6c37375376275e9db4d22a1ba93387b246a2"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_3_lambda_0_seed_42.joblib",
+      "sha256": "c01e78696493f026d0f3a02042d43e21ef422f5f381de5113ac811a7962b93ae"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_3_lambda_0_seed_43.joblib",
+      "sha256": "e1f89eba7e8034b01a45266513507bfe07c168e737a8c035119ed6e6fc693265"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 3,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_3_lambda_0_seed_44.joblib",
+      "sha256": "3b8e9b625b8caa06e43e5d9d57bc65b3cef7c78390d5693333d7cc3763fd6861"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_3_lambda_1_seed_42.joblib",
+      "sha256": "ae216ac4ae5640a0c668ccbcae86418abe373f77e8b6af3b0fabb2e368a53b06"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_3_lambda_1_seed_43.joblib",
+      "sha256": "45443f4c205ef83c1a5969142b2f9c1d799b798ba6493d6d88fa69174d56f3bd"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 3,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_3_lambda_1_seed_44.joblib",
+      "sha256": "e44da78130703dbe4dccfc944411776361aae1ad87e3626b7b7488eaff641c3c"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_4_lambda_0_seed_42.joblib",
+      "sha256": "ac65b35e8239a7f3a9836abe35fe299801c547b57af58929717734d58cfb94c2"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_4_lambda_0_seed_43.joblib",
+      "sha256": "3c11542343fd5594316d4d86bc9c5aeb63f2ddf34982baee1a04451b7874ed2b"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 4,
+      "lambda": 0.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_4_lambda_0_seed_44.joblib",
+      "sha256": "6c8798f77a16b39a8cfccdf8863c183ab32be441c956aa9245f4ad3f4052aea8"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 42,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_4_lambda_1_seed_42.joblib",
+      "sha256": "241d17aecb8d40e76e16f72cd9303a56b195e5cc1df701315f87ce93ee28ce2a"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 43,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_4_lambda_1_seed_43.joblib",
+      "sha256": "555a974ecadebc17aa0acf1adc30d204006b95698c4d91ff6aea139be8c436b7"
+    },
+    {
+      "repeat": 4,
+      "outer_fold": 4,
+      "lambda": 1.0,
+      "seed": 44,
+      "model_path": ".local/models/architecture_comparison/repeat_4/fold_4_lambda_1_seed_44.joblib",
+      "sha256": "51420fbf3c4dac8e11a616c8312177cdc809fb4b0f90cc99906c3a2f0b510fb8"
+    }
+  ],
+  "direct_prediction_path": "data/features/architecture_comparison/direct_oof_predictions.csv",
+  "direct_predictions_sha256": "649fa2319cfc4e8e202b5d837128419decb546b224868a027ce439ff396894a3",
+  "runtime_seconds": 455.052
+}

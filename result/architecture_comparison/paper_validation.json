@@ -1,0 +1,98 @@
+{
+  "compiler": "XeLaTeX (MiKTeX 26.5) + biber",
+  "main_pages": 12,
+  "main_contains_unfinished_framework_sections": true,
+  "preview_pages": 4,
+  "preview_path": "output/pdf/model_architecture_and_comparison_preview.pdf",
+  "preview_sha256": "57c986f896dee75b8928cfcdb7f8827896b598f453e5e9e58fc6a9e060674ded",
+  "source_sha256": {
+    "docs/paper/main.tex": "c28af75c6f3d3a3d430af01da47d6adf4bde4fd3a511c93fcccef5e4020a7200",
+    "docs/paper/references.bib": "d73610167cb6e1a13c9a7cc118a8043ddd8823ec55555bc474ef130d0b06afb0",
+    "docs/paper/sections/model_architecture.tex": "995a88a5824c33084f542ef802e4e02cb935298b862a213d9ce3b94c45078952",
+    "docs/paper/sections/architecture_comparison.tex": "345f61eb01f1e1d61059a47123763bd57a123e08470328272e0fb765475a7b1f",
+    "docs/paper/figures/resnet18_three_paths.tikz": "355b9f34404c93da478fc71711f9ee9a50c583d4e1697fd139806a2af07da74d",
+    "docs/paper/figures/architecture_loss_comparison.png": "321bf1ab28f16cd542b428ae1552bf259fe28641530f50e944f3a25522a1648c",
+    "docs/paper/figures/paired_architecture_inference.png": "2b84402aa046e6e73420aede85edc6d54366da218b3922221754cff1518f3c9b"
+  },
+  "warnings_missing_glyphs_undefined_references_or_overfull_boxes": [],
+  "all_preview_pages_rendered_and_visually_reviewed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "all_main_pages_rendered_and_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "inspection": "Chinese, math, residual shortcut, arrows, labels, chart tables, references, margins and page breaks inspected. Empty framework headings intentionally retained.",
+  "resnet_architecture_only_forward_check": {
+    "weights_loaded": false,
+    "scope": "Architecture-only forward pass; dataset features use pretrained weights as recorded separately.",
+    "shapes": {
+      "conv1": [
+        1,
+        64,
+        112,
+        112
+      ],
+      "maxpool": [
+        1,
+        64,
+        56,
+        56
+      ],
+      "layer1": [
+        1,
+        64,
+        56,
+        56
+      ],
+      "layer2": [
+        1,
+        128,
+        28,
+        28
+      ],
+      "layer3": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "layer4": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "avgpool": [
+        1,
+        512,
+        1,
+        1
+      ]
+    },
+    "output_shape": [
+      1,
+      512
+    ]
+  },
+  "methods_checked_against": [
+    "src/nutrition5k/features.py",
+    "src/nutrition5k/head_comparison.py",
+    "src/nutrition5k/ingredient_mass.py"
+  ],
+  "method_three": "Logistic / Ridge ingredient chain extension, not an NN prediction head. Fair NN comparison uses first two branches.",
+  "no_dataset_or_weights_loaded_for_shape_check": true
+}
