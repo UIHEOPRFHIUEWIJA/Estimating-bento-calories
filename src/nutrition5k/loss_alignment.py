@@ -28,33 +28,38 @@ NAMES = ("calories", "fat_g", "carb_g", "protein_g", "mass_g")
 INDICES = (0, 2, 3, 4, 1)
 
 
-def differentiable_nutrients(standardized, mean, scale):
+def differentiable_nutrients(standardized, mean, scale, kind="density_mass"):
     raw = torch.clamp(standardized*scale+mean, min=0)
-    return raw[:, :1]*raw[:, 1:]
+    if kind == "direct":
+        return raw
+    if kind == "density_mass":
+        return raw[:, :1]*raw[:, 1:]
+    raise ValueError("Unknown prediction kind")
 
 
 def alignment_loss(standardized, intermediate_truth, nutrient_truth, target_mean,
-                   target_scale, nutrient_scale, weight):
+                   target_scale, nutrient_scale, weight, kind="density_mass"):
     if not np.isfinite(weight) or weight < 0:
         raise ValueError("Loss weight must be finite and nonnegative")
     intermediate = nn.functional.mse_loss(standardized, intermediate_truth)
     if weight == 0:
         return intermediate
-    predicted = differentiable_nutrients(standardized, target_mean, target_scale)
+    predicted = differentiable_nutrients(standardized, target_mean, target_scale, kind)
     final = torch.mean(torch.abs(predicted-nutrient_truth)/nutrient_scale)
     return intermediate+weight*final
 
 
-def fit_aligned(x_train, y_train, weight, config=CONFIG, *, seed=42, validation=None, epochs=None):
+def fit_aligned(x_train, y_train, weight, config=CONFIG, *, seed=42, validation=None, epochs=None,
+                kind="density_mass"):
     if not np.isfinite(weight) or weight < 0:
         raise ValueError("Loss weight must be finite and nonnegative")
     # Preserve exactly the incumbent's optimizer, randomness and stopping behavior at lambda=0.
     if weight == 0:
-        return fit_nn("density_mass", x_train, y_train, config, seed=seed, validation=validation, epochs=epochs)
+        return fit_nn(kind, x_train, y_train, config, seed=seed, validation=validation, epochs=epochs)
     if (validation is None) == (epochs is None) or (epochs is not None and epochs < 1):
         raise ValueError("Choose either inner validation or positive fixed refit epochs")
     x, y = np.asarray(x_train, float), np.asarray(y_train, float)
-    target = regression_targets("density_mass", y)
+    target = regression_targets(kind, y)
     if x.ndim != 2 or len(x) != len(y) or not np.isfinite(x).all():
         raise ValueError("Invalid training features")
     scaler, target_scaler = StandardScaler().fit(x), StandardScaler().fit(target)
@@ -66,10 +71,10 @@ def fit_aligned(x_train, y_train, weight, config=CONFIG, *, seed=42, validation=
     nutrient_scale = torch.tensor(np.where(y[:, [0, 2, 3, 4]].std(axis=0)>0,
                                            y[:, [0, 2, 3, 4]].std(axis=0), 1), dtype=torch.float32)
     torch.manual_seed(seed)
-    network = make_network(x.shape[1], 5, config.hidden_dim, config.second_hidden_dim, config.dropout)
+    network = make_network(x.shape[1], target.shape[1], config.hidden_dim, config.second_hidden_dim, config.dropout)
     optimizer = torch.optim.Adam(network.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay)
     generator = torch.Generator().manual_seed(seed+1)
-    fitted = FittedNN("density_mass", scaler, target_scaler, config, seed, network, 0, 0, None)
+    fitted = FittedNN(kind, scaler, target_scaler, config, seed, network, 0, 0, None)
     best_score, best_epoch, best_state = float("inf"), 0, None
     for epoch in range(1, (epochs if epochs is not None else config.max_epochs)+1):
         network.train()
@@ -78,7 +83,7 @@ def fit_aligned(x_train, y_train, weight, config=CONFIG, *, seed=42, validation=
             index = order[start:start+config.batch_size]
             optimizer.zero_grad(set_to_none=True)
             loss = alignment_loss(network(xt[index]), yt[index], nutrient_truth[index],
-                                  means, scales, nutrient_scale, weight)
+                                  means, scales, nutrient_scale, weight, kind)
             if not torch.isfinite(loss):
                 raise ValueError("Nonfinite aligned loss")
             loss.backward()
