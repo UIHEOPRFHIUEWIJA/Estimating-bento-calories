@@ -1,5 +1,5 @@
 ﻿任務名稱,任務編號,主責,複核者,階段,狀態,優先級,時段,預估小時,前置任務,交付成果,完成條件,開始日期,截止日期
-現有資料與共同特徵,P00,A,B,已完成成果,已完成,P0,開始前,0,,result/verification/summary.json,"原始 3,260 張；排除一筆後建模 3,259 張，train 2753×512、test 506×512；113 項檢查通過",,
+現有資料與共同特徵,P00,A,B,已完成成果,已完成,P0,開始前,0,,result/verification/summary.json,"原始 3,260 張；排除一筆後建模 3,259 張，train 2753×512、test 506×512；122 項檢查通過",,
 共同固定範圍與驗證規格,T01,B,A,共同準備,已完成,P0,第一天 0–1 小時,1,P00,validation 編號、群組定義、預測欄位約定,B 固定資料與模型規格；兩人都能讀取相同特徵；記錄切分、群組限制、單位與輸出格式；A 同步驗收,,
 執行已確認的 Ridge 直接預測與整餐分解,T02,A,B,基準模型,已完成,P0,第一天 1–3 小時,2,T01,result/direct 與 result/density_mass 的 validation_predictions.csv,A 執行 B 確認過的基準程式並整理四項營養結果；方法、標準化及選參方式由 B 確認,,
 共用評估入口,T03,B,A,共同評估,進行中,P0,第一天 4–5 小時,1,T01;T02,單一評估程式與 validation 比較表,共用 Python 評分函式已完成並修正 fold 檢查；獨立讀取預測 CSV 的命令列入口仍待補齊,,
@@ -21,3 +21,4 @@ Ridge 與 NN 的直接／分解四組主比較,T17,B,A,主比較更新,待複核
 調參邏輯與train／OOF差距診斷,T19,B,A,誤差診斷,已完成,P0,主比較更新,0,T18,result/generalization_diagnostics/README.md、train_validation_gaps.csv、preview.png,既有模型train／OOF誤差事後檢查完成；說明bias／variance與learning curves未完成項目。82項測試通過；該輪官方test未用；程式與輕量結果納入版本控制,,
 固定設定學習曲線與正則化診斷,T20,B,A,學習曲線與誤差診斷,待複核,P0,主比較診斷更新,0,T19,result/regularization_study/README.md、curve_summary.csv、single_factor_comparisons.csv、artifact_checks.json,80次固定100epochs訓練、20/100 checkpoint與資料量曲線已完成；97項測試通過。保留原固定fold，不分析日期效果；探索診斷未選最終模型、該輪未使用官方test。待B複核方法與結論，A協助圖表排版,,
 四預先指定模型官方test首次評估,T21,B,A,最終保留集評估,待複核,P0,主比較最終評估,0,T17;T18;T20,result/final_test/README.md、metrics.csv、predictions.csv、artifact_checks.json,四模型只用train固定fold0–4選參並重擬合全train後才loadtest506；113項測試通過。熱量MAE依模型順序84.94/84.13/94.30/81.18；未用test調參、未分析日期。待B複核；OOF與全train/test不同擬合，排序反轉不表示分解普遍較佳；重點為低熱量高估/高熱量低估,,
+五組Dropout與L2調參及期末報告紀錄,T22,B,A,正則化調參與論文紀錄,待複核,P0,主比較局部調參,0,T18;T20;T21,docs/tuning_journal.md、result/regularization_tuning/README.md、metrics.csv、seed_stability.csv、兩張比較圖,五個單因素候選完成200次內層擬合、150次三種子重訓；122項測試通過。完整記錄調參理由、固定條件、選參及停止規則。基準→內層選參平均熱量OOF為直接92.38→92.63、分解97.08→97.57，未穩定優於基準；本輪未讀取或重評test。B複核科學解讀，A協助Overleaf表圖,,

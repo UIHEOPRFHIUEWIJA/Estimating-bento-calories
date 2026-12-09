@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "automated_tests_passed": 113,
+  "automated_tests_passed": 122,
   "splits": {
     "train": {
       "features": [
@@ -37,7 +37,7 @@
   ],
   "raw_source_retained": true,
   "nutrition_models_trained": true,
-  "nutrition_model_scope": "Training-only OOF model comparison and exploratory learning-curve diagnostics completed, followed by first held-out official test evaluation of four prespecified heads fitted on all 2753 training rows; test not used for selection or fit, original folds retained, date effects not analyzed.",
+  "nutrition_model_scope": "Preserved first held-out test evaluation, followed by exploratory five-setting Dropout/L2 training-only nested CV; no new test access or scores, original folds retained, date effects not analyzed.",
   "official_test_used_for_modeling": false,
   "calorie_oof_mae_kcal": {
     "median": 164.55216133655136,
@@ -1495,6 +1495,219 @@
       "density_error_decomposition_and_oracle_diagnostics_recomputed": true,
       "old_63_input_and_result_files_unchanged": true,
       "post_test_tuning_performed": false,
+      "date_effects_analyzed": false
+    }
+  },
+  "regularization_tuning": {
+    "report": "result/regularization_tuning/README.md",
+    "tuning_journal": "docs/tuning_journal.md",
+    "scope": "Exploratory five-setting regularization study after the preserved first test evaluation",
+    "configs": {
+      "baseline": {
+        "hidden_dim": 256,
+        "weight_decay": 0.01,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 200,
+        "patience": 20,
+        "second_hidden_dim": 64,
+        "dropout": 0.2
+      },
+      "dropout_01": {
+        "hidden_dim": 256,
+        "weight_decay": 0.01,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 200,
+        "patience": 20,
+        "second_hidden_dim": 64,
+        "dropout": 0.1
+      },
+      "dropout_03": {
+        "hidden_dim": 256,
+        "weight_decay": 0.01,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 200,
+        "patience": 20,
+        "second_hidden_dim": 64,
+        "dropout": 0.3
+      },
+      "l2_0003": {
+        "hidden_dim": 256,
+        "weight_decay": 0.003,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 200,
+        "patience": 20,
+        "second_hidden_dim": 64,
+        "dropout": 0.2
+      },
+      "l2_003": {
+        "hidden_dim": 256,
+        "weight_decay": 0.03,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 200,
+        "patience": 20,
+        "second_hidden_dim": 64,
+        "dropout": 0.2
+      }
+    },
+    "inner_fit_count": 200,
+    "refit_count": 150,
+    "refit_base_seeds": [
+      42,
+      43,
+      44
+    ],
+    "cohort_count": 2753,
+    "selection_criterion": "Mean of four inner-fold standardized four-nutrient MAEs; mass not included",
+    "refit_epoch_rule": "Each candidate's rounded median of its four best inner epochs",
+    "stopping_rule": "Complete the five declared settings; no post-OOF grid additions in this run",
+    "official_test_features_loaded": false,
+    "official_test_used_for_selection_or_evaluation": false,
+    "previous_test_already_observed": true,
+    "new_independent_test_claim": false,
+    "date_effects_analyzed": false,
+    "validation_calorie_seed_summary": [
+      {
+        "kind": "density_mass",
+        "candidate": "baseline",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 97.08391984,
+        "mae_sd": 1.36884333,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "density_mass",
+        "candidate": "dropout_01",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 97.5326384,
+        "mae_sd": 0.85177552,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "density_mass",
+        "candidate": "dropout_03",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 96.75237136,
+        "mae_sd": 2.80379006,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "density_mass",
+        "candidate": "inner_selected",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 97.5731835,
+        "mae_sd": 1.34957069,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "density_mass",
+        "candidate": "l2_0003",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 96.63241698,
+        "mae_sd": 1.40464291,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "density_mass",
+        "candidate": "l2_003",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 97.89578861,
+        "mae_sd": 0.89737053,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "direct",
+        "candidate": "baseline",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 92.37613067,
+        "mae_sd": 0.7049047,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "direct",
+        "candidate": "dropout_01",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 92.9147267,
+        "mae_sd": 0.8804733,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "direct",
+        "candidate": "dropout_03",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 92.59967578,
+        "mae_sd": 0.44006901,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "direct",
+        "candidate": "inner_selected",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 92.6263299,
+        "mae_sd": 0.20892978,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "direct",
+        "candidate": "l2_0003",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 91.53921531,
+        "mae_sd": 0.6980241,
+        "initialization_runs": 3
+      },
+      {
+        "kind": "direct",
+        "candidate": "l2_003",
+        "evaluation_split": "validation",
+        "target": "calories",
+        "unit": "kcal",
+        "mae_mean": 91.74880287,
+        "mae_sd": 0.83056822,
+        "initialization_runs": 3
+      }
+    ],
+    "interpretation": "Small descriptive gains in some fixed candidates; inner-selected procedure did not consistently improve over fixed baseline. Do not select the lowest outer score as an unbiased new model.",
+    "artifact_checks": {
+      "automated_tests_passed": 122,
+      "five_unique_single_factor_candidates_only": true,
+      "all_200_inner_fits_and_150_refits_recorded": true,
+      "baseline_40_inner_fits_reproduce_prior_scores_and_stopping_epochs": true,
+      "all_150_models_reloaded_and_predict_train_validation_outputs": true,
+      "training_only_input_and_target_scalers_and_membership_verified": true,
+      "inner_only_config_and_epoch_selection_verified": true,
+      "selected_procedure_reuses_inner_winners_without_outer_selection": true,
+      "all_three_initializations_reported_without_seed_selection": true,
+      "all_fold_metrics_and_pooled_MAE_RMSE_recomputed": true,
+      "held_out_label_perturbation_leaves_its_fold_models_unchanged_in_integration_test": true,
+      "old_126_files_including_test_results_features_and_weights_unchanged": true,
+      "official_test_features_loaded": false,
+      "new_independent_test_claim": false,
       "date_effects_analyzed": false
     }
   }

@@ -221,3 +221,24 @@ uv run --extra plots python -X utf8 scripts/plots/plot_test_evaluation.py --sour
 ~~~
 
 這是同一程序的重現，不是看完test再選參。詳細方法、分組門檻與解讀範圍見result/final_test/README.md；目前尚未對一般手機照片作外部驗證。
+
+## 15. 五組 Dropout／L2 局部調參及歷程紀錄
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_regularization_tuning.py
+uv run --extra plots python -X utf8 scripts/plots/plot_regularization_tuning.py
+uv run --extra features --extra analysis pytest
+~~~
+
+五組共用256→64、learning rate=0.001，Dropout在0.1／0.2／0.3比較且固定L2=0.01；L2在0.003／0.01／0.03比較且固定Dropout=0.2。基準共用，只有五個不同設定。直接與分解兩任務沿用原外層五折、內層四折，所有候選各自以內層決定停止輪數；另保留內層選出候選的OOF程序。三種子沿用選擇及輪數，不挑最幸運種子。
+
+本輪200次內層擬合、150次重訓；122項測試通過。結果在result/regularization_tuning，完整調參理由及期末報告寫法記錄於docs/tuning_journal.md。原始資料、NPZ及模型權重留本機。首次test已被查看，本輪不再載入test特徵、不更新test分數；選模只用train，不宣稱新的獨立測試收益。
+
+完成後不覆寫結果；核對可重現性時使用新名稱：
+
+~~~powershell
+uv run --extra features --extra analysis python -X utf8 scripts/run_regularization_tuning.py --experiment-name regularization_tuning_reproduction
+uv run --extra plots python -X utf8 scripts/plots/plot_regularization_tuning.py --source result/regularization_tuning_reproduction
+~~~
+
+逐項對照中部分固定候選略好，但不能看完外層成績後直接選最低者當無偏結果。報告同時呈現內層選參程序、各候選、訓練／OOF、三種子平均及SD，並保留沒有改善的結論。

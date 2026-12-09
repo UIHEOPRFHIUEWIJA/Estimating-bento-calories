@@ -1,0 +1,17 @@
+{
+  "automated_tests_passed": 122,
+  "five_unique_single_factor_candidates_only": true,
+  "all_200_inner_fits_and_150_refits_recorded": true,
+  "baseline_40_inner_fits_reproduce_prior_scores_and_stopping_epochs": true,
+  "all_150_models_reloaded_and_predict_train_validation_outputs": true,
+  "training_only_input_and_target_scalers_and_membership_verified": true,
+  "inner_only_config_and_epoch_selection_verified": true,
+  "selected_procedure_reuses_inner_winners_without_outer_selection": true,
+  "all_three_initializations_reported_without_seed_selection": true,
+  "all_fold_metrics_and_pooled_MAE_RMSE_recomputed": true,
+  "held_out_label_perturbation_leaves_its_fold_models_unchanged_in_integration_test": true,
+  "old_126_files_including_test_results_features_and_weights_unchanged": true,
+  "official_test_features_loaded": false,
+  "new_independent_test_claim": false,
+  "date_effects_analyzed": false
+}

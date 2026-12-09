@@ -1,0 +1,88 @@
+{
+  "created_at_utc": "2026-12-09T04:20:28.627723+00:00",
+  "scope": "Exploratory five-setting regularization study after the preserved first test evaluation",
+  "experiment_name": "regularization_tuning",
+  "configs": {
+    "baseline": {
+      "hidden_dim": 256,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    },
+    "dropout_01": {
+      "hidden_dim": 256,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.1
+    },
+    "dropout_03": {
+      "hidden_dim": 256,
+      "weight_decay": 0.01,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.3
+    },
+    "l2_0003": {
+      "hidden_dim": 256,
+      "weight_decay": 0.003,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    },
+    "l2_003": {
+      "hidden_dim": 256,
+      "weight_decay": 0.03,
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 200,
+      "patience": 20,
+      "second_hidden_dim": 64,
+      "dropout": 0.2
+    }
+  },
+  "hypotheses": [
+    "Moderate dropout or L2 may improve held-out performance; stronger is not necessarily better",
+    "A smaller training/validation gap is insufficient unless validation error improves"
+  ],
+  "design": "Shared baseline; each nonbaseline candidate changes exactly one regularizer",
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "base_seed": 42,
+  "refit_base_seeds": [
+    42,
+    43,
+    44
+  ],
+  "seed_rule": "Inner: base_seed+100*outer+inner; refit: initialization_seed+100*outer+50",
+  "selection_criterion": "Mean of four inner-fold standardized four-nutrient MAEs; mass not included",
+  "refit_epoch_rule": "Each candidate's rounded median of its four best inner epochs",
+  "early_stopping": "Shared max_epochs/patience; actual candidate refit epochs may differ",
+  "selection_procedure": "Select each outer fold's candidate only from its own inner scores",
+  "repeat_seed_rule": "Repeat all candidates with fixed inner choices/epochs; no retuning or best-seed selection",
+  "stopping_rule": "Complete the five declared settings; no post-OOF grid additions in this run",
+  "date_effects_analyzed": false,
+  "official_test_features_loaded": false,
+  "official_test_used_for_selection_or_evaluation": false,
+  "previous_test_already_observed": true,
+  "new_independent_test_claim": false,
+  "train_metric_scope": "Each outer model's own training rows; each dish reused in four fits",
+  "validation_metric_scope": "Five-fold OOF; every dish held out once per candidate/seed",
+  "input_sha256": {
+    "cohort": "6c6f690f14d62be2f15694b7ff9510eb51c2518b4d69c033892792b1c5d7b65c",
+    "training_features": "2ab0058605eb2fa3a250320ea792768506d334d3b6bbb1ecd4a9d91c606c2e55"
+  }
+}
