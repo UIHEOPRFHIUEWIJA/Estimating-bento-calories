@@ -1,0 +1,87 @@
+{
+  "scope": "Local exploratory grouped outer CV; training-only fold-local affine calibration; no official test read",
+  "raw_metrics": {
+    "calories": {
+      "mae": 105.82873875817133,
+      "rmse": 141.86290680725537
+    },
+    "fat_g": {
+      "mae": 7.510807520399219,
+      "rmse": 10.361993236328434
+    },
+    "carb_g": {
+      "mae": 9.495035245353957,
+      "rmse": 12.295127968918983
+    },
+    "protein_g": {
+      "mae": 9.529599393687958,
+      "rmse": 14.25469297632066
+    }
+  },
+  "calibrated_metrics": {
+    "calories": {
+      "mae": 100.58845400059688,
+      "rmse": 139.86371073856066
+    },
+    "fat_g": {
+      "mae": 7.510807520399219,
+      "rmse": 10.361993236328434
+    },
+    "carb_g": {
+      "mae": 9.495035245353957,
+      "rmse": 12.295127968918983
+    },
+    "protein_g": {
+      "mae": 9.529599393687958,
+      "rmse": 14.25469297632066
+    }
+  },
+  "fold_calibrations": [
+    {
+      "outer_fold": 0,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "calibration_slope": 0.9310356511222733,
+      "calibration_intercept_kcal": -3.760666574044324,
+      "calibration_training_count": 2201
+    },
+    {
+      "outer_fold": 1,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "calibration_slope": 0.9339106062049071,
+      "calibration_intercept_kcal": -7.2594612470865805,
+      "calibration_training_count": 2204
+    },
+    {
+      "outer_fold": 2,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 10000.0,
+      "calibration_slope": 0.9930147401620749,
+      "calibration_intercept_kcal": -20.5247811598069,
+      "calibration_training_count": 2202
+    },
+    {
+      "outer_fold": 3,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 10000.0,
+      "calibration_slope": 0.9464142286333976,
+      "calibration_intercept_kcal": -9.765043974286336,
+      "calibration_training_count": 2202
+    },
+    {
+      "outer_fold": 4,
+      "classifier_c": 1.0,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "calibration_slope": 0.918188880896381,
+      "calibration_intercept_kcal": -5.177017551545905,
+      "calibration_training_count": 2203
+    }
+  ],
+  "note": "Only calorie output receives the affine calibration, fit on inner-fold OOF predictions."
+}

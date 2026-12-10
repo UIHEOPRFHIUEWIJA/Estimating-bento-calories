@@ -137,3 +137,11 @@ flowchart TD
 - [Nadeau與Bengio：Inference for the Generalization Error，1999，第3節及表1](https://proceedings.neurips.cc/paper_files/paper/1999/file/7d12b66d3df6af8d429c1a357d8b9e1a-Paper.pdf)
 
 本專案的候選數值與決策為研究設計，不是上述來源保證的最佳參數。每輪設定、數字與停止規則以原始實驗產物為依據。
+
+## 10. 食材推論鏈的後續熱量 RMSE 探索
+
+完成既有 27 組食材鏈參數搜尋後，另以內層熱量 RMSE 為選參目標，依序檢查機率門控 γ、top-k 食材稀疏化、總重量 Ridge α 細搜及食材比例 Ridge α 細搜。每輪固定其他設定，沿用前輪在各外層訓練資料中選出的參數。全部使用原 2,753 筆訓練樣本的五個分組外層折與四折內層驗證，未載入官方 test 特徵。
+
+top-k 未改善；機率門控多數折選 γ=0。總重 α 細搜未校準 RMSE 為 141.74 kcal；加入新選出的食材比例 α 後，未校準 RMSE 為 141.00 kcal，折內熱量校準後為 139.13 kcal，是本輪探索的最低數值。其 α 選擇跨折不一致，且本研究已在先前開發階段查看官方 test；因此這是後續探索結果，不能當作獨立測試或無偏的最終模型證據。
+
+完整方法、參數選擇、數值、每折分數與重現命令見 [食材鏈 RMSE 後續探索紀錄](../result/ingredient_chain_rmse_exploration/README.md)。本節不改寫原報告中的正式基準，也不宣稱食材鏈勝過直接 NN。

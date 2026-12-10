@@ -1,0 +1,74 @@
+{
+  "scope": "Local exploratory nested group CV on train only; no official test read",
+  "post_test_development": true,
+  "n_dishes": 2753,
+  "n_outer_folds": 5,
+  "n_inner_folds": 4,
+  "classifier_c_grid": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "mass_and_share_alpha_grid": [
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "selection_metric": "pooled calories RMSE (kcal) across inner validation predictions",
+  "metrics": {
+    "calories": {
+      "mae": 105.82873875817133,
+      "rmse": 141.86290680725537
+    },
+    "fat_g": {
+      "mae": 7.510807520399219,
+      "rmse": 10.361993236328434
+    },
+    "carb_g": {
+      "mae": 9.495035245353957,
+      "rmse": 12.295127968918983
+    },
+    "protein_g": {
+      "mae": 9.529599393687958,
+      "rmse": 14.25469297632066
+    }
+  },
+  "outer_choices": [
+    {
+      "outer_fold": 0,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "inner_calories_rmse_kcal": 144.3483361167063
+    },
+    {
+      "outer_fold": 1,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "inner_calories_rmse_kcal": 142.30197537196514
+    },
+    {
+      "outer_fold": 2,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 10000.0,
+      "inner_calories_rmse_kcal": 138.6724851648225
+    },
+    {
+      "outer_fold": 3,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 10000.0,
+      "inner_calories_rmse_kcal": 140.6619302072871
+    },
+    {
+      "outer_fold": 4,
+      "classifier_c": 1.0,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "inner_calories_rmse_kcal": 142.88345913000475
+    }
+  ],
+  "runtime_seconds": 1085.923025600001
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Exploratory fold-local affine calibration using training only; official test not read",
+  "raw_metrics": {
+    "calories": {
+      "mae": 105.9605372961842,
+      "rmse": 141.73663998692444
+    },
+    "fat_g": {
+      "mae": 7.47001868905267,
+      "rmse": 10.29168652828624
+    },
+    "carb_g": {
+      "mae": 9.58229198040945,
+      "rmse": 12.321132967743136
+    },
+    "protein_g": {
+      "mae": 9.576676063348541,
+      "rmse": 14.344683080868117
+    }
+  },
+  "calibrated_metrics": {
+    "calories": {
+      "mae": 100.33773839851473,
+      "rmse": 139.9378087418568
+    },
+    "fat_g": {
+      "mae": 7.47001868905267,
+      "rmse": 10.29168652828624
+    },
+    "carb_g": {
+      "mae": 9.58229198040945,
+      "rmse": 12.321132967743136
+    },
+    "protein_g": {
+      "mae": 9.576676063348541,
+      "rmse": 14.344683080868117
+    }
+  },
+  "fold_calibrations": [
+    {
+      "outer_fold": 0,
+      "mass_alpha": 3000.0,
+      "slope": 0.9878090820231473,
+      "intercept_kcal": -20.409443774855912
+    },
+    {
+      "outer_fold": 1,
+      "mass_alpha": 1500.0,
+      "slope": 0.9503015023188974,
+      "intercept_kcal": -12.306815912586321
+    },
+    {
+      "outer_fold": 2,
+      "mass_alpha": 2000.0,
+      "slope": 1.0289263032339806,
+      "intercept_kcal": -30.38751654314163
+    },
+    {
+      "outer_fold": 3,
+      "mass_alpha": 3000.0,
+      "slope": 1.008509339878658,
+      "intercept_kcal": -27.631943842544146
+    },
+    {
+      "outer_fold": 4,
+      "mass_alpha": 2000.0,
+      "slope": 0.9437320110380448,
+      "intercept_kcal": -12.917594225190209
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "scope": "Local exploratory nested grouped CV on train only; official test not read",
+  "post_test_development": true,
+  "n_dishes": 2753,
+  "n_outer_folds": 5,
+  "n_inner_folds": 4,
+  "top_k_grid": [
+    5,
+    7,
+    10,
+    15,
+    30,
+    100,
+    555
+  ],
+  "selection_metric": "inner-fold calorie RMSE in kcal",
+  "raw_metrics": {
+    "calories": {
+      "mae": 104.14764747793978,
+      "rmse": 141.87494749428754
+    },
+    "fat_g": {
+      "mae": 7.418817859298197,
+      "rmse": 10.380118825624075
+    },
+    "carb_g": {
+      "mae": 9.000462116476097,
+      "rmse": 11.963427526688573
+    },
+    "protein_g": {
+      "mae": 9.549704252979986,
+      "rmse": 14.212445468711381
+    }
+  },
+  "calibrated_metrics": {
+    "calories": {
+      "mae": 100.33644957442465,
+      "rmse": 140.47838435065916
+    },
+    "fat_g": {
+      "mae": 7.418817859298197,
+      "rmse": 10.380118825624075
+    },
+    "carb_g": {
+      "mae": 9.000462116476097,
+      "rmse": 11.963427526688573
+    },
+    "protein_g": {
+      "mae": 9.549704252979986,
+      "rmse": 14.212445468711381
+    }
+  },
+  "mean_predicted_ingredients_over_1g": 28.686160552124953,
+  "outer_choices": [
+    {
+      "outer_fold": 0,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "selected_top_k": 30,
+      "inner_calories_rmse_kcal": 143.7292076437113,
+      "calibration_slope": 0.9250975383590667,
+      "calibration_intercept_kcal": 4.864677291355818
+    },
+    {
+      "outer_fold": 1,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "selected_top_k": 30,
+      "inner_calories_rmse_kcal": 141.73615239845833,
+      "calibration_slope": 0.931671288017656,
+      "calibration_intercept_kcal": 0.624674139954046
+    },
+    {
+      "outer_fold": 2,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 10000.0,
+      "selected_top_k": 30,
+      "inner_calories_rmse_kcal": 137.9965918576405,
+      "calibration_slope": 0.9741678819908381,
+      "calibration_intercept_kcal": -11.228909322944755
+    },
+    {
+      "outer_fold": 3,
+      "classifier_c": 0.1,
+      "mass_alpha": 1000.0,
+      "share_alpha": 10000.0,
+      "selected_top_k": 30,
+      "inner_calories_rmse_kcal": 140.35132778594587,
+      "calibration_slope": 0.9317760561675964,
+      "calibration_intercept_kcal": -1.6471918745556418
+    },
+    {
+      "outer_fold": 4,
+      "classifier_c": 1.0,
+      "mass_alpha": 1000.0,
+      "share_alpha": 1000.0,
+      "selected_top_k": 100,
+      "inner_calories_rmse_kcal": 142.88068042568452,
+      "calibration_slope": 0.9183308962720415,
+      "calibration_intercept_kcal": -5.133302242137955
+    }
+  ],
+  "runtime_seconds": 521.845201100019
+}
