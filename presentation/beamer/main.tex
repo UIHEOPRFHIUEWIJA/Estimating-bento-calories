@@ -1,0 +1,463 @@
+% Overleaf: Menu > Compiler > XeLaTeX
+% No shell escape or external bibliography processor required.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec,xeCJK}
+\usepackage{amsmath,booktabs,tabularx,array,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Microsoft JhengHei}{\setCJKmainfont[AutoFakeBold=2]{Microsoft JhengHei}\setCJKsansfont[AutoFakeBold=2]{Microsoft JhengHei}}{\setCJKmainfont[AutoFakeBold=2]{FandolHei-Regular}\setCJKsansfont[AutoFakeBold=2]{FandolHei-Regular}}
+
+\definecolor{DeckBlue}{RGB}{48,50,177}
+\definecolor{DeckNavy}{RGB}{27,27,102}
+\definecolor{DeckPale}{RGB}{237,238,255}
+\definecolor{DeckGray}{RGB}{80,80,80}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=DeckBlue}
+\setbeamercolor{itemize item}{fg=DeckBlue}
+\setbeamercolor{itemize subitem}{fg=DeckBlue}
+\setbeamercolor{enumerate item}{fg=DeckBlue}
+\setbeamercolor{block title}{fg=white,bg=DeckBlue}
+\setbeamercolor{block body}{fg=black,bg=DeckPale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=0.68cm,dp=0.17cm,leftskip=0.34cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.24\paperwidth,ht=.24cm,dp=.08cm,center]{author in head/foot}%
+      \color{white}\tiny 張書鳴、梁祐誠
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.52\paperwidth,ht=.24cm,dp=.08cm,center]{title in head/foot}%
+      \color{white}\tiny 餐點影像營養含量估計
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.16\paperwidth,ht=.24cm,dp=.08cm,center]{date in head/foot}%
+      \color{white}\tiny 2026年12月
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.08\paperwidth,ht=.24cm,dp=.08cm,center]{page number in head/foot}%
+      \color{white}\tiny \insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}}}
+\setbeamercolor{author in head/foot}{bg=DeckNavy}
+\setbeamercolor{title in head/foot}{bg=DeckBlue}
+\setbeamercolor{date in head/foot}{bg=DeckBlue}
+\setbeamercolor{page number in head/foot}{bg=DeckBlue}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{基於餐點影像的營養含量估計與誤差分析}
+\subtitle{直接預測、重量與營養密度分解及食材推論鏈的比較}
+\author{張書鳴 \qquad 梁祐誠}
+\date{2026年12月}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{0.95cm}
+  \begin{center}
+    \begin{beamercolorbox}[wd=.91\textwidth,rounded=true,shadow=true,sep=1.05em,center]{frametitle}
+      {\Large\bfseries \inserttitle}\par\vspace{.35em}
+      {\normalsize \insertsubtitle}
+    \end{beamercolorbox}
+    \vspace{.72cm}
+    {\large \insertauthor}\par\vspace{.34cm}
+    {\small 期末專題報告}
+  \end{center}
+\end{frame}
+
+\begin{frame}{研究問題}
+  \begin{block}{核心問題}
+    單張餐點影像能否預測整餐熱量、脂肪、碳水與蛋白質？
+  \end{block}
+  \vspace{.25cm}
+  \begin{enumerate}
+    \item 直接預測與「重量 $\times$ 每克營養」分解，在保留測試上表現如何？
+    \item 食材辨識與重量估計能否提供有用的中間診斷？
+    \item 損失設計與正則化調整，是否改善訓練資料折外預測？
+  \end{enumerate}
+  \vfill
+  {\footnotesize\color{DeckGray}四個主要模型有保留測試結果；食材鏈及後續對照只有訓練資料折外結果。}
+\end{frame}
+
+\begin{frame}{研究流程與三條預測路徑}
+  \centering
+  \begin{tikzpicture}[>=Latex,thick,box/.style={draw=DeckBlue,rounded corners=2pt,fill=white,minimum height=.8cm,align=center,inner sep=5pt},node distance=.8cm]
+    \node[box] (img) {餐點 RGB 影像};
+    \node[box,right=of img] (res) {固定 ResNet-18\\512 維特徵};
+    \node[box,right=of res] (head) {三條預測路徑};
+    \node[box,right=of head] (out) {整餐四項營養};
+    \draw[->] (img)--(res);\draw[->](res)--(head);\draw[->](head)--(out);
+  \end{tikzpicture}
+  \vspace{.55cm}
+  \begin{itemize}
+    \item \textbf{直接：}影像特徵 $\rightarrow$ 四項整餐營養。
+    \item \textbf{整餐分解：}影像特徵 $\rightarrow$ 重量與每克營養 $\rightarrow$ 相乘。
+    \item \textbf{食材鏈：}影像特徵 $\rightarrow$ 食材機率與重量 $\rightarrow$ 查表加總。
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{DeckGray}後兩條路徑使用額外的中間標註；比較的是完整方法。}
+\end{frame}
+
+\begin{frame}{資料與切分}
+  \begin{columns}[T,onlytextwidth]
+    \column{.46\textwidth}
+      \begin{itemize}
+        \item Nutrition5k 俯視 RGB 餐點影像。
+        \item 訓練：\textbf{2,753} 筆；保留測試：\textbf{506} 筆。
+        \item 排除 1 筆疑似重量標註異常；保留排除紀錄。
+        \item 訓練側以近似群組分為五折，降低相近餐點跨折。
+      \end{itemize}
+    \column{.50\textwidth}
+      \begin{figure}
+        \centering
+        \includegraphics[width=.47\linewidth]{figures/data_eggs.png}\hfill
+        \includegraphics[width=.47\linewidth]{figures/data_mixed.png}
+        {\scriptsize 單一主體與多食材餐點示例}
+      \end{figure}
+  \end{columns}
+  \vfill
+  {\footnotesize\color{DeckGray}資料來源：Thames et al., CVPR 2021；本研究僅用固定影像特徵。}
+\end{frame}
+
+\begin{frame}{訓練資料探索：份量與熱量}
+  \centering
+  \includegraphics[width=.94\textwidth,height=.72\textheight,keepaspectratio]{figures/data_eda.png}
+  \vspace{.15cm}
+  {\footnotesize 訓練集熱量中位數 $208.12$ kcal，Q3 為 $376.53$ kcal；相近重量仍可能有不同熱量。}
+\end{frame}
+
+% Figure 3 of the paper, part 1: the common encoder.
+\begin{frame}{模型架構圖（一）：共用影像特徵}
+  \centering
+  \begin{tikzpicture}[>=Latex,thick,box/.style={draw=DeckBlue,rounded corners=2pt,minimum height=1.35cm,minimum width=2.05cm,align=center,fill=white},node distance=.48cm]
+    \node[box] (a) {RGB 影像\\$224\times224$};
+    \node[box,right=of a] (b) {ImageNet 預訓練\\ResNet-18};
+    \node[box,right=of b] (c) {殘差群組\\BasicBlock};
+    \node[box,right=of c] (d) {全域平均池化\\GAP};
+    \node[box,right=of d] (e) {$512$ 維\\共同特徵 $\mathbf{x}$};
+    \foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[->](\u)--(\v);}
+  \end{tikzpicture}\par
+  \vspace{.35cm}
+  {\small
+  \begin{tabular}{lccccc}
+    \toprule
+    階段 & 初始卷積＋池化 & 殘差群組 1 & 殘差群組 2 & 殘差群組 3 & 殘差群組 4 \\
+    \midrule
+    張量 & $64\times56\times56$ & $64\times56\times56$ & $128\times28\times28$ & $256\times14\times14$ & $512\times7\times7$ \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{.3cm}
+  \begin{itemize}
+    \item 影像補邊、正規化後進入固定編碼器；\textbf{不微調}骨幹。
+    \item 三條路徑讀取同一份 $512$ 維特徵，差別在下游輸出與監督資訊。
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{DeckGray}由論文圖三拆出的共用骨幹；本研究架構參考 He et al. (2016)，並非 Nutrition5k 原模型的重現。}
+\end{frame}
+
+% Figure 3 of the paper, part 2: three downstream routes.
+\begin{frame}{ResNet 殘差捷徑：課堂筆記示意}
+  \centering
+  \includegraphics[width=.96\textwidth,height=.71\textheight,keepaspectratio]{figures/resnet_skip_notes.jpg}\par
+  \vspace{.15cm}
+  {\footnotesize 上半部是一般層的串接，下半部以紅線表示殘差捷徑。這是 ResNet 原有設計；本研究固定預訓練 ResNet-18，沒有另外新增捷徑或微調骨幹。}
+\end{frame}
+
+% Figure 3 of the paper, part 2: three downstream routes.
+\begin{frame}{模型架構圖（二）：三條下游預測路徑}
+  \centering
+  \begin{tikzpicture}[>=Latex,thick,
+      tag/.style={draw=DeckBlue,fill=DeckPale,rounded corners=2pt,minimum width=2.0cm,minimum height=.86cm,align=center,font=\small\bfseries},
+      nodebox/.style={draw=DeckBlue,rounded corners=2pt,minimum width=2.45cm,minimum height=.86cm,align=center,font=\small},
+      outbox/.style={draw=DeckNavy,rounded corners=2pt,minimum width=3.1cm,minimum height=.86cm,align=center,font=\small}]
+    \node[tag] (d0) at (0,2.5) {直接預測};
+    \node[nodebox] (d1) at (3.0,2.5) {NN 或 Ridge};
+    \node[outbox] (d2) at (6.8,2.5) {四項整餐營養 $\widehat{\mathbf y}$};
+    \node[tag] (m0) at (0,1.0) {整餐分解};
+    \node[nodebox] (m1) at (3.0,1.0) {預測 $\widehat m$ 與 $\widehat{\mathbf q}$};
+    \node[outbox] (m2) at (6.8,1.0) {$\widehat{\mathbf y}=\widehat m\widehat{\mathbf q}$};
+    \node[tag] (c0) at (0,-.5) {食材推論鏈};
+    \node[nodebox] (c1) at (3.0,-.5) {Logistic $\rightarrow$ Ridge};
+    \node[outbox] (c2) at (6.8,-.5) {$\widehat y_k=\sum_j\widehat w_jc_{jk}$};
+    \foreach \u/\v in {d0/d1,d1/d2,m0/m1,m1/m2,c0/c1,c1/c2}{\draw[->](\u)--(\v);}
+  \end{tikzpicture}\par
+  \vspace{.35cm}
+  {\small\centering
+    直接 NN：$512\to256\to64\to4$\par
+    分解 NN：$512\to256\to64\to5$（重量＋四種每克營養）\par}
+  \vspace{.25cm}
+  \begin{itemize}
+    \item 前兩條有 Ridge 與 NN 版本；食材鏈是訓練集折外的延伸方法。
+    \item 分解方法額外用整餐重量標註；食材鏈另用食材存在與重量標註。
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{DeckGray}由論文圖三拆出的下游路徑；圖示省略各層神經元以保持投影可讀性。}
+\end{frame}
+
+\begin{frame}{模型選擇與證據範圍}
+  \begin{enumerate}
+    \item \textbf{訓練資料：}外層五折、內層四折選參；標準化與 early stopping 只看當次訓練側。
+    \item \textbf{首次測試：}四模型設定及權重先凍結，再評估 $506$ 筆保留測試。
+    \item \textbf{後續探索：}損失、正則化與公平 NN 比較只用原訓練資料，不重評測試。
+  \end{enumerate}
+  \vspace{.35cm}
+  \begin{block}{讀表原則}
+    測試結果、原固定五折折外結果與五次五折配對結果，來自不同程序；不混成單一模型排名。
+  \end{block}
+\end{frame}
+
+\begin{frame}{四個主要模型}
+  \centering
+  \begin{tabularx}{.92\textwidth}{lYY}
+    \toprule
+    路徑 & Ridge 預測頭 & NN 預測頭 \\
+    \midrule
+    直接預測 & 四項整餐營養 & 四項整餐營養 \\
+    重量與密度分解 & 總重及四項每克營養 & 總重及四項每克營養 \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{.55cm}
+  \begin{itemize}
+    \item 所有方法輸入：固定 ResNet-18 的 $512$ 維特徵。
+    \item 負的預測截為零；分解方法在相乘前截斷中間量。
+    \item 食材鏈另列為延伸診斷，沒有保留測試結果。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{評估指標}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \begin{block}{逐項營養 MAE}
+      \[\operatorname{MAE}_j=\frac1n\sum_{i=1}^n|\widehat y_{ij}-y_{ij}|.\]
+      熱量用 kcal；脂肪、碳水與蛋白質用 g。
+      \end{block}
+    \column{.48\textwidth}
+      \begin{block}{四項標準化分數}
+      \[S=\frac14\sum_{j=1}^{4}\frac{\operatorname{MAE}_j}{s_j}.\]
+      $s_j$ 只由當次訓練資料估計，四項營養等權。
+      \end{block}
+  \end{columns}
+  \vspace{.35cm}
+  \begin{itemize}
+    \item 測試表報原單位 MAE；公平 NN 對照以 $S$ 作主要比較。
+    \item RMSE 對較大的預測誤差更敏感，調參前後以相同折外樣本計算。
+    \item 總重誤差另外診斷，不納入四項營養分數。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{三條路徑：起始與目前版本的熱量 RMSE}
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=.0115cm]
+    \draw[->,black] (1.05,0)--(1.05,285) node[above,font=\scriptsize] {RMSE (kcal)};
+    \foreach \v in {0,70,140,210,280}{
+      \draw[DeckGray] (.99,\v)--(1.05,\v);
+      \node[anchor=east,font=\scriptsize,DeckGray] at (.91,\v) {\v};
+    }
+    \draw[black] (1.05,0)--(11.4,0);
+    \fill[DeckGray] (1.9,0) rectangle (2.65,132.79);
+    \fill[DeckBlue] (2.72,0) rectangle (3.47,132.79);
+    \fill[DeckGray] (5.0,0) rectangle (5.75,146.60);
+    \fill[DeckBlue] (5.82,0) rectangle (6.57,140.95);
+    \fill[DeckGray] (8.1,0) rectangle (8.85,261.01);
+    \fill[DeckBlue] (8.92,0) rectangle (9.67,141.93);
+    \node[font=\scriptsize] at (2.275,180) {132.79};
+    \node[font=\scriptsize] at (3.095,144) {132.79};
+    \node[font=\scriptsize] at (5.375,190) {146.60};
+    \node[font=\scriptsize] at (6.195,153) {140.95};
+    \node[font=\scriptsize] at (8.475,272) {261.01};
+    \node[font=\scriptsize] at (9.295,153) {141.93};
+    \node[font=\small] at (2.685,-26) {直接 NN};
+    \node[font=\small] at (5.785,-26) {分解 NN};
+    \node[font=\small] at (8.885,-26) {食材鏈};
+    \fill[DeckGray] (2.2,295) rectangle (2.47,305);
+    \node[anchor=west,font=\scriptsize] at (2.57,300) {起始版本};
+    \fill[DeckBlue] (5.3,295) rectangle (5.57,305);
+    \node[anchor=west,font=\scriptsize] at (5.67,300) {目前版本};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{.1cm}
+  \begin{itemize}
+    \item 直接 NN 約持平；分解 NN $146.60\to140.95$；食材鏈 $261.01\to141.93$ kcal。
+    \item 前兩條是參數搜尋前後；食材鏈改了重量分配架構，\textbf{不是只調參}。
+  \end{itemize}
+  {\footnotesize\color{DeckGray}同一 $2{,}753$ 筆與日期群組五折折外成績。食材鏈柱為原固定設定版；後續巢狀選參結果見下一頁。}
+\end{frame}
+
+\begin{frame}{食材比例鏈的巢狀選參結果}
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    食材比例鏈 & 熱量 MAE (kcal) & 熱量 RMSE (kcal) \\
+    \midrule
+    固定參數版 & \textbf{105.64} & 141.93 \\
+    五外四內選參版 & 105.72 & \textbf{141.74} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.45cm}
+  \begin{itemize}
+    \item 每個外層折搜尋分類器 $C$、總重及比例 Ridge $\alpha$，共 $27$ 組；食材機率在內層訓練資料再交叉擬合。
+    \item 熱量 RMSE 只少 $0.19$ kcal（約 $0.13\%$），MAE 略增；一個外層折的 RMSE 增加約 $3.87$ kcal。
+    \item 這輪沒有足夠證據支持穩定提升；食材鏈仍無保留測試成績。
+  \end{itemize}
+  {\footnotesize\color{DeckGray}此搜尋屬首次測試結果已被檢視後的訓練資料探索；主圖保留原固定設定版。}
+\end{frame}
+
+\begin{frame}{誤差來源：概念性的診斷順序}
+  \centering
+  \includegraphics[width=.96\textwidth,height=.69\textheight,keepaspectratio]{figures/error_diagnosis_notes.jpg}\par
+  \vspace{.12cm}
+  {\footnotesize 手寫圖整理了不同資料階段的誤差差距；差值可提示檢查方向，不能直接當成偏差、變異或資料不匹配的因果分解。本研究沒有另行量測圖中的 human-level error。}
+\end{frame}
+
+\begin{frame}{首次保留測試：四模型營養誤差}
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    模型 & 熱量 kcal & 脂肪 g & 碳水 g & 蛋白質 g \\
+    \midrule
+    直接 Ridge & 84.94 & 6.33 & 8.17 & 8.79 \\
+    直接 NN & 84.13 & 5.92 & 7.68 & 8.07 \\
+    分解 Ridge & 94.30 & 7.11 & 8.50 & 9.11 \\
+    分解 NN & \textbf{81.18} & \textbf{5.85} & \textbf{7.57} & \textbf{8.06} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.42cm}
+  \begin{itemize}
+    \item $n=506$；全部模型在讀取測試結果前已固定。
+    \item 分解 NN 在\textbf{這一次}測試數值最低；與直接 NN 的熱量 MAE 差約 $2.95$ kcal。
+    \item 單次測試差距未作顯著性推論。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{共同訓練折外資料：三條路徑}
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    方法 & 熱量 kcal & 脂肪 g & 碳水 g & 蛋白質 g \\
+    \midrule
+    直接 Ridge & 96.19 & 6.75 & 8.61 & 9.27 \\
+    整餐分解 Ridge & 110.75 & 7.96 & 9.36 & 9.70 \\
+    第一版食材鏈 & 200.20 & 10.95 & 16.87 & 16.11 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.47cm}
+  \begin{itemize}
+    \item 同 $2{,}753$ 筆訓練餐點、原固定五折；此表\textbf{沒有}官方測試成績。
+    \item 食材鏈重量階段未採同等完整選參，適合用來定位瓶頸，不作純架構因果比較。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{公平 NN 對照：分解有比較好嗎？}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    方法 & 原 MSE & 內層選新增營養 MAE 權重 \\
+    \midrule
+    直接 NN & 0.4744 & \textbf{0.4655} \\
+    分解 NN & 0.4869 & 0.4662 \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.42cm}
+  \begin{itemize}
+    \item 五次五折、三初始化；每折先平均種子，再對 $25$ 折等權平均。
+    \item 調整後「分解減直接」$=+0.0007$，近似 $95\%$ CI $[-0.0068,0.0083]$。
+    \item 四對照 Holm $p=0.8406$：\textbf{未提供分解較好的足夠證據}，也未證明等效。
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{DeckGray}兩種方法使用相同特徵、容量與搜尋預算；分解方法仍另用重量標註。}
+\end{frame}
+
+\begin{frame}{公平 NN 對照：配對差與不確定性}
+  \centering
+  \includegraphics[width=.91\textwidth,height=.74\textheight,keepaspectratio]{figures/paired_architecture_inference.png}
+  \vspace{.05cm}
+  {\footnotesize 負值代表分解較好（前兩列）；橫線是個別近似區間，圖中 $p$ 值經 Holm 調整。}
+\end{frame}
+
+\begin{frame}{損失設計：改善分解模型}
+  \begin{block}{新增最終整餐營養誤差}
+    \[\mathcal L=\mathcal L_{\text{中間量,MSE}}+\lambda\,\mathcal L_{\text{最終營養,標準化MAE}},
+      \qquad \lambda\in\{0,0.1,0.3,1\}.\]
+  \end{block}
+  \vspace{.22cm}
+  \begin{itemize}
+    \item 原固定五折：標準化 MAE $0.4881\rightarrow0.4660$；熱量 MAE $97.08\rightarrow91.94$ kcal。
+    \item 五次五折：新減原平均差 $-0.0207$；近似 $95\%$ CI $[-0.0316,-0.0097]$。
+    \item 改善\textbf{原分解模型}，不代表優於同樣調整損失的直接 NN。
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{DeckGray}此為看過首次測試後，只在原訓練資料完成的探索性對照。}
+\end{frame}
+
+\begin{frame}{其他局部對照：正則化與食材資訊}
+  \begin{tabularx}{\textwidth}{Yrr}
+    \toprule
+    對照（訓練資料折外熱量 MAE，kcal） & 原設定 & 比較設定 \\
+    \midrule
+    直接 NN：基準／較弱 weight decay & 92.38 & 91.54 \\
+    食材鏈：僅影像／另加預測食材機率 & 171.10 & 200.20 \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{.42cm}
+  \begin{itemize}
+    \item 局部固定候選略有改善；完整內層正則化選參程序為 $92.63$ kcal，未穩定優於基準。
+    \item 第一版食材鏈加入食材機率後，總重 MAE $130.60\rightarrow154.39$ g。
+    \item 不能事後挑單一外層最低設定，或推論食材資訊本身無用。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{測試誤差：高熱量餐較容易低估}
+  \centering
+  \includegraphics[width=.95\textwidth,height=.70\textheight,keepaspectratio]{figures/test_nn_residuals.png}
+  \vspace{.06cm}
+  {\footnotesize 高熱量組 $>376.53$ kcal（$n=121$）：直接／分解 NN 熱量 MAE 為 $155.54/134.99$ kcal。}
+\end{frame}
+
+\begin{frame}{分解模型：重量與密度都會傳遞誤差}
+  \begin{block}{精確的有號誤差分解}
+    \[\widehat m\widehat d-md
+      =d(\widehat m-m)+m(\widehat d-d)
+       +(\widehat m-m)(\widehat d-d).\]
+  \end{block}
+  \vspace{.15cm}
+  \centering
+  \begin{tabular}{lr}
+    \toprule
+    測試集診斷（分解 NN） & 熱量 MAE \\
+    \midrule
+    預測重量 $\times$ 預測密度 & 81.18 kcal \\
+    真實重量 $\times$ 預測密度 & 62.60 kcal \\
+    預測重量 $\times$ 真實密度 & 70.12 kcal \\
+    \bottomrule
+  \end{tabular}
+  \vspace{.2cm}
+  {\footnotesize 真值替換僅用於診斷，不是可部署成績；兩項改善不可相加作獨立因果貢獻。}
+\end{frame}
+
+\begin{frame}{研究結論與界線}
+  \begin{enumerate}
+    \item 第一輪與最終採用參數同折比較：分解 NN 熱量 RMSE 由 $146.60$ 降至 $140.95$ kcal（$-3.85\%$）；直接 NN 約持平。
+    \item 最終保留測試：分解 NN 熱量 MAE $81.18$、RMSE $114.64$ kcal，四模型中最低；一次測試仍不足以確定普遍優劣。
+    \item 公平 NN 配對對照未提供分解優於直接的足夠證據；分解仍可診斷重量與密度誤差。
+    \item 新版食材比例鏈使訓練折外 RMSE 由 $261.01$ 降至 $141.93$ kcal；後續巢狀選參僅到 $141.74$，未呈現明確增益，亦無保留測試。
+    \item 高熱量餐低估與份量估計，是後續最明確的誤差線索。
+  \end{enumerate}
+  \vspace{.35cm}
+  \begin{block}{適用範圍}
+    固定 ResNet-18 特徵、Nutrition5k 拍攝條件；後續設計對照屬探索性訓練資料證據。
+  \end{block}
+\end{frame}
+
+\begin{frame}{參考資料}
+  \small
+  \begin{itemize}
+    \item Thames et al. (2021). \emph{Nutrition5k: Towards Automatic Nutritional Understanding of Generic Food}. CVPR, 8903--8911.
+    \item He et al. (2016). \emph{Deep Residual Learning for Image Recognition}. CVPR, 770--778.
+    \item Nadeau and Bengio (1999). \emph{Inference for the Generalization Error}. NeurIPS 12.
+  \end{itemize}
+  \vfill
+  {\footnotesize\color{DeckGray}數值與圖表均取自本專案已完成的訓練資料評估及首次保留測試；投影片未重新訓練模型。}
+\end{frame}
+
+\end{document}

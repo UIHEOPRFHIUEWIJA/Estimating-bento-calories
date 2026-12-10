@@ -35,3 +35,10 @@ __pycache__/
 *.run.xml
 *.synctex.gz
 *.toc
+*.nav
+*.snm
+*.xdv
+*.bbl-SAVE-ERROR
+*.bcf-SAVE-ERROR
+/latex/paper.pdf
+/presentation/beamer/main.pdf
